@@ -1,0 +1,12 @@
+transformers
+datasets
+evaluate
+pandas
+pyarrow
+scikit-learn
+sentence-transformers
+torch
+sacrebleu
+rouge-score
+matplotlib
+streamlit

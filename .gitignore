@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Data and models (load from Hugging Face instead of committing)
+data/
+*.parquet
+*.csv
+*.bin
+*.pt
+*.safetensors
+checkpoints/
+wandb/
+
+# Secrets
+.env
+*.key
+
+# OS / editor
+.DS_Store
+.vscode/

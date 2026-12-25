@@ -199,14 +199,15 @@ less damaged text. All six records inspected one by one are in training.
 ## 8. How Phases 4 to 8 are run (2026-12-24)
 
 **Decision:** the remaining phases are run without stopping and without quizzes. Choices that
-I have not reviewed yet are marked **"to review"**. The final choices are committed before the test
+I had not reviewed yet were marked **"to review"**. I read and accepted all of them (decisions 9 to 16)
+on 2026-12-25, after the tests were finished. The final choices are committed before the test
 set is used once, and nothing changes after it.
 
 **Whose call:** mine.
 
 ## 9. How the baselines are built (Phase 5, 2026-12-24)
 
-**Status:** to review. Fixed before any baseline was run.
+**Status:** accepted on 2026-12-25. Fixed before any baseline was run.
 
 - **Length-only:** the score is the number of words. Nothing is trained.
 - **Full-stop rule:** the score is 1 if the answer ends with a full stop. Added
@@ -231,7 +232,7 @@ set is used once, and nothing changes after it.
 **Decision:** add a rule that flags an answer when it is not found word for word in
 the evidence, ignoring case and punctuation.
 
-**Status:** to review. Added after seeing validation results.
+**Status:** accepted on 2026-12-25. Added after seeing validation results.
 
 **Why:** Phase 5 asks me to investigate when a model that should fail does well. On
 validation, 94% of right answers are copied from the evidence, against 1% of
@@ -249,7 +250,7 @@ beat it to show that understanding the evidence adds something on this data.
 
 ## 11. How the NLI tests are built (Phase 6, 2026-12-24)
 
-**Status:** to review. Fixed before any NLI score existed.
+**Status:** accepted on 2026-12-25. Fixed before any NLI score existed.
 
 - **Model:** cross-encoder/nli-deberta-v3-xsmall, the smallest of the four candidates considered (284 MB, Apache 2.0 licence), so it fits a CPU. It is used as it is,
   without training on my data.
@@ -286,7 +287,7 @@ and of the answer-only model were already known.
 | Only the right answer copied | 1,861 | not in the subset |
 | Only the hallucinated answer copied | 0 | not in the subset |
 
-**Too small?** To review, but fixed before counting: a group with a margin
+**Too small?** Accepted on 2026-12-25, and fixed before counting: a group with a margin
 above 10 points (fewer than 96 records) is too small, because I accepted about 9
 points for similar length.
 - The whole subset is large enough to report, with its uncertainty.
@@ -304,7 +305,7 @@ points for similar length.
   comparison is against length-only and answer-only on the same records.
 
 **Use:** all models are compared on it on validation, with the thresholds already
-chosen on full validation. To review: the same view is also shown in
+chosen on full validation. Accepted on 2026-12-25: the same view is also shown in
 the single test run, because it was fixed before that run. It is not used to choose
 anything.
 
@@ -313,19 +314,22 @@ anything.
 **Decision:** NLI gets the question followed by the answer. The wrong-evidence test,
 the sentence-by-sentence test and the final run use this input.
 
-**Status:** to review. It follows the rule written in
+**Status:** accepted on 2026-12-25. It follows the rule written in
 docs/experiments.md before any NLI score existed.
 
 **Why:** AUROC on all validation records is 0.62, against 0.46 for the answer alone. The
 difference is 0.17, with a 95% interval of 0.15 to 0.18.
 
-**Also to review:** sentence by sentence was run on all of validation,
+**Also accepted on 2026-12-25:** sentence by sentence was run on all of validation,
 because the 300-record sample took only 5 minutes. No model was tuned further after
 these weak results.
 
 ## 14. Final model and test plan (Phase 8, 2026-12-24)
 
-**Status:** to review. Written and committed before the test run.
+**Status:** accepted on 2026-12-25. Written and committed before the test run.
+
+Accepted because it followed the rule fixed before the test. The 70% rule was a weak choice, and
+version 2 replaced it.
 
 **Final model:** the TF-IDF classifier, with a flag at a score of 0.0312 or more. It
 follows decision 1: highest recall on validation with precision of at least 70%.
@@ -364,7 +368,7 @@ check, before loading any test record. No score or result was produced.
 same model, thresholds and code as in commit eb39a7d. That run was interrupted: see
 decision 16.
 
-**Status:** to review.
+**Status:** accepted on 2026-12-25.
 
 ## 16. The test run was interrupted and restarted (Phase 8, 2026-12-24)
 
@@ -389,4 +393,4 @@ metrics only after all nine models have finished, and it never got that far.
 **What it means:** the test answers were partly scored twice, but the results were
 computed only once, and nothing was chosen or changed in between.
 
-**Whose call:** the rule for an interrupted run is mine. The code change is to review.
+**Whose call:** the rule for an interrupted run is mine. The code change was accepted on 2026-12-25.

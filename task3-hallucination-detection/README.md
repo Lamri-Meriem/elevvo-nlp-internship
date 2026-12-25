@@ -155,7 +155,7 @@ The explanations of single errors were not manually verified. More examples are 
 - **The miss cost of 10 is my choice.** So are the 90% minimum and the single template I tried.
 
 **Version 1**
-- **The 70% precision minimum is my choice,** and it caused many of the false alarms.
+- **The 70% precision minimum was my choice, and a weak one.** It caused many of the false alarms, and version 2 replaced it.
 - **Precision falls to 0.64** on the 116 test records whose two answers have a similar length, below that minimum.
 - **No version 1 model has shown that it checks the evidence once copying cannot help.**
 - **The two controlled views are small** (116 records each), and other style clues remain.
@@ -166,7 +166,7 @@ The explanations of single errors were not manually verified. More examples are 
 **Models and choices (both versions)**
 - **Only two pretrained checkers were tested,** a small NLI model and MiniCheck, without training them on this data. This is not a result about NLI in general.
 - **The score is not a calibrated probability.**
-- **Many choices are still to be reviewed.** They are marked "to review" in [docs/decisions.md](docs/decisions.md).
+- **Some version 1 choices were reviewed late.** I read and accepted decisions 9 to 16 on 2026-12-25, after the tests were finished ([docs/decisions.md](docs/decisions.md)).
 
 ## 9. What I learned
 

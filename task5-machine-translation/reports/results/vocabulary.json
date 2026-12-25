@@ -1,0 +1,20 @@
+{
+ "main": {
+  "model": "Helsinki-NLP/opus-mt-en-fr",
+  "missing": {
+   "signs": "",
+   "quotes": "’",
+   "French letters": "",
+   "letters of other languages": ""
+  }
+ },
+ "second": {
+  "model": "Helsinki-NLP/opus-mt-tc-big-en-fr",
+  "missing": {
+   "signs": "@#",
+   "quotes": "",
+   "French letters": "äöüÿæÂÇÈÊÎÔŒ",
+   "letters of other languages": "áãåíñóõúışğćčđłńřśšýžțßø"
+  }
+ }
+}

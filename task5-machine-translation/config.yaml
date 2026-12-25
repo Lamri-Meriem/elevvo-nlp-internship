@@ -1,0 +1,43 @@
+# Single source of settings. Everything here was fixed before any score was computed.
+seed: 42
+
+data:
+  dataset: Nicolas-BZRD/Parallel_Global_Voices_English_French
+  revision: fddb328cad72d4e8eff6368bc2a8da9e86fd4c02
+  file: data/train-00000-of-00001-39372d4d4f86fced.parquet
+  sha256: ffbc2d2196a42f3e01785b0ac5033969ef8ddd5ea4449673a7be243ae54ef307
+
+cleaning:
+  min_words: 5            # English side; shorter lines are mostly titles and labels
+  max_words: 80
+  language_probability: 0.9   # a side is "wrong language" only if the detector is at least this sure
+
+sample:
+  pilot: 200              # used to write and try the code, never scored as a result
+  evaluation: 3000
+
+alignment:
+  model: sentence-transformers/LaBSE
+  # The cutoff is the 99th percentile of the similarity between a pilot sentence and the French
+  # of the NEXT pilot row in the corpus (a wrong but related translation).
+  wrong_pair_percentile: 99
+
+models:
+  main:
+    name: Helsinki-NLP/opus-mt-en-fr
+    revision: dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18
+  second:
+    name: Helsinki-NLP/opus-mt-tc-big-en-fr
+    revision: 6e062862ced6f5622a589ab2aadc2a1d4978db78
+
+decoding:                 # the default beam size of both models
+  num_beams: 4
+  max_new_tokens: 256
+  batch_size: 32
+
+evaluation:
+  bootstrap_samples: 1000
+
+tracking:
+  project: machine-translation
+  dir: .trackio           # used as TRACKIO_DIR, local only

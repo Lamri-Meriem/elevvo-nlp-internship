@@ -1,0 +1,17 @@
+# Environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Private notes for the assistant
+CLAUDE.md
+
+# Local data, Kaggle files and tracking (never committed)
+data/
+kaggle_work/
+.trackio/
+
+# Secrets and local settings
+.env
+.claude/

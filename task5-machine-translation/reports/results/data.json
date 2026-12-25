@@ -1,0 +1,109 @@
+{
+ "credit": "Sentences from Parallel Global Voices (English-French), made by the NLP group of ILSP from Global Voices (https://globalvoices.org), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+ "rows": 342060,
+ "exact_duplicate_pairs": 0,
+ "marked": {
+  "empty": 0,
+  "same_text": 28,
+  "repeated_english": 1670,
+  "repeated_french": 731,
+  "too_short": 14121,
+  "too_long": 546,
+  "wrong_language_en": 202,
+  "wrong_language_fr": 587
+ },
+ "removed": 17010,
+ "kept": 325050,
+ "words_en_median": 17.0,
+ "words_fr_median": 19.0,
+ "length_ratio_min_max": [
+  0.56,
+  1.67
+ ],
+ "wrong_language_examples": {
+  "en": [
+   {
+    "id": 3000,
+    "en": "Es totalmente absurdo pensar que un país carezca de educación pública…La modernización de la institución y la capacitación de sus empleados son urgentes",
+    "fr": "Albedrio [ES], répond qu'il est totalement absurde de penser de cette façon Es totalmente absurdo pensar que un país carezca de educación pública…La modernización de la institución y la capacitación de sus empleados son urgentes"
+   },
+   {
+    "id": 4509,
+    "en": "N'ont-ils pas eux aussi droit à une vraie démocratie?  Pas une démocratie de façade qui nous sert ensuite de justification facile pour renvoyer ces africains indésirables dans leur pays où ils n'ont aucun avenir.",
+    "fr": "Combien de temps encore faudra-t-il attendre pour qu'un Président de la République de la France, patrie des droits de l'Homme, cesse cette hypocrisie vis-à vis de l'Afrique francophone depuis les indépendances?"
+   },
+   {
+    "id": 4527,
+    "en": "Sarkozy doit recevoir en moins de six mois de prise du pouvoir Bongo et Sassou les deux plus grandes crapules de l'Afrique.",
+    "fr": "Celui-là meme qui a fait bruler le drapeau de la France par des voyous conduits dans des bus devant l'amabsaade de France a BZV avec l'organisation de certains membres de son gouvernement."
+   },
+   {
+    "id": 5768,
+    "en": "Celà reste un devoir par respect des origines.  Trouver alors ce qu'il faut préserver, et les transmettre, les traduire.”",
+    "fr": "“D'abord, à travers l'Art, entretenir et enrichir la “Mémoire Collective ” des Malgaches."
+   },
+   {
+    "id": 5934,
+    "en": "Mohamed Daewji,Rostam na Arfi wa Mpanda ni wabunge waliochaguliwa na wananchi kwa kuwaona wanafaa.",
+    "fr": "Pourquoi ne nous plaignons nous pas des membres de parlement de souche arabe ou asiatique???"
+   },
+   {
+    "id": 5935,
+    "en": "Baba wa taifa Mwalimu Nyerere aliwachagua Jamal,Derek Bryson na Alnoor Kassam. Hao ni wahidni na mzungu waliokuwa kwenye baraza la mawaziri.",
+    "fr": "Mohamed Dewki, Rostam et Arfi de Mpanda, les gens les ont élus après avoir vu qu'ils peuvent nous guider."
+   },
+   {
+    "id": 5936,
+    "en": "Bryson alikuwa kipenzi cha watu wa kinondoni na watu hawakuangalia rangi yake. Leo hii tumeanza kuwabagua ndugu zetu kwa kusema ni wahindi au wazungu.",
+    "fr": "Le père de la Nation, Mwalimy Nyerere a donné des postes importants a Jama, Derck Byceson et Al Noor Kassam."
+   },
+   {
+    "id": 5937,
+    "en": "La msingi ni kwamba mtu akiwa mtanzania ana haki zote bila kujali rangi yake.",
+    "fr": "Ceux-ci sont Indiens et un Européen a servi dans le cabinet."
+   }
+  ],
+  "fr": [
+   {
+    "id": 104,
+    "en": "Since Sudan belongs to both the African Union and Arab League, I wonder if Sudanese women see Sudan as an African or Arab country.",
+    "fr": "It's a tough question to answer for the simple reason that I'm only given the option of choosing between “Arab” or “African”.  I don't see Sudan as being either one or the other."
+   },
+   {
+    "id": 112,
+    "en": "Therefore Sudan is an Afro-Arab country.",
+    "fr": "So, which one do we belong to more?"
+   },
+   {
+    "id": 114,
+    "en": "As I've presented, ethnically speaking we Sudanese are mainly African but culturally we're more Arab than African (thanks to Arabization).",
+    "fr": "In order to give an answer, I have to ask another question.  Which one plays a bigger role in forming one's identity?"
+   },
+   {
+    "id": 121,
+    "en": "Being born in UAE and having lived there pretty much most of my life I was brought up around a lot of people from many different backgrounds, especially Arab countries.",
+    "fr": "…I didn't know who I was and never completely felt the security that stems from the sense of belonging.  Throughout my life I hated labels, stigmas, and stereotypes people tend to create about each other."
+   },
+   {
+    "id": 124,
+    "en": "I hated having to classify myself as one thing and one thing only and how could that be when I am a variety of emotions, experiences, backgrounds, and beliefs",
+    "fr": "He di-ver-sified to beautify our land Why y'all letting grass grow under your feet?  Help the Muslim cause (pause) by following its creed Supercilious superficial that's how you proceed ?"
+   },
+   {
+    "id": 125,
+    "en": "I hated to define myself based on demographics that I hadn't chosen for myself",
+    "fr": "Is that how you live?  (Pause) by seeing us bleed !!"
+   },
+   {
+    "id": 133,
+    "en": "Someone by the name of CommonSense commented the following on Hipster's post which sums up what many Sudanese feel:",
+    "fr": "I once had a discussion with a colleague from North Sudan about the question of national dress and national food in Sudan."
+   },
+   {
+    "id": 134,
+    "en": "Sudanese people always delving into the identity issue.",
+    "fr": "It was interesting how he feels strongly about it."
+   }
+  ]
+ }
+}

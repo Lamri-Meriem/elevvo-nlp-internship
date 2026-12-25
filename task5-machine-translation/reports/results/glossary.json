@@ -1,0 +1,85 @@
+{
+ "note": "Share of human translations, outside the sample, that use a usual form.",
+ "terms": {
+  "blogger": {
+   "rows": 9977,
+   "usual_form_in_reference": 0.893
+  },
+  "netizen": {
+   "rows": 1713,
+   "usual_form_in_reference": 0.853
+  },
+  "social media": {
+   "rows": 2034,
+   "usual_form_in_reference": 0.896
+  },
+  "citizen media": {
+   "rows": 573,
+   "usual_form_in_reference": 0.663
+  },
+  "blog post": {
+   "rows": 3036,
+   "usual_form_in_reference": 0.816
+  },
+  "activist": {
+   "rows": 3674,
+   "usual_form_in_reference": 0.854
+  },
+  "protester": {
+   "rows": 3416,
+   "usual_form_in_reference": 0.86
+  },
+  "human rights": {
+   "rows": 2760,
+   "usual_form_in_reference": 0.821
+  },
+  "freedom of expression": {
+   "rows": 1047,
+   "usual_form_in_reference": 0.883
+  },
+  "mainland China": {
+   "rows": 314,
+   "usual_form_in_reference": 0.729
+  },
+  "special coverage": {
+   "rows": 520,
+   "usual_form_in_reference": 0.692
+  },
+  "crackdown": {
+   "rows": 387,
+   "usual_form_in_reference": 0.726
+  },
+  "whistleblower": {
+   "rows": 68,
+   "usual_form_in_reference": 0.588
+  },
+  "lawmaker": {
+   "rows": 249,
+   "usual_form_in_reference": 0.855
+  },
+  "ruling party": {
+   "rows": 281,
+   "usual_form_in_reference": 0.747
+  },
+  "advocacy": {
+   "rows": 658,
+   "usual_form_in_reference": 0.731
+  },
+  "footage": {
+   "rows": 301,
+   "usual_form_in_reference": 0.884
+  },
+  "hashtag": {
+   "rows": 1123,
+   "usual_form_in_reference": 0.801
+  },
+  "indigenous": {
+   "rows": 1510,
+   "usual_form_in_reference": 0.838
+  },
+  "government": {
+   "rows": 12568,
+   "usual_form_in_reference": 0.893
+  }
+ }
+}

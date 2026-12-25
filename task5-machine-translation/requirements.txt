@@ -1,0 +1,15 @@
+# Direct dependencies only. Python 3.12. No GPU library is needed here: the translations were made on Kaggle.
+
+# Scores
+sacrebleu==2.6.0
+
+# Data and language check
+pandas==3.1.2
+pyarrow==27.0.0
+py3langid==0.4.0
+
+# Tracking, charts, tests, config
+trackio==0.47.1
+matplotlib==3.11.2
+pytest==9.2.0
+PyYAML==6.0.5

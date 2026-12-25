@@ -20,7 +20,7 @@ def rule_labels(name, mentions, seed=42):
         return np.arange(len(mentions))
     if name == "together":
         return group_labels(mentions, 0)
-    exact = group_labels(mentions, mentions.norm)
+    exact = group_labels(mentions, mentions.norm).copy()
     if name == "shuffled":
         rng = np.random.default_rng(seed)
         for rows in mentions.groupby("topic", sort=False).indices.values():

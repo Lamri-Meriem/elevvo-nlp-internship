@@ -82,16 +82,18 @@ The second line comes from an automatic check that was fixed before the evaluati
 |---|---|---|---|---|
 | All quotation marks lost | 252 | **195** | 8 | 19 |
 | `@`, `#` or a foreign letter lost, automatic check | 203 | 0 | **at least 157** | 2 |
-| The same, full count (made later, after a review) | 2,887 | 2 | **175 (6.1%)** | 15 |
+| Full count, with a wider definition (made later, after a review) | 2,887 | 2 | **175 (6.1%)** | 15 |
 | Language tag such as `[es]` changed into another language | 120 | **14** | 1 | 0 |
 | Language tag gone | 120 | 19 | 63 | 63 |
 | First letter of a French word lost | 2,887 | 0 | **5** | 0 |
 | Runaway output: the same signs again and again | 2,887 | **4** | 0 | not counted |
 
+The human column does not add up (2 found by the check + 2 in the 18 missed sentences = 4, not 15) because the definitions differ: the check only counts a name that is still there but damaged ("Medelln"), while the full count also counts 11 sentences where the translators left the sign or name out, translated it, or used a plain spelling ("Chavez", "Bogota").
+
 - **Language tags.** The main model changes "[fr]" into "[en]" for example, so the reader gets wrong information. A missing tag is not an error: the human translators leave it out as often as the second model.
 - **First letters.** The second model has no `Ç` and no `Ê`: "Ça fait partie du processus" would be right, but it writes "a fait partie du processus".
-- **At least 157, or 175?** The check missed 18 sentences: the plain spelling was elsewhere in the text ("São Paulo" next to "Sao Jose"), the word did not look like a name, or the `@` or `#` word was also changed, translated or removed. In these 18 sentences, the main model and the human translators each lose a character in 2, the second model in all 18.
-- **Rule of the full count:** a character is lost if the translation has fewer `@`, `#` or foreign letters than the source. It covers the ones that are not in the vocabulary of the second model. Other alphabets, such as Arabic, are not counted. The human translators often leave a sign out on purpose.
+- **At least 157, or 175?** For the second model, the check missed 18 sentences: the plain spelling was elsewhere in the text ("São Paulo" next to "Sao Jose"), the word did not look like a name, or the `@` or `#` word was also changed, translated or removed. In these 18 sentences, the main model and the human translators each lose a character in 2, the second model in all 18.
+- **Rule of the full count:** a character is lost if the translation has fewer `@`, `#` or foreign letters than the source. It covers the ones that are not in the vocabulary of the second model. Other alphabets, such as Arabic, are not counted. The human translators sometimes leave a sign out or choose a plain spelling, so their 15 are not all errors.
 - **In the 100 sentences,** the reading found 10 sentences with this problem (one has both a lost name and a lost `@`). The check finds 9 of them, where 5 or 6 are expected in a random sample of this size. Chance can explain most of the gap.
 - **Runaway output.** The worst one is "Commenter" followed by dashes, 3,847 characters in total.
 

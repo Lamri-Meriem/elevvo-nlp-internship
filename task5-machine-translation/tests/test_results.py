@@ -101,3 +101,10 @@ def test_totals_without_language_tags():
     new, old = data["without_missing_language_tags"], data["differences"]
     assert new["any error"]["main"] == data["summary"]["main"]["texts_with_an_error"]
     assert new["serious error"]["p_value"] == old["serious error"]["p_value"] and new["name"]["p_value"] == old["name"]["p_value"]
+
+
+def test_why_the_two_counts_of_lost_characters_differ():
+    """Full count = found by the check + the 18 sentences it missed + a loss that is not a damaged name (human text only)."""
+    checks, full = saved("checks.json")["checks"]["characters_dropped"], saved("explain.json")["lost_signs"]
+    rest = {s: full["lost"][s] - checks[s]["flagged"] - full["missed_by_the_check"]["lost"][s] for s in ("fr", "main", "second")}
+    assert rest == {"fr": 11, "main": 0, "second": 0}

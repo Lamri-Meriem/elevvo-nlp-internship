@@ -131,7 +131,7 @@ This part was made after the scores were seen. All numbers use one style of quot
 | Negation | 1 → 0 | 100 sentences, automatic reading | Too few to be sure |
 | **Worse** | | | |
 | `@`, `#` or a foreign letter lost, automatic check | 0 → at least 157 | 203 sentences | Yes |
-| The same, full count | 2 → 175 | 2,887 sentences | Yes |
+| Full count, with a wider definition | 2 → 175 | 2,887 sentences | Yes |
 | French word broken at the start: "Être" → "tre", "Ça" → "a" | 0 → 5 | 2,887 sentences | Few, but the cause is known |
 | Named entities | 7 → 14 | 100 sentences, automatic reading | No (p = 0.09) |
 
@@ -169,13 +169,15 @@ Errors were counted in two ways, both automatic. The full tables and more exampl
 |---|---|---|---|---|---|
 | All quotation marks lost | 252 sentences | **195** | 8 | 19 | The reader no longer sees who is speaking |
 | `@`, `#` or a foreign letter lost, automatic check | 203 sentences | 0 | **at least 157** | 2 | "Medellín" → "Medelln" |
-| The same, full count | 2,887 sentences | 2 | **175 (6.1%)** | 15 | "São Paulo" → "So Paulo" |
+| Full count, with a wider definition | 2,887 sentences | 2 | **175 (6.1%)** | 15 | "São Paulo" → "So Paulo" |
 | Language tag changed into another language | 120 sentences | **14** | 1 | 0 | "[fr]" → "[en]" (main) |
 | Whole sentence missing | 146 with two sentences or more | 5 | 9 | 15 flags, not read | "She believes little words will do." is gone (second) |
 | Word-for-word translation | 100 sentences, automatic reading | **12** | 7 | – | "spread the word" → "répandre le mot" (main) |
 | Wrong sense of a word | 100 sentences, automatic reading | **9** | 7 | – | "pool of photos" → "piscine de photos" (main) |
 
-**Why two counts of lost characters?** The check was written before the evaluation translations were opened. The full count was made later, after a review. The check missed 18 sentences: the plain spelling was elsewhere in the text ("Sao Jose"), the word did not look like a name, or the `@` or `#` word was also changed, translated or removed. In these 18 sentences, the main model and the human translators each lose a character in 2.
+The human column does not add up (2 found by the check + 2 in the 18 missed sentences = 4, not 15) because the definitions differ: the check only counts a name that is still there but damaged ("Medelln"), while the full count also counts 11 sentences where the translators left the sign or name out, translated it, or used a plain spelling ("Chavez", "Bogota").
+
+**Why two counts of lost characters?** The check was written before the evaluation translations were opened. The full count was made later, after a review. For the second model, the check missed 18 sentences: the plain spelling was elsewhere in the text ("Sao Jose"), the word did not look like a name, or the `@` or `#` word was also changed, translated or removed. In these 18 sentences, the main model and the human translators each lose a character in 2.
 
 **Negation** errors are rare but dangerous. The main model turned "its never bad to prepare" into "c'est toujours mal de se préparer". The second one turned "Lawyers Back Candidates" into "les avocats ne peuvent pas soutenir les candidats".
 

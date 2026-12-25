@@ -3,7 +3,7 @@ import numpy as np
 from rapidfuzz import process
 from rapidfuzz.distance import Levenshtein
 
-from src.cluster import build_trees, group_labels
+from src.cluster import build_trees, cut, group_labels
 from src.embed import vectors
 from src.metrics import words
 
@@ -52,3 +52,31 @@ def trees_for(name, mentions, split):
         return build_trees(mentions, overlap_similarity(mentions), "average")
     model, with_sentence, method = EMBEDDINGS[name]
     return build_trees(mentions, cosine_similarity(vectors(mentions, split, model, with_sentence)), method)
+
+
+def frozen():
+    """The final choices, all made on validation."""
+    from src.data import ROOT, read_json
+    return read_json(ROOT / "reports" / "results" / "frozen.json")
+
+
+def final_vectors(mentions, split):
+    """Vectors of the final model (the general model trained on SciCo)."""
+    from src.finetune import load_finetuned
+    from src.ideas import mention_texts, saved_vectors
+    epoch = frozen()["final"]["epoch"]
+    return saved_vectors(f"{split}_finetuned_{epoch}", mention_texts(mentions), lambda: load_finetuned(epoch))
+
+
+def mixed_similarity(mentions, x, weight):
+    """weight x cosine similarity + (1 - weight) x word overlap."""
+    cosine, overlap = cosine_similarity(x), overlap_similarity(mentions)
+    if weight == 1:
+        return cosine
+    return lambda rows: weight * cosine(rows) + (1 - weight) * overlap(rows)
+
+
+def final_labels(mentions, split):
+    final = frozen()["final"]
+    sim = mixed_similarity(mentions, final_vectors(mentions, split), final["cosine_weight"])
+    return cut(build_trees(mentions, sim, "average"), final["threshold"])

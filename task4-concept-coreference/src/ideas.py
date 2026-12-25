@@ -75,3 +75,17 @@ if __name__ == "__main__":
             x = saved_vectors(f"validation_finetuned_{epoch}", mention_texts(rows), lambda: load_finetuned(epoch))
             judge(f"finetune_epoch_{epoch}", rows, pairs, build_trees(rows, cosine_similarity(x), "average"), before,
                   sum(e["seconds"] for e in done[:epoch]), train_loss=done[epoch - 1]["loss"])
+    if sys.argv[1] == "mix":
+        # one weight for all topics, tried in steps of 0.1
+        from src.systems import mixed_similarity
+        epoch = int(sys.argv[2])
+        x = np.load(FOLDER / f"validation_finetuned_{epoch}.npy")
+        only = build_trees(rows, cosine_similarity(x), "average")
+        before = cut(only, best_threshold(only, pairs)[0])
+        curves = {}
+        for weight in np.round(np.arange(0.1, 1, 0.1), 1):
+            trees = build_trees(rows, mixed_similarity(rows, x, float(weight)), "average")
+            curves[float(weight)] = max(c["f1"] for c in best_threshold(trees, pairs)[1])
+        weight = max(curves, key=curves.get)
+        judge("mix", rows, pairs, build_trees(rows, mixed_similarity(rows, x, weight), "average"), before,
+              time.time() - start, cosine_weight=weight, f1_by_weight={str(k): v for k, v in curves.items()})

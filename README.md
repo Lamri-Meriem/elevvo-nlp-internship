@@ -11,7 +11,7 @@ This repository contains my work on the Level 3 (advanced) NLP tasks. Each task 
 |---|------|----------|---------------|--------|
 | 1 | [Question Answering with Transformers](task1-question-answering/) | DistilBERT, BERT-base, RoBERTa-base (SQuAD v1.1) | Best, RoBERTa-base: EM **82.92** / F1 **90.14** | ✅ Done |
 | 2 | [Text Summarization](task2-summarization/) | BART / T5 | ROUGE – _TBD_ | 🚧 Not started |
-| 3 | [Hallucination Detection](task3-hallucination-detection/) | Copy rule, TF-IDF, NLI cross-encoder, MiniCheck | Best, not-copied rule: P **0.96** / R **0.995** / F1 **0.97** | ✅ Done |
+| 3 | [Hallucination Detection](task3-hallucination-detection/) | Not-copied rule, TF-IDF, NLI cross-encoder, MiniCheck | Best, not-copied rule: P **0.96** / R **0.995** / F1 **0.97** | ✅ Done |
 | 5 | [Machine Translation Evaluation](task5-machine-translation/) | opus-mt-en-fr | BLEU / chrF – _TBD_ | 🚧 Not started |
 
 **About the Task 3 result:** the best model is a one-line rule that flags an answer if it is not copied word for word from the evidence. It wins because right answers in this dataset are mostly copied, not because it understands them, and it is clearly worse than TF-IDF on hard cases. On the same test, TF-IDF reaches F1 0.95, MiniCheck 0.65 and the small NLI cross-encoder 0.28. See the [Task 3 README](task3-hallucination-detection/) for the limits.
@@ -35,7 +35,7 @@ pip install -r requirements.txt
 
 Notebooks are written to run on Google Colab (free GPU).
 
-Task 3 is separate: it has its own pinned `requirements.txt` and runs on a normal laptop with Python 3.12. See [how to run it](task3-hallucination-detection/README.md#run-it).
+Task 3 is separate: it has its own pinned `requirements.txt` and runs on a normal laptop with Python 3.12. Only the MiniCheck comparison was run on a free Kaggle GPU. See [how to run it](task3-hallucination-detection/README.md#run-it).
 
 ## Reproducibility
 

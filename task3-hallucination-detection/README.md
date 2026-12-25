@@ -170,12 +170,10 @@ The explanations of single errors were not manually verified. More examples are 
 
 ## 9. What I learned
 
-- A good score is not proof of understanding. Here the dataset rewards shortcuts, and the checks that show this matter more than the best score.
-- A one-line rule can beat a trained classifier and pretrained models when the data is easy to match word for word.
-- The rule for choosing a threshold matters. Once precision was above 70%, my version 1 rule ignored extra false alarms: 831 of them, against 28 with the best-F1 threshold (but 80 misses instead of 7).
-- Report hard cases separately. The best model on all records is clearly worse than TF-IDF on hard cases.
-- Giving a model the wrong evidence is a simple way to see whether it uses the evidence at all.
-- Fix the choices before the test and use it once. This is why version 2 needed a new test set.
+- A good score does not prove that a model understands. On this dataset, a one-line rule had the lowest review cost of all the models I tested.
+- The rule wins because right answers are usually copied from the text. It fails when a wrong answer is copied too.
+- My first rule for choosing the threshold was a mistake: it gave 831 false alarms. Next time, I will decide how much a miss and a false alarm cost before choosing.
+- Simple clues like length and punctuation were very strong here. Next time, I will look for shortcuts before training anything.
 
 ## 10. Next steps / bonus
 

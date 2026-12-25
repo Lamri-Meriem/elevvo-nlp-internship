@@ -73,5 +73,17 @@
   "0f76ee4fb2048b72cf1f4f51f0fe69fd6dac72d0",
   "b1ebb25fd26ee30b9d0ab3e9091df75a50e50bf6",
   "29e88f0083405bd6b85594e55a5a47a06214673c"
- ]
+ ],
+ "do_the_scores_see_it": {
+  "error": {
+   "summaries": 6,
+   "mean_rouge2": 20.1,
+   "minicheck_flags": 2
+  },
+  "ok": {
+   "summaries": 34,
+   "mean_rouge2": 22.3,
+   "minicheck_flags": 2
+  }
+ }
 }

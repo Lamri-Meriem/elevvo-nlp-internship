@@ -82,6 +82,19 @@ def parse(path):
     return result
 
 
+def seen_by_scores(out, notes):
+    """ROUGE-2 and MiniCheck on the 40 summaries that were read. Added after the scores."""
+    if not (RESULTS / "per_article.json").exists():
+        return None
+    per, where = read_json(RESULTS / "per_article.json"), {x[:8]: i for i, x in enumerate(out["ids"])}
+    limit, result = load_config()["fact_check"]["threshold"], {}
+    for verdict in ("error", "ok"):
+        rows = [where[k] for k, v in notes.items() if v["verdict"] == verdict]
+        result[verdict] = {"summaries": len(rows), "mean_rouge2": round(sum(per["bart"][i][1] for i in rows) / len(rows), 1),
+                           "minicheck_flags": sum(min(out["support"]["main"][i]) < limit for i in rows)}
+    return result
+
+
 def save():
     out, rows = load()
     notes, flags = parse(RESULTS / "reading_notes.txt"), parse(RESULTS / "flags_notes.txt")
@@ -98,7 +111,7 @@ def save():
         "note": "An automatic reading, made during an unattended run. No person has checked it.",
         "sample": {"read": len(ids), "with_an_error": sum(v["verdict"] == "error" for v in notes.values()),
                    "by_type": {t: sum(v["type"] == t for v in notes.values()) for t in types}},
-        "flags": by_check, "sample_ids": ids})
+        "flags": by_check, "sample_ids": ids, "do_the_scores_see_it": seen_by_scores(out, notes)})
     print(read_json(RESULTS / "reading.json")["sample"], by_check)
 
 

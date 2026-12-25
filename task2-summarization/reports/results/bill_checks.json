@@ -1,0 +1,264 @@
+{
+ "note": "Made after the scores were seen.",
+ "training_summaries": 18098,
+ "test_summaries_by_share_in_one_training_summary": {
+  "at_least_0.1": 222,
+  "at_least_0.3": 62,
+  "at_least_0.5": 26,
+  "at_least_0.8": 9,
+  "at_least_1.0": 1
+ },
+ "views": {
+  "all bills": {
+   "bills": 1000,
+   "before": {
+    "rouge1": {
+     "score": 27.88,
+     "interval": [
+      27.21,
+      28.56
+     ]
+    },
+    "rouge2": {
+     "score": 13.2,
+     "interval": [
+      12.67,
+      13.74
+     ]
+    },
+    "rougeLsum": {
+     "score": 23.92,
+     "interval": [
+      23.35,
+      24.51
+     ]
+    }
+   },
+   "after": {
+    "rouge1": {
+     "score": 53.42,
+     "interval": [
+      52.57,
+      54.25
+     ]
+    },
+    "rouge2": {
+     "score": 33.22,
+     "interval": [
+      32.36,
+      34.05
+     ]
+    },
+    "rougeLsum": {
+     "score": 47.71,
+     "interval": [
+      46.87,
+      48.56
+     ]
+    }
+   },
+   "after_minus_before": {
+    "rouge1": {
+     "score": 25.54,
+     "interval": [
+      24.41,
+      26.66
+     ]
+    },
+    "rouge2": {
+     "score": 20.03,
+     "interval": [
+      19.08,
+      20.96
+     ]
+    },
+    "rougeLsum": {
+     "score": 23.79,
+     "interval": [
+      22.77,
+      24.82
+     ]
+    }
+   }
+  },
+  "less than half in one training summary": {
+   "bills": 974,
+   "before": {
+    "rouge1": {
+     "score": 27.93,
+     "interval": [
+      27.25,
+      28.62
+     ]
+    },
+    "rouge2": {
+     "score": 13.24,
+     "interval": [
+      12.68,
+      13.82
+     ]
+    },
+    "rougeLsum": {
+     "score": 23.97,
+     "interval": [
+      23.38,
+      24.58
+     ]
+    }
+   },
+   "after": {
+    "rouge1": {
+     "score": 53.37,
+     "interval": [
+      52.5,
+      54.26
+     ]
+    },
+    "rouge2": {
+     "score": 33.17,
+     "interval": [
+      32.32,
+      34.0
+     ]
+    },
+    "rougeLsum": {
+     "score": 47.65,
+     "interval": [
+      46.75,
+      48.53
+     ]
+    }
+   },
+   "after_minus_before": {
+    "rouge1": {
+     "score": 25.44,
+     "interval": [
+      24.28,
+      26.61
+     ]
+    },
+    "rouge2": {
+     "score": 19.93,
+     "interval": [
+      18.97,
+      20.85
+     ]
+    },
+    "rougeLsum": {
+     "score": 23.68,
+     "interval": [
+      22.59,
+      24.79
+     ]
+    }
+   }
+  },
+  "at least half in one training summary": {
+   "bills": 26,
+   "before": {
+    "rouge1": {
+     "score": 25.9,
+     "interval": [
+      21.19,
+      30.67
+     ]
+    },
+    "rouge2": {
+     "score": 11.6,
+     "interval": [
+      8.15,
+      15.46
+     ]
+    },
+    "rougeLsum": {
+     "score": 22.11,
+     "interval": [
+      18.32,
+      26.21
+     ]
+    }
+   },
+   "after": {
+    "rouge1": {
+     "score": 55.1,
+     "interval": [
+      50.46,
+      60.25
+     ]
+    },
+    "rouge2": {
+     "score": 35.25,
+     "interval": [
+      29.49,
+      41.76
+     ]
+    },
+    "rougeLsum": {
+     "score": 49.69,
+     "interval": [
+      44.73,
+      55.07
+     ]
+    }
+   },
+   "after_minus_before": {
+    "rouge1": {
+     "score": 29.2,
+     "interval": [
+      21.9,
+      36.46
+     ]
+    },
+    "rouge2": {
+     "score": 23.65,
+     "interval": [
+      17.78,
+      30.81
+     ]
+    },
+    "rougeLsum": {
+     "score": 27.58,
+     "interval": [
+      21.34,
+      34.18
+     ]
+    }
+   }
+  }
+ },
+ "numbers_not_in_the_bill": {
+  "before": {
+   "any": 37,
+   "year": 3,
+   "title_with_a_year_off_by_one": 3,
+   "other_number": 34,
+   "only_list_numbers": 0
+  },
+  "before_long": {
+   "any": 301,
+   "year": 106,
+   "title_with_a_year_off_by_one": 47,
+   "other_number": 228,
+   "only_list_numbers": 7
+  },
+  "after": {
+   "any": 92,
+   "year": 19,
+   "title_with_a_year_off_by_one": 12,
+   "other_number": 37,
+   "only_list_numbers": 36
+  },
+  "reference": {
+   "any": 101,
+   "year": 30,
+   "title_with_a_year_off_by_one": 4,
+   "other_number": 59,
+   "only_list_numbers": 21
+  }
+ },
+ "reading_of_flagged_bills": {
+  "note": "Automatic, not checked by hand. For the fine-tuned model only.",
+  "read": 20,
+  "real_errors": 9
+ }
+}

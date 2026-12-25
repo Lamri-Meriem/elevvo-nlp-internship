@@ -1,0 +1,23 @@
+# An automatic reading of 20 of the 92 bills where the fine-tuned model writes a number that is not in the bill (seed 42). Made during an unattended run, after the scores. No person has checked it.
+# error = the number is wrong or invented. ok = it only numbers the points of a list, such as "(7)".
+# row of the bill in the test split | verdict | type | note
+331 | ok | |
+333 | error | wrong_number | "at least 70% of the graduates", the bill says 60 percent.
+658 | ok | |
+669 | ok | |
+671 | ok | |
+890 | error | wrong_number | "PREP Act of 2017", the bill says 2016.
+1095 | ok | |
+1140 | error | invented | Money for "FY 2000 through 2003". The bill gives no years.
+1202 | error | wrong_number | "$12 million", the bill says $12,000,000,000.
+1219 | ok | |
+1343 | error | wrong_number | "STREAM Act of 2016", the bill says 2015.
+1421 | ok | |
+2023 | ok | |
+2396 | error | wrong_number | "FAST VOTER Act of 2013", the bill says "FAST Voting Act of 2012".
+2506 | ok | |
+2516 | error | wrong_number | "DRILL NOW Act of 2010", the bill says 2009.
+2618 | ok | |
+2758 | ok | |
+2889 | error | wrong_number | "$5,000" and "$10,000", the bill says $500,000 or 1 percent.
+3094 | error | invented | "Telecommunications Act of 1994". The bill does not name this act.

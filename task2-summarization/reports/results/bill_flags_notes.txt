@@ -8,7 +8,7 @@
 671 | ok | |
 890 | error | wrong_number | "PREP Act of 2017", the bill says 2016.
 1095 | ok | |
-1140 | error | invented | Money for "FY 2000 through 2003". The bill gives no years.
+1140 | error | invented | Money for "FY 2000 through 2003". The bill gives no years for the money.
 1202 | error | wrong_number | "$12 million", the bill says $12,000,000,000.
 1219 | ok | |
 1343 | error | wrong_number | "STREAM Act of 2016", the bill says 2015.

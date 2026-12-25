@@ -3,10 +3,28 @@
  "sample": {
   "read": 40,
   "with_an_error": 6,
+  "interval": [
+   0.0706,
+   0.2907
+  ],
   "by_type": {
    "invented": 2,
    "unclear": 2,
    "wrong_meaning": 1,
+   "wrong_name": 1
+  }
+ },
+ "sample_after_the_review": {
+  "read": 40,
+  "with_an_error": 8,
+  "interval": [
+   0.105,
+   0.3476
+  ],
+  "by_type": {
+   "invented": 3,
+   "unclear": 2,
+   "wrong_meaning": 2,
    "wrong_name": 1
   }
  },
@@ -76,14 +94,14 @@
  ],
  "do_the_scores_see_it": {
   "error": {
-   "summaries": 6,
-   "mean_rouge2": 20.1,
-   "minicheck_flags": 2
+   "summaries": 8,
+   "mean_rouge2": 17.9,
+   "minicheck_flags": 3
   },
   "ok": {
-   "summaries": 34,
-   "mean_rouge2": 22.3,
-   "minicheck_flags": 2
+   "summaries": 32,
+   "mean_rouge2": 23.0,
+   "minicheck_flags": 1
   }
  }
 }

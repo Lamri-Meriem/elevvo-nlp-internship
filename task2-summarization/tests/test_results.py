@@ -89,3 +89,20 @@ def test_no_full_text_in_the_results():
                 value = list(value.values())
             return max((longest(v) for v in value), default=0) if isinstance(value, list) else 0
         assert longest(read_json(path)) < 60, path.name
+
+
+def test_review_only_adds_errors_to_the_first_reading():
+    path = RESULTS / "reading.json"
+    if not path.exists():
+        pytest.skip("not read yet")
+    first, later = read_json(path)["sample"], read_json(path)["sample_after_the_review"]
+    assert first["read"] == later["read"] == 40
+    assert later["with_an_error"] == sum(later["by_type"].values()) >= first["with_an_error"]
+
+
+def test_kinds_of_numbers_cover_every_flagged_bill():
+    path = RESULTS / "bill_checks.json"
+    if not path.exists():
+        pytest.skip("not checked yet")
+    for kinds in read_json(path)["numbers_not_in_the_bill"].values():
+        assert max(kinds["year"], kinds["other_number"]) <= kinds["any"] - kinds["only_list_numbers"] <= kinds["year"] + kinds["other_number"]

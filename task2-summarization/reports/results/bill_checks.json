@@ -230,30 +230,38 @@
   "before": {
    "any": 37,
    "year": 3,
-   "title_with_a_year_off_by_one": 3,
+   "second_title_with_a_year_off_by_one": 0,
    "other_number": 34,
-   "only_list_numbers": 0
+   "only_list_numbers": 0,
+   "numbers_not_in_the_bill": 50,
+   "per_1000_words": 1.02
   },
   "before_long": {
    "any": 301,
    "year": 106,
-   "title_with_a_year_off_by_one": 47,
+   "second_title_with_a_year_off_by_one": 1,
    "other_number": 228,
-   "only_list_numbers": 7
+   "only_list_numbers": 7,
+   "numbers_not_in_the_bill": 706,
+   "per_1000_words": 4.56
   },
   "after": {
    "any": 92,
    "year": 19,
-   "title_with_a_year_off_by_one": 12,
+   "second_title_with_a_year_off_by_one": 11,
    "other_number": 37,
-   "only_list_numbers": 36
+   "only_list_numbers": 36,
+   "numbers_not_in_the_bill": 145,
+   "per_1000_words": 0.83
   },
   "reference": {
    "any": 101,
    "year": 30,
-   "title_with_a_year_off_by_one": 4,
+   "second_title_with_a_year_off_by_one": 0,
    "other_number": 59,
-   "only_list_numbers": 21
+   "only_list_numbers": 21,
+   "numbers_not_in_the_bill": 155,
+   "per_1000_words": 0.87
   }
  },
  "reading_of_flagged_bills": {

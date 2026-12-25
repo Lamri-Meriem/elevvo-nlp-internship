@@ -68,7 +68,7 @@ written during an unattended run and were not checked by hand.
 - **Problem:** checking generated text against a document with a very large model is expensive.
 - **Idea:** small models trained on examples made for this purpose.
 - **Useful here:** the RoBERTa version is the automatic fact check of this task. The default threshold is 0.5.
-- **Limits:** on summaries of CNN/DailyMail and XSum, its balanced accuracy is only 63.7% in Table 2 (50% is chance). So it is a hint, not
+- **Limits:** its balanced accuracy in Table 2 is only 63.7% on summaries of CNN/DailyMail, and 70.8% on XSum (50% is chance). So it is a hint, not
   a judge.
 
 ## 8. Pre-trained Summarization Distillation (Shleifer and Rush, 2020)

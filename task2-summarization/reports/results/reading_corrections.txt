@@ -1,0 +1,5 @@
+# Two verdicts of reading_notes.txt that a later review, also automatic, showed to be wrong. This came after the scores. The first notes were not changed.
+# The review also called 2 summaries borderline, and they stay ok: 03dc949f (a condition of the result is left out) and 42365049 (never says that the event is a marathon).
+# first 8 characters of the article id | verdict | type | note
+c793a520 | error | invented | "on Saturday". The article gives no day for the match.
+82b47b87 | error | wrong_meaning | "slave ancestor" is copied from the article, but a reader of the summary alone understands that the man was a slave. He owned slaves.

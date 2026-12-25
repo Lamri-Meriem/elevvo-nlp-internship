@@ -12,6 +12,7 @@ import sys
 from src.checks import CHECKS, check
 from src.data import RESULTS, load_config, read_json, write_json
 from src.evaluate import WORK, read_texts
+from src.rouge import wilson
 from src.text import sentences, words
 
 SAMPLE, FLAGS = 40, 25
@@ -106,12 +107,19 @@ def save():
         keys = [f"{k}:{rows[i]['id'][:8]}" for i in positions]
         by_check[k] = {"flagged": total, "read": len(keys), "real_errors": sum(flags[x]["verdict"] == "error" for x in keys)}
     assert len(flags) == sum(v["read"] for v in by_check.values())
-    types = sorted({v["type"] for v in notes.values() if v["type"]})
+    review = notes | parse(RESULTS / "reading_corrections.txt")
+    assert set(review) == set(notes)
+
+    def count(verdicts):
+        kinds = sorted({v["type"] for v in verdicts.values() if v["type"]})
+        errors = sum(v["verdict"] == "error" for v in verdicts.values())
+        return {"read": len(verdicts), "with_an_error": errors, "interval": wilson(errors, len(verdicts)),
+                "by_type": {t: sum(v["type"] == t for v in verdicts.values()) for t in kinds}}
+
     write_json(RESULTS / "reading.json", {
         "note": "An automatic reading, made during an unattended run. No person has checked it.",
-        "sample": {"read": len(ids), "with_an_error": sum(v["verdict"] == "error" for v in notes.values()),
-                   "by_type": {t: sum(v["type"] == t for v in notes.values()) for t in types}},
-        "flags": by_check, "sample_ids": ids, "do_the_scores_see_it": seen_by_scores(out, notes)})
+        "sample": count(notes), "sample_after_the_review": count(review),
+        "flags": by_check, "sample_ids": ids, "do_the_scores_see_it": seen_by_scores(out, review)})
     print(read_json(RESULTS / "reading.json")["sample"], by_check)
 
 

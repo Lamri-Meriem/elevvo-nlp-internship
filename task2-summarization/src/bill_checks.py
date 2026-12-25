@@ -34,18 +34,23 @@ def share():
 def numbers(texts, bills):
     """Bills with at least one number that is not in the bill, by kind. One bill can have several kinds."""
     from src.checks import number_not_in_article
-    count = dict.fromkeys(("any", "year", "title_with_a_year_off_by_one", "other_number", "only_list_numbers"), 0)
+    from src.text import words
+    count = dict.fromkeys(("any", "year", "second_title_with_a_year_off_by_one", "other_number", "only_list_numbers"), 0)
+    flags = size = 0
     for text, bill in zip(texts, bills):
         new = number_not_in_article(text, bill)
         years = [n for n in new if isinstance(n, int) and 1900 <= n <= 2035]
         other = [n for n in new if n not in years and f"({n})" not in text]
         count["any"] += bool(new)
         count["year"] += bool(years)
-        count["title_with_a_year_off_by_one"] += any(
-            f"Act of {y}" in text and (f"Act of {y - 1}" in bill or f"Act of {y + 1}" in bill) for y in years)
+        # "Long Name Act of 2016 or the SHORT Act of 2017", when the bill says 2016 for both
+        count["second_title_with_a_year_off_by_one"] += any(
+            re.search(rf"\bor (?:the )?[^.]{{1,80}}?Act of {y}", text) and (f"Act of {y - 1}" in bill or f"Act of {y + 1}" in bill)
+            for y in years)
+        flags, size = flags + len(new), size + len(words(text))
         count["other_number"] += bool(other)
         count["only_list_numbers"] += bool(new) and not years and not other
-    return count
+    return count | {"numbers_not_in_the_bill": flags, "per_1000_words": round(1000 * flags / size, 2)}
 
 
 def save():

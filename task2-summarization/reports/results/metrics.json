@@ -1,0 +1,1509 @@
+{
+ "main_metric": "rouge2",
+ "settings": {
+  "package": "rouge-score 0.1.2",
+  "metrics": [
+   "rouge1",
+   "rouge2",
+   "rougeLsum"
+  ],
+  "value": "F1 of each article, then the mean, times 100",
+  "stemmer": "Porter (use_stemmer=True)",
+  "tokenizer": "default: lower case, only a-z and 0-9",
+  "references_per_article": 1,
+  "rougeLsum": "one sentence per line: NLTK Punkt for the summaries, one highlight per line for the references"
+ },
+ "outputs_sha256": "108a53615558022feede5f815f7a3a1292b252ef80d9ea1302802abf80beb34b",
+ "run": {
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "runs": {
+   "main": {
+    "texts": 3000,
+    "seconds": 1717.2,
+    "stopped_by_max_length": 83
+   },
+   "first_512": {
+    "texts": 904,
+    "seconds": 334.7,
+    "stopped_by_max_length": 7
+   },
+   "first_256": {
+    "texts": 904,
+    "seconds": 177.0,
+    "stopped_by_max_length": 0
+   },
+   "whole_article": {
+    "texts": 904,
+    "seconds": 701.6,
+    "stopped_by_max_length": 40
+   },
+   "minicheck": {
+    "seconds": 1682.4
+   }
+  }
+ },
+ "views": {
+  "all": {
+   "texts": 3000,
+   "scores": {
+    "bart": {
+     "rouge1": {
+      "score": 43.94,
+      "interval": [
+       43.52,
+       44.37
+      ]
+     },
+     "rouge2": {
+      "score": 20.85,
+      "interval": [
+       20.38,
+       21.31
+      ]
+     },
+     "rougeLsum": {
+      "score": 40.83,
+      "interval": [
+       40.41,
+       41.26
+      ]
+     }
+    },
+    "lead3": {
+     "rouge1": {
+      "score": 39.82,
+      "interval": [
+       39.4,
+       40.23
+      ]
+     },
+     "rouge2": {
+      "score": 17.2,
+      "interval": [
+       16.8,
+       17.59
+      ]
+     },
+     "rougeLsum": {
+      "score": 36.16,
+      "interval": [
+       35.74,
+       36.57
+      ]
+     }
+    },
+    "textrank": {
+     "rouge1": {
+      "score": 35.86,
+      "interval": [
+       35.48,
+       36.27
+      ]
+     },
+     "rouge2": {
+      "score": 14.22,
+      "interval": [
+       13.89,
+       14.59
+      ]
+     },
+     "rougeLsum": {
+      "score": 32.15,
+      "interval": [
+       31.79,
+       32.55
+      ]
+     }
+    },
+    "random3": {
+     "rouge1": {
+      "score": 28.61,
+      "interval": [
+       28.23,
+       28.99
+      ]
+     },
+     "rouge2": {
+      "score": 8.33,
+      "interval": [
+       8.02,
+       8.67
+      ]
+     },
+     "rougeLsum": {
+      "score": 25.65,
+      "interval": [
+       25.28,
+       26.02
+      ]
+     }
+    },
+    "oracle": {
+     "rouge1": {
+      "score": 56.88,
+      "interval": [
+       56.49,
+       57.27
+      ]
+     },
+     "rouge2": {
+      "score": 33.45,
+      "interval": [
+       32.91,
+       33.98
+      ]
+     },
+     "rougeLsum": {
+      "score": 52.72,
+      "interval": [
+       52.28,
+       53.16
+      ]
+     }
+    },
+    "wrong_reference": {
+     "rouge1": {
+      "score": 12.47,
+      "interval": [
+       12.27,
+       12.67
+      ]
+     },
+     "rouge2": {
+      "score": 0.59,
+      "interval": [
+       0.53,
+       0.65
+      ]
+     },
+     "rougeLsum": {
+      "score": 11.64,
+      "interval": [
+       11.45,
+       11.82
+      ]
+     }
+    }
+   },
+   "minus_lead3": {
+    "bart": {
+     "rouge1": {
+      "score": 4.12,
+      "interval": [
+       3.7,
+       4.57
+      ]
+     },
+     "rouge2": {
+      "score": 3.65,
+      "interval": [
+       3.25,
+       4.09
+      ]
+     },
+     "rougeLsum": {
+      "score": 4.67,
+      "interval": [
+       4.27,
+       5.13
+      ]
+     }
+    },
+    "textrank": {
+     "rouge1": {
+      "score": -3.96,
+      "interval": [
+       -4.36,
+       -3.56
+      ]
+     },
+     "rouge2": {
+      "score": -2.97,
+      "interval": [
+       -3.35,
+       -2.6
+      ]
+     },
+     "rougeLsum": {
+      "score": -4.01,
+      "interval": [
+       -4.41,
+       -3.6
+      ]
+     }
+    },
+    "random3": {
+     "rouge1": {
+      "score": -11.22,
+      "interval": [
+       -11.65,
+       -10.75
+      ]
+     },
+     "rouge2": {
+      "score": -8.86,
+      "interval": [
+       -9.26,
+       -8.43
+      ]
+     },
+     "rougeLsum": {
+      "score": -10.51,
+      "interval": [
+       -10.95,
+       -10.07
+      ]
+     }
+    },
+    "oracle": {
+     "rouge1": {
+      "score": 17.06,
+      "interval": [
+       16.67,
+       17.45
+      ]
+     },
+     "rouge2": {
+      "score": 16.25,
+      "interval": [
+       15.8,
+       16.7
+      ]
+     },
+     "rougeLsum": {
+      "score": 16.56,
+      "interval": [
+       16.14,
+       16.96
+      ]
+     }
+    },
+    "wrong_reference": {
+     "rouge1": {
+      "score": -27.35,
+      "interval": [
+       -27.79,
+       -26.9
+      ]
+     },
+     "rouge2": {
+      "score": -16.6,
+      "interval": [
+       -17.0,
+       -16.21
+      ]
+     },
+     "rougeLsum": {
+      "score": -24.52,
+      "interval": [
+       -24.95,
+       -24.09
+      ]
+     }
+    }
+   }
+  },
+  "article fits": {
+   "texts": 2096,
+   "scores": {
+    "bart": {
+     "rouge1": {
+      "score": 45.07,
+      "interval": [
+       44.54,
+       45.65
+      ]
+     },
+     "rouge2": {
+      "score": 22.09,
+      "interval": [
+       21.48,
+       22.71
+      ]
+     },
+     "rougeLsum": {
+      "score": 41.98,
+      "interval": [
+       41.45,
+       42.54
+      ]
+     }
+    },
+    "lead3": {
+     "rouge1": {
+      "score": 41.0,
+      "interval": [
+       40.51,
+       41.47
+      ]
+     },
+     "rouge2": {
+      "score": 18.34,
+      "interval": [
+       17.86,
+       18.81
+      ]
+     },
+     "rougeLsum": {
+      "score": 37.33,
+      "interval": [
+       36.84,
+       37.81
+      ]
+     }
+    },
+    "textrank": {
+     "rouge1": {
+      "score": 37.13,
+      "interval": [
+       36.69,
+       37.6
+      ]
+     },
+     "rouge2": {
+      "score": 15.5,
+      "interval": [
+       15.08,
+       15.92
+      ]
+     },
+     "rougeLsum": {
+      "score": 33.44,
+      "interval": [
+       33.0,
+       33.88
+      ]
+     }
+    },
+    "random3": {
+     "rouge1": {
+      "score": 30.05,
+      "interval": [
+       29.57,
+       30.55
+      ]
+     },
+     "rouge2": {
+      "score": 9.52,
+      "interval": [
+       9.13,
+       9.93
+      ]
+     },
+     "rougeLsum": {
+      "score": 27.02,
+      "interval": [
+       26.57,
+       27.47
+      ]
+     }
+    },
+    "oracle": {
+     "rouge1": {
+      "score": 57.49,
+      "interval": [
+       57.0,
+       57.97
+      ]
+     },
+     "rouge2": {
+      "score": 34.27,
+      "interval": [
+       33.58,
+       34.93
+      ]
+     },
+     "rougeLsum": {
+      "score": 53.41,
+      "interval": [
+       52.86,
+       53.96
+      ]
+     }
+    },
+    "wrong_reference": {
+     "rouge1": {
+      "score": 12.48,
+      "interval": [
+       12.25,
+       12.72
+      ]
+     },
+     "rouge2": {
+      "score": 0.65,
+      "interval": [
+       0.58,
+       0.72
+      ]
+     },
+     "rougeLsum": {
+      "score": 11.66,
+      "interval": [
+       11.44,
+       11.87
+      ]
+     }
+    }
+   },
+   "minus_lead3": {
+    "bart": {
+     "rouge1": {
+      "score": 4.07,
+      "interval": [
+       3.58,
+       4.58
+      ]
+     },
+     "rouge2": {
+      "score": 3.75,
+      "interval": [
+       3.24,
+       4.25
+      ]
+     },
+     "rougeLsum": {
+      "score": 4.65,
+      "interval": [
+       4.17,
+       5.15
+      ]
+     }
+    },
+    "textrank": {
+     "rouge1": {
+      "score": -3.87,
+      "interval": [
+       -4.34,
+       -3.39
+      ]
+     },
+     "rouge2": {
+      "score": -2.84,
+      "interval": [
+       -3.27,
+       -2.39
+      ]
+     },
+     "rougeLsum": {
+      "score": -3.88,
+      "interval": [
+       -4.35,
+       -3.41
+      ]
+     }
+    },
+    "random3": {
+     "rouge1": {
+      "score": -10.95,
+      "interval": [
+       -11.48,
+       -10.39
+      ]
+     },
+     "rouge2": {
+      "score": -8.82,
+      "interval": [
+       -9.32,
+       -8.31
+      ]
+     },
+     "rougeLsum": {
+      "score": -10.3,
+      "interval": [
+       -10.82,
+       -9.77
+      ]
+     }
+    },
+    "oracle": {
+     "rouge1": {
+      "score": 16.49,
+      "interval": [
+       16.02,
+       16.94
+      ]
+     },
+     "rouge2": {
+      "score": 15.93,
+      "interval": [
+       15.39,
+       16.47
+      ]
+     },
+     "rougeLsum": {
+      "score": 16.08,
+      "interval": [
+       15.6,
+       16.56
+      ]
+     }
+    },
+    "wrong_reference": {
+     "rouge1": {
+      "score": -28.52,
+      "interval": [
+       -29.03,
+       -28.03
+      ]
+     },
+     "rouge2": {
+      "score": -17.7,
+      "interval": [
+       -18.16,
+       -17.21
+      ]
+     },
+     "rougeLsum": {
+      "score": -25.67,
+      "interval": [
+       -26.16,
+       -25.17
+      ]
+     }
+    }
+   }
+  },
+  "article truncated": {
+   "texts": 904,
+   "scores": {
+    "bart": {
+     "rouge1": {
+      "score": 41.32,
+      "interval": [
+       40.58,
+       42.04
+      ]
+     },
+     "rouge2": {
+      "score": 17.98,
+      "interval": [
+       17.25,
+       18.7
+      ]
+     },
+     "rougeLsum": {
+      "score": 38.18,
+      "interval": [
+       37.45,
+       38.91
+      ]
+     }
+    },
+    "lead3": {
+     "rouge1": {
+      "score": 37.09,
+      "interval": [
+       36.27,
+       37.9
+      ]
+     },
+     "rouge2": {
+      "score": 14.54,
+      "interval": [
+       13.86,
+       15.22
+      ]
+     },
+     "rougeLsum": {
+      "score": 33.46,
+      "interval": [
+       32.69,
+       34.21
+      ]
+     }
+    },
+    "textrank": {
+     "rouge1": {
+      "score": 32.92,
+      "interval": [
+       32.23,
+       33.61
+      ]
+     },
+     "rouge2": {
+      "score": 11.26,
+      "interval": [
+       10.74,
+       11.85
+      ]
+     },
+     "rougeLsum": {
+      "score": 29.16,
+      "interval": [
+       28.5,
+       29.84
+      ]
+     }
+    },
+    "random3": {
+     "rouge1": {
+      "score": 25.26,
+      "interval": [
+       24.63,
+       25.88
+      ]
+     },
+     "rouge2": {
+      "score": 5.59,
+      "interval": [
+       5.17,
+       6.03
+      ]
+     },
+     "rougeLsum": {
+      "score": 22.46,
+      "interval": [
+       21.87,
+       23.03
+      ]
+     }
+    },
+    "oracle": {
+     "rouge1": {
+      "score": 55.47,
+      "interval": [
+       54.81,
+       56.13
+      ]
+     },
+     "rouge2": {
+      "score": 31.55,
+      "interval": [
+       30.66,
+       32.48
+      ]
+     },
+     "rougeLsum": {
+      "score": 51.12,
+      "interval": [
+       50.38,
+       51.86
+      ]
+     }
+    },
+    "wrong_reference": {
+     "rouge1": {
+      "score": 12.45,
+      "interval": [
+       12.09,
+       12.81
+      ]
+     },
+     "rouge2": {
+      "score": 0.47,
+      "interval": [
+       0.38,
+       0.57
+      ]
+     },
+     "rougeLsum": {
+      "score": 11.61,
+      "interval": [
+       11.28,
+       11.95
+      ]
+     }
+    }
+   },
+   "minus_lead3": {
+    "bart": {
+     "rouge1": {
+      "score": 4.22,
+      "interval": [
+       3.49,
+       4.98
+      ]
+     },
+     "rouge2": {
+      "score": 3.44,
+      "interval": [
+       2.76,
+       4.13
+      ]
+     },
+     "rougeLsum": {
+      "score": 4.72,
+      "interval": [
+       4.0,
+       5.48
+      ]
+     }
+    },
+    "textrank": {
+     "rouge1": {
+      "score": -4.17,
+      "interval": [
+       -4.92,
+       -3.43
+      ]
+     },
+     "rouge2": {
+      "score": -3.28,
+      "interval": [
+       -3.96,
+       -2.58
+      ]
+     },
+     "rougeLsum": {
+      "score": -4.3,
+      "interval": [
+       -5.05,
+       -3.57
+      ]
+     }
+    },
+    "random3": {
+     "rouge1": {
+      "score": -11.83,
+      "interval": [
+       -12.67,
+       -10.97
+      ]
+     },
+     "rouge2": {
+      "score": -8.95,
+      "interval": [
+       -9.69,
+       -8.22
+      ]
+     },
+     "rougeLsum": {
+      "score": -10.99,
+      "interval": [
+       -11.8,
+       -10.18
+      ]
+     }
+    },
+    "oracle": {
+     "rouge1": {
+      "score": 18.37,
+      "interval": [
+       17.63,
+       19.1
+      ]
+     },
+     "rouge2": {
+      "score": 17.01,
+      "interval": [
+       16.18,
+       17.84
+      ]
+     },
+     "rougeLsum": {
+      "score": 17.67,
+      "interval": [
+       16.9,
+       18.42
+      ]
+     }
+    },
+    "wrong_reference": {
+     "rouge1": {
+      "score": -24.64,
+      "interval": [
+       -25.44,
+       -23.81
+      ]
+     },
+     "rouge2": {
+      "score": -14.07,
+      "interval": [
+       -14.76,
+       -13.39
+      ]
+     },
+     "rougeLsum": {
+      "score": -21.85,
+      "interval": [
+       -22.63,
+       -21.07
+      ]
+     }
+    }
+   }
+  },
+  "without near-duplicates of training articles": {
+   "texts": 2992,
+   "scores": {
+    "bart": {
+     "rouge1": {
+      "score": 43.9,
+      "interval": [
+       43.45,
+       44.31
+      ]
+     },
+     "rouge2": {
+      "score": 20.79,
+      "interval": [
+       20.3,
+       21.25
+      ]
+     },
+     "rougeLsum": {
+      "score": 40.8,
+      "interval": [
+       40.35,
+       41.22
+      ]
+     }
+    },
+    "lead3": {
+     "rouge1": {
+      "score": 39.82,
+      "interval": [
+       39.41,
+       40.26
+      ]
+     },
+     "rouge2": {
+      "score": 17.2,
+      "interval": [
+       16.8,
+       17.6
+      ]
+     },
+     "rougeLsum": {
+      "score": 36.16,
+      "interval": [
+       35.76,
+       36.58
+      ]
+     }
+    },
+    "textrank": {
+     "rouge1": {
+      "score": 35.85,
+      "interval": [
+       35.45,
+       36.23
+      ]
+     },
+     "rouge2": {
+      "score": 14.21,
+      "interval": [
+       13.87,
+       14.56
+      ]
+     },
+     "rougeLsum": {
+      "score": 32.14,
+      "interval": [
+       31.77,
+       32.49
+      ]
+     }
+    },
+    "random3": {
+     "rouge1": {
+      "score": 28.6,
+      "interval": [
+       28.21,
+       28.99
+      ]
+     },
+     "rouge2": {
+      "score": 8.33,
+      "interval": [
+       8.01,
+       8.64
+      ]
+     },
+     "rougeLsum": {
+      "score": 25.64,
+      "interval": [
+       25.27,
+       26.02
+      ]
+     }
+    },
+    "oracle": {
+     "rouge1": {
+      "score": 56.87,
+      "interval": [
+       56.46,
+       57.26
+      ]
+     },
+     "rouge2": {
+      "score": 33.43,
+      "interval": [
+       32.88,
+       33.96
+      ]
+     },
+     "rougeLsum": {
+      "score": 52.71,
+      "interval": [
+       52.26,
+       53.13
+      ]
+     }
+    },
+    "wrong_reference": {
+     "rouge1": {
+      "score": 12.47,
+      "interval": [
+       12.28,
+       12.66
+      ]
+     },
+     "rouge2": {
+      "score": 0.59,
+      "interval": [
+       0.54,
+       0.65
+      ]
+     },
+     "rougeLsum": {
+      "score": 11.64,
+      "interval": [
+       11.46,
+       11.82
+      ]
+     }
+    }
+   },
+   "minus_lead3": {
+    "bart": {
+     "rouge1": {
+      "score": 4.08,
+      "interval": [
+       3.66,
+       4.5
+      ]
+     },
+     "rouge2": {
+      "score": 3.6,
+      "interval": [
+       3.2,
+       4.01
+      ]
+     },
+     "rougeLsum": {
+      "score": 4.64,
+      "interval": [
+       4.24,
+       5.05
+      ]
+     }
+    },
+    "textrank": {
+     "rouge1": {
+      "score": -3.98,
+      "interval": [
+       -4.38,
+       -3.59
+      ]
+     },
+     "rouge2": {
+      "score": -2.99,
+      "interval": [
+       -3.38,
+       -2.62
+      ]
+     },
+     "rougeLsum": {
+      "score": -4.02,
+      "interval": [
+       -4.42,
+       -3.63
+      ]
+     }
+    },
+    "random3": {
+     "rouge1": {
+      "score": -11.22,
+      "interval": [
+       -11.68,
+       -10.77
+      ]
+     },
+     "rouge2": {
+      "score": -8.87,
+      "interval": [
+       -9.28,
+       -8.45
+      ]
+     },
+     "rougeLsum": {
+      "score": -10.52,
+      "interval": [
+       -10.97,
+       -10.08
+      ]
+     }
+    },
+    "oracle": {
+     "rouge1": {
+      "score": 17.05,
+      "interval": [
+       16.65,
+       17.44
+      ]
+     },
+     "rouge2": {
+      "score": 16.24,
+      "interval": [
+       15.76,
+       16.65
+      ]
+     },
+     "rougeLsum": {
+      "score": 16.55,
+      "interval": [
+       16.14,
+       16.95
+      ]
+     }
+    },
+    "wrong_reference": {
+     "rouge1": {
+      "score": -27.35,
+      "interval": [
+       -27.79,
+       -26.92
+      ]
+     },
+     "rouge2": {
+      "score": -16.6,
+      "interval": [
+       -16.99,
+       -16.2
+      ]
+     },
+     "rougeLsum": {
+      "score": -24.52,
+      "interval": [
+       -24.94,
+       -24.07
+      ]
+     }
+    }
+   }
+  }
+ },
+ "truncation": {
+  "articles": 3000,
+  "truncated": 904,
+  "share": 0.3013,
+  "interval": [
+   0.2852,
+   0.318
+  ],
+  "same_articles_other_inputs": {
+   "texts": 904,
+   "scores": {
+    "bart": {
+     "rouge1": {
+      "score": 41.32,
+      "interval": [
+       40.58,
+       42.04
+      ]
+     },
+     "rouge2": {
+      "score": 17.98,
+      "interval": [
+       17.25,
+       18.7
+      ]
+     },
+     "rougeLsum": {
+      "score": 38.18,
+      "interval": [
+       37.45,
+       38.91
+      ]
+     }
+    },
+    "first_512": {
+     "rouge1": {
+      "score": 40.99,
+      "interval": [
+       40.2,
+       41.73
+      ]
+     },
+     "rouge2": {
+      "score": 17.82,
+      "interval": [
+       17.07,
+       18.53
+      ]
+     },
+     "rougeLsum": {
+      "score": 37.77,
+      "interval": [
+       36.99,
+       38.49
+      ]
+     }
+    },
+    "first_256": {
+     "rouge1": {
+      "score": 39.77,
+      "interval": [
+       38.95,
+       40.57
+      ]
+     },
+     "rouge2": {
+      "score": 16.97,
+      "interval": [
+       16.17,
+       17.76
+      ]
+     },
+     "rougeLsum": {
+      "score": 36.8,
+      "interval": [
+       35.98,
+       37.63
+      ]
+     }
+    },
+    "whole_article": {
+     "rouge1": {
+      "score": 41.07,
+      "interval": [
+       40.34,
+       41.8
+      ]
+     },
+     "rouge2": {
+      "score": 17.56,
+      "interval": [
+       16.87,
+       18.27
+      ]
+     },
+     "rougeLsum": {
+      "score": 37.83,
+      "interval": [
+       37.11,
+       38.54
+      ]
+     }
+    }
+   },
+   "minus_bart": {
+    "first_512": {
+     "rouge1": {
+      "score": -0.32,
+      "interval": [
+       -0.86,
+       0.19
+      ]
+     },
+     "rouge2": {
+      "score": -0.16,
+      "interval": [
+       -0.64,
+       0.3
+      ]
+     },
+     "rougeLsum": {
+      "score": -0.4,
+      "interval": [
+       -0.92,
+       0.11
+      ]
+     }
+    },
+    "first_256": {
+     "rouge1": {
+      "score": -1.55,
+      "interval": [
+       -2.15,
+       -0.93
+      ]
+     },
+     "rouge2": {
+      "score": -1.01,
+      "interval": [
+       -1.54,
+       -0.49
+      ]
+     },
+     "rougeLsum": {
+      "score": -1.37,
+      "interval": [
+       -1.97,
+       -0.78
+      ]
+     }
+    },
+    "whole_article": {
+     "rouge1": {
+      "score": -0.24,
+      "interval": [
+       -0.77,
+       0.26
+      ]
+     },
+     "rouge2": {
+      "score": -0.41,
+      "interval": [
+       -0.91,
+       0.08
+      ]
+     },
+     "rougeLsum": {
+      "score": -0.35,
+      "interval": [
+       -0.88,
+       0.17
+      ]
+     }
+    }
+   }
+  },
+  "just_above_minus_just_below_the_limit": {
+   "tokens": 200,
+   "above": 326,
+   "below": 463,
+   "bart": {
+    "rouge1": {
+     "score": -2.68,
+     "interval": [
+      -4.32,
+      -1.0
+     ]
+    },
+    "rouge2": {
+     "score": -2.83,
+     "interval": [
+      -4.54,
+      -1.15
+     ]
+    },
+    "rougeLsum": {
+     "score": -2.75,
+     "interval": [
+      -4.37,
+      -1.11
+     ]
+    }
+   },
+   "lead3": {
+    "rouge1": {
+     "score": -2.44,
+     "interval": [
+      -4.12,
+      -0.74
+     ]
+    },
+    "rouge2": {
+     "score": -2.15,
+     "interval": [
+      -3.59,
+      -0.68
+     ]
+    },
+    "rougeLsum": {
+     "score": -2.49,
+     "interval": [
+      -4.13,
+      -0.87
+     ]
+    }
+   }
+  },
+  "truncated_minus_fits": {
+   "bart": {
+    "rouge1": {
+     "score": -3.75,
+     "interval": [
+      -4.67,
+      -2.85
+     ]
+    },
+    "rouge2": {
+     "score": -4.11,
+     "interval": [
+      -5.06,
+      -3.17
+     ]
+    },
+    "rougeLsum": {
+     "score": -3.8,
+     "interval": [
+      -4.7,
+      -2.89
+     ]
+    }
+   },
+   "lead3": {
+    "rouge1": {
+     "score": -3.91,
+     "interval": [
+      -4.84,
+      -2.95
+     ]
+    },
+    "rouge2": {
+     "score": -3.8,
+     "interval": [
+      -4.64,
+      -2.97
+     ]
+    },
+    "rougeLsum": {
+     "score": -3.87,
+     "interval": [
+      -4.76,
+      -2.95
+     ]
+    }
+   },
+   "bart_minus_lead3": {
+    "rouge1": {
+     "score": 0.15,
+     "interval": [
+      -0.73,
+      1.05
+     ]
+    },
+    "rouge2": {
+     "score": -0.31,
+     "interval": [
+      -1.15,
+      0.57
+     ]
+    },
+    "rougeLsum": {
+     "score": 0.07,
+     "interval": [
+      -0.78,
+      0.93
+     ]
+    }
+   }
+  },
+  "unseen_part": {
+   "articles": 904,
+   "mean_share_of_tokens_lost": 0.246,
+   "oracle_needs_the_unseen_part": 199,
+   "reference_words_found_in_the_article": 38432,
+   "reference_words_found_only_in_the_unseen_part": 1472
+  }
+ },
+ "precision_and_recall": {
+  "bart": {
+   "precision": {
+    "rouge1": 40.14,
+    "rouge2": 19.07,
+    "rougeLsum": 37.31
+   },
+   "recall": {
+    "rouge1": 51.24,
+    "rouge2": 24.31,
+    "rougeLsum": 47.6
+   }
+  },
+  "lead3": {
+   "precision": {
+    "rouge1": 34.1,
+    "rouge2": 14.64,
+    "rougeLsum": 30.97
+   },
+   "recall": {
+    "rouge1": 52.26,
+    "rouge2": 22.76,
+    "rougeLsum": 47.45
+   }
+  },
+  "textrank": {
+   "precision": {
+    "rouge1": 29.62,
+    "rouge2": 11.76,
+    "rougeLsum": 26.57
+   },
+   "recall": {
+    "rouge1": 49.59,
+    "rouge2": 19.65,
+    "rougeLsum": 44.42
+   }
+  },
+  "random3": {
+   "precision": {
+    "rouge1": 27.21,
+    "rouge2": 7.88,
+    "rougeLsum": 24.44
+   },
+   "recall": {
+    "rouge1": 33.54,
+    "rouge2": 9.85,
+    "rougeLsum": 30.02
+   }
+  },
+  "oracle": {
+   "precision": {
+    "rouge1": 54.86,
+    "rouge2": 32.64,
+    "rougeLsum": 50.93
+   },
+   "recall": {
+    "rouge1": 62.04,
+    "rouge2": 36.14,
+    "rougeLsum": 57.41
+   }
+  },
+  "wrong_reference": {
+   "precision": {
+    "rouge1": 13.08,
+    "rouge2": 0.62,
+    "rougeLsum": 12.21
+   },
+   "recall": {
+    "rouge1": 13.1,
+    "rouge2": 0.62,
+    "rougeLsum": 12.23
+   }
+  }
+ },
+ "lengths": {
+  "bart": {
+   "mean_words": 65.2,
+   "median_words": 61,
+   "mean_sentences": 3.64
+  },
+  "lead3": {
+   "mean_words": 77.5,
+   "median_words": 78,
+   "mean_sentences": 3.0
+  },
+  "textrank": {
+   "mean_words": 87.1,
+   "median_words": 84,
+   "mean_sentences": 3.0
+  },
+  "random3": {
+   "mean_words": 62.5,
+   "median_words": 61,
+   "mean_sentences": 3.0
+  },
+  "oracle": {
+   "mean_words": 58.9,
+   "median_words": 58,
+   "mean_sentences": 2.59
+  },
+  "wrong_reference": {
+   "mean_words": 51.9,
+   "median_words": 48,
+   "mean_sentences": 3.85
+  },
+  "reference": {
+   "mean_words": 51.9,
+   "median_words": 48,
+   "mean_sentences": 3.85
+  }
+ },
+ "references_with_READ_or_CLICK_HERE": 105,
+ "bart_beats_lead3_on_rouge2": 1866,
+ "lead3_beats_bart_on_rouge2": 1111
+}

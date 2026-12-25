@@ -1,0 +1,87 @@
+{
+ "average linkage minus connected components": {
+  "general_mention_average minus general_mention_connected": {
+   "f1_gain": 0.047572095941305625,
+   "ci": [
+    0.020006661390292706,
+    0.07682317518636604
+   ]
+  },
+  "general_sentence_average minus general_sentence_connected": {
+   "f1_gain": 0.08954971761035663,
+   "ci": [
+    0.06449893192663321,
+    0.11667868179278894
+   ]
+  },
+  "scientific_mention_average minus scientific_mention_connected": {
+   "f1_gain": 0.04167813089063799,
+   "ci": [
+    0.02033834185637199,
+    0.06313166435355273
+   ]
+  },
+  "scientific_sentence_average minus scientific_sentence_connected": {
+   "f1_gain": 0.06043226710722871,
+   "ci": [
+    0.03803572508583727,
+    0.08504659233691714
+   ]
+  }
+ },
+ "general model minus SPECTER": {
+  "general_mention_average minus scientific_mention_average": {
+   "f1_gain": 0.04054300852738657,
+   "ci": [
+    0.011334329780374347,
+    0.06857332306098972
+   ]
+  },
+  "general_sentence_average minus scientific_sentence_average": {
+   "f1_gain": 0.07003171975136807,
+   "ci": [
+    0.037182375872410786,
+    0.10283938280116035
+   ]
+  }
+ },
+ "mention only minus mention with its sentence": {
+  "general_mention_average minus general_sentence_average": {
+   "f1_gain": 0.15531117978701264,
+   "ci": [
+    0.11009841566298964,
+    0.19828354787853875
+   ]
+  },
+  "scientific_mention_average minus scientific_sentence_average": {
+   "f1_gain": 0.18479989101099414,
+   "ci": [
+    0.14558804835313363,
+    0.22063778388607236
+   ]
+  }
+ },
+ "best embedding minus words": {
+  "general_mention_average minus exact": {
+   "f1_gain": 0.5083368902924379,
+   "ci": [
+    0.46992806024829087,
+    0.5438156351021399
+   ]
+  },
+  "general_mention_average minus edit_distance": {
+   "f1_gain": 0.1278426175295745,
+   "ci": [
+    0.08290269072776266,
+    0.18189732976943906
+   ]
+  },
+  "general_mention_average minus word_overlap": {
+   "f1_gain": 0.07622429325554458,
+   "ci": [
+    0.03641851409279135,
+    0.12252944660123022
+   ]
+  }
+ }
+}

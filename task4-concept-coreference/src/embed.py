@@ -1,6 +1,7 @@
 """Sentence embeddings of the mentions, saved so a restart loses nothing.
 
-    python -m src.embed validation    # four files, finished ones are skipped
+    python -m src.embed validation               # four files, finished ones are skipped
+    python -m src.embed train mention general    # only one of them
 """
 import os
 import time
@@ -57,8 +58,8 @@ if __name__ == "__main__":
     import sys
 
     from src.data import load_split
-    for split in sys.argv[1:] or ["validation"]:
-        rows = load_split(split)
-        for with_sentence in (False, True):
-            for model in ("general", "scientific"):
-                vectors(rows, split, model, with_sentence)
+    split, given, model = (sys.argv[1:] + ["validation", None, None][len(sys.argv) - 1:])[:3]
+    rows = load_split(split)
+    for g in [given] if given else ["mention", "sentence"]:
+        for m in [model] if model else ["general", "scientific"]:
+            vectors(rows, split, m, g == "sentence")

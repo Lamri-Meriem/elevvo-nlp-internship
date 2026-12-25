@@ -11,6 +11,29 @@ Every guess was written before its run. All guesses are Claude's, made during an
    sentences will look different. SciCo's authors saw a similar problem when they retrieved mentions.
 4. **Average linkage beats connected components,** because one wrong link joins two whole groups.
 
+**Result (validation, 100 topics, pairwise F1 over all pairs):**
+
+| | Mention, average linkage | Mention, connected | With sentence, average linkage | With sentence, connected |
+|---|---|---|---|---|
+| General model | **0.637** | 0.589 | 0.482 | 0.392 |
+| SPECTER | 0.596 | 0.555 | 0.412 | 0.351 |
+
+Without a model: exact string 0.129, edit distance 0.509, word overlap 0.561, all in one cluster 0.247.
+
+| Question | Gain in F1 |
+|---|---|
+| Average linkage instead of connected components (general, mention) | +0.048 [+0.020, +0.077] |
+| General model instead of SPECTER (mention, average) | +0.041 [+0.011, +0.069] |
+| Mention only instead of mention with sentence (general, average) | +0.155 [+0.110, +0.198] |
+| General model instead of word overlap | +0.076 [+0.036, +0.123] |
+
+**Conclusion:** the four guesses hold, and each question has the same answer in every setting tested
+(`reports/results/validation_differences.json`).
+- The sentence hurts in this simple form. This does not show that context is useless: the SciCo paper finds that whole
+  paragraphs help a model that is trained and that reads both mentions together.
+- Word overlap is a strong baseline, only 0.076 behind the best model as downloaded.
+- The shuffled control fails as it should: precision 0.157, close to the 0.141 of random pairs.
+
 ## B. Improvement loop (validation)
 
 **Errors read first.** 32 random examples of `general_mention_average`, spread over every kind of error

@@ -200,6 +200,10 @@ More examples, with their sentences, are in [errors_test.json](reports/results/e
 - The work was done by Claude during an unattended run. The choices are listed in [docs/decisions.md](docs/decisions.md) to be reviewed.
 - The paper notes, the causes of the errors and the examples were not verified by hand.
 
+**The install**
+- **A fresh install was tested** on the same laptop: new clone, new environment, no cached packages. The installation, the data download, the 35 tests and the charts all worked, and the charts were identical. Installing took about 20 minutes, mostly downloads.
+- **The slow commands were not repeated there.** The models were not downloaded again, and the training and the validation experiments were not run again. Other computers and systems were not tried.
+
 ## 9. What I learned
 
 - The exact string is precise (0.92) but finds only 6% of the matches. Different names are the normal case here, not the exception.

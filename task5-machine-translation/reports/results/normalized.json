@@ -1,0 +1,155 @@
+{
+ "note": "Made after the main scores were seen. It does not replace them.",
+ "sentences": 2887,
+ "views": {
+  "default": {
+   "main": {
+    "raw_source": {
+     "bleu": 34.28,
+     "chrf": 60.85
+    },
+    "normalized_source": {
+     "bleu": 34.35,
+     "chrf": 61.06
+    },
+    "change": {
+     "bleu": {
+      "score": 0.07,
+      "interval": [
+       -0.04,
+       0.18
+      ]
+     },
+     "chrf": {
+      "score": 0.21,
+      "interval": [
+       0.02,
+       0.52
+      ]
+     }
+    }
+   },
+   "second": {
+    "raw_source": {
+     "bleu": 34.7,
+     "chrf": 61.74
+    },
+    "normalized_source": {
+     "bleu": 34.82,
+     "chrf": 61.83
+    },
+    "change": {
+     "bleu": {
+      "score": 0.12,
+      "interval": [
+       0.03,
+       0.21
+      ]
+     },
+     "chrf": {
+      "score": 0.1,
+      "interval": [
+       0.05,
+       0.15
+      ]
+     }
+    }
+   },
+   "second_minus_main_normalized": {
+    "bleu": {
+     "score": 0.48,
+     "interval": [
+      0.04,
+      0.9
+     ]
+    },
+    "chrf": {
+     "score": 0.77,
+     "interval": [
+      0.53,
+      1.01
+     ]
+    }
+   }
+  },
+  "same_typography": {
+   "main": {
+    "raw_source": {
+     "bleu": 34.73,
+     "chrf": 60.97
+    },
+    "normalized_source": {
+     "bleu": 35.46,
+     "chrf": 61.37
+    },
+    "change": {
+     "bleu": {
+      "score": 0.73,
+      "interval": [
+       0.58,
+       0.89
+      ]
+     },
+     "chrf": {
+      "score": 0.4,
+      "interval": [
+       0.2,
+       0.7
+      ]
+     }
+    }
+   },
+   "second": {
+    "raw_source": {
+     "bleu": 37.13,
+     "chrf": 62.76
+    },
+    "normalized_source": {
+     "bleu": 37.07,
+     "chrf": 62.76
+    },
+    "change": {
+     "bleu": {
+      "score": -0.06,
+      "interval": [
+       -0.13,
+       0.01
+      ]
+     },
+     "chrf": {
+      "score": -0.01,
+      "interval": [
+       -0.05,
+       0.03
+      ]
+     }
+    }
+   },
+   "second_minus_main_normalized": {
+    "bleu": {
+     "score": 1.62,
+     "interval": [
+      1.21,
+      2.03
+     ]
+    },
+    "chrf": {
+     "score": 1.39,
+     "interval": [
+      1.16,
+      1.63
+     ]
+    }
+   }
+  }
+ },
+ "quotes_dropped": {
+  "sentences": 252,
+  "main": 10,
+  "second": 11
+ },
+ "runaway_outputs": {
+  "main": 1,
+  "second": 0
+ }
+}

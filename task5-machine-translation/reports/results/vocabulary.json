@@ -3,7 +3,7 @@
   "model": "Helsinki-NLP/opus-mt-en-fr",
   "missing": {
    "signs": "",
-   "quotes": "’",
+   "quotes and dots": "’“”…",
    "French letters": "",
    "letters of other languages": ""
   },
@@ -16,7 +16,7 @@
   "model": "Helsinki-NLP/opus-mt-tc-big-en-fr",
   "missing": {
    "signs": "@#",
-   "quotes": "",
+   "quotes and dots": "…",
    "French letters": "äöüÿæÂÇÈÊÎÔŒ",
    "letters of other languages": "áãåíñóõúışğćčđłńřśšýžțßø"
   },

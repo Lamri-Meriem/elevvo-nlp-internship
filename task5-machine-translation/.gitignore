@@ -4,7 +4,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# Private notes for the assistant
+# Private notes
 CLAUDE.md
 
 # Local data, Kaggle files and tracking (never committed)

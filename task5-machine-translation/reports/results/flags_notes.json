@@ -1,0 +1,204 @@
+{
+ "note": "At most 20 flags per check and model were read, drawn at random with seed 42. 'real' gives the rows judged to be a real error of the type that the check looks for, with a reason. A first reading, made during an unattended run, after the scores were seen, and not checked by hand. Rule for names: a translated or damaged name or title is an error; the normal French form of a place, a person or an army is not.",
+ "real": {
+  "negation_lost": {
+   "main": {
+    "4199": "the sentence with the negation is gone",
+    "104121": "never bad -> toujours mal, the meaning is reversed",
+    "327944": "the answer 'No' is gone",
+    "26230": "runaway output, the end is lost"
+   },
+   "second": {}
+  },
+  "negation_added": {
+   "main": {},
+   "second": {
+    "155972": "Back -> ne peuvent pas soutenir, the meaning is reversed"
+   }
+  },
+  "number_changed": {
+   "main": {
+    "330745": "document number cut",
+    "23527": "runaway output",
+    "213002": "runaway output"
+   },
+   "second": {
+    "142686": "April 4th is gone",
+    "29957": "the part after 3:20 am is gone",
+    "276321": "in his 70s -> soixantaine (60s)"
+   }
+  },
+  "name_changed": {
+   "main": {
+    "227015": "book title translated",
+    "71330": "two blog names translated",
+    "19493": "blog name translated",
+    "35300": "Ekushey is gone",
+    "123587": "Hungarian Spectrum -> spectre hongrois",
+    "118957": "campaign name translated",
+    "3613": "WITNESS is gone",
+    "298636": "EurasiaNet.org -> EurasieNet.org",
+    "331337": "Bahrain News -> Bahreïn News",
+    "7331": "A Blue Swan -> Un cygne bleu",
+    "266831": "event name translated"
+   },
+   "second": {
+    "227015": "book title translated",
+    "118957": "campaign name translated",
+    "43319": "Observing Japan -> Observer le Japon",
+    "49788": "The Haitian Blogger -> Le blogueur haïtien",
+    "286796": "Hábitos -> Hbitos",
+    "191882": "Pública, Lábrea -> Pblica, Lbrea",
+    "198989": "Ceará -> Cear",
+    "252726": "Hernández -> Hernndez",
+    "51379": "Estelí -> Estel",
+    "76616": "São -> So",
+    "87241": "Sebastián Piñera -> Sebastin Piera",
+    "213353": "Vodă -> Vod",
+    "70791": "Peña-López -> Pea-Lpez"
+   }
+  },
+  "handle_or_link_changed": {
+   "main": {
+    "319008": "@Cairo67Unedited -> @Le Caire67Non édité",
+    "267570": "Chinese account name is gone",
+    "153090": "#Aleppo -> #Alep",
+    "235106": "#Christmas -> #Noël",
+    "127476": "@KermlinRussia -> @KermlinRussie",
+    "172429": "#occupyTunis -> #occupationTunis",
+    "149321": "#KarachiAttacks -> #KarachiAttaks",
+    "203520": "one Arabic letter doubled",
+    "203403": "#tbilisi -> #tbilissi",
+    "207878": "#EndSH is gone"
+   },
+   "second": {
+    "203403": "@ or # is gone",
+    "166830": "@ or # is gone",
+    "275758": "@ or # is gone",
+    "212266": "@ or # is gone",
+    "163346": "@ or # is gone",
+    "276038": "@ or # is gone",
+    "152417": "@ or # is gone",
+    "134414": "@ or # is gone",
+    "171079": "@ or # is gone",
+    "134524": "@ or # is gone",
+    "124768": "@ or # is gone",
+    "128570": "@ or # is gone",
+    "128510": "@ or # is gone",
+    "315087": "@ or # is gone",
+    "173737": "@ or # is gone",
+    "176495": "@ or # is gone",
+    "187510": "@ or # is gone",
+    "225063": "@ or # is gone",
+    "172277": "@ or # is gone",
+    "136295": "@ or # is gone"
+   }
+  },
+  "characters_dropped": {
+   "main": {},
+   "second": {
+    "166830": "@, # or a letter is gone",
+    "275758": "@, # or a letter is gone",
+    "212266": "@, # or a letter is gone",
+    "282776": "@, # or a letter is gone",
+    "217775": "@, # or a letter is gone",
+    "252726": "@, # or a letter is gone",
+    "84900": "@, # or a letter is gone",
+    "134414": "@, # or a letter is gone",
+    "273893": "@, # or a letter is gone",
+    "301484": "@, # or a letter is gone",
+    "186520": "@, # or a letter is gone",
+    "148850": "@, # or a letter is gone",
+    "128570": "@, # or a letter is gone",
+    "306836": "@, # or a letter is gone",
+    "330972": "@, # or a letter is gone",
+    "226316": "@, # or a letter is gone",
+    "265280": "@, # or a letter is gone",
+    "252252": "@, # or a letter is gone",
+    "225063": "@, # or a letter is gone",
+    "186623": "@, # or a letter is gone"
+   }
+  },
+  "unusual_term": {
+   "main": {
+    "239118": "demonstrator -> démonstrateur",
+    "317427": "girl-activists left in English"
+   },
+   "second": {
+    "96831": "the sentence with the term is gone",
+    "7331": "Blogger is gone",
+    "183719": "Mainland is gone"
+   }
+  },
+  "english_left": {
+   "main": {
+    "143440": "the whole sentence stays in English",
+    "1072": "and",
+    "71265": "and"
+   },
+   "second": {}
+  },
+  "sentence_missing": {
+   "main": {
+    "261917": "She wrote",
+    "196481": "the whole second sentence",
+    "174095": "crowd-sourced is gone",
+    "324249": "Pple will starve",
+    "96110": "our policy is shameful",
+    "240738": "the second sentence"
+   },
+   "second": {
+    "168201": "Whose Language?",
+    "324249": "Pple will starve",
+    "96110": "our policy is shameful",
+    "198079": "the sentence on South Koreans",
+    "255709": "the last question",
+    "49233": "According to the group's statement",
+    "4618": "the first sentence",
+    "240738": "the second sentence",
+    "331189": "the first sentence",
+    "15100": "the first sentence"
+   }
+  },
+  "too_short": {
+   "main": {
+    "196481": "a sentence is gone",
+    "4199": "a sentence is gone",
+    "327944": "No is gone",
+    "255663": "bawling about is gone"
+   },
+   "second": {
+    "121158": "Kuwait is gone, and :( becomes :)"
+   }
+  },
+  "too_long": {
+   "main": {
+    "289465": "runaway output",
+    "26230": "runaway output",
+    "213002": "runaway output"
+   },
+   "second": {}
+  },
+  "repetition": {
+   "main": {
+    "23527": "runaway output",
+    "123587": "one 'ici' too many"
+   },
+   "second": {}
+  },
+  "other_word_order": {
+   "main": {},
+   "second": {
+    "170175": "se demandent à quoi cela sert-il",
+    "13651": "L'utilisateur géorgien LJ"
+   }
+  },
+  "far_meaning": {
+   "main": {
+    "4199": "a sentence is gone",
+    "213002": "runaway output"
+   },
+   "second": {}
+  }
+ }
+}

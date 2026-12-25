@@ -13,11 +13,13 @@ This repository contains my work on the Level 3 (advanced) NLP tasks. Each task 
 | 2 | [Text Summarization](task2-summarization/) | BART / T5 | ROUGE – _TBD_ | 🚧 Not started |
 | 3 | [Hallucination Detection](task3-hallucination-detection/) | Not-copied rule, TF-IDF, NLI cross-encoder, MiniCheck | Best, not-copied rule: P **0.96** / R **0.995** / F1 **0.97** | ✅ Done |
 | 4 | [Scientific Concept Coreference](task4-concept-coreference/) | all-mpnet-base-v2 trained on SciCo, SPECTER, exact string | Best, trained model: pairwise P **0.70** / R **0.64** / F1 **0.67** | ✅ Done |
-| 5 | [Machine Translation Evaluation](task5-machine-translation/) | opus-mt-en-fr | BLEU / chrF – _TBD_ | 🚧 Not started |
+| 5 | [Machine Translation Evaluation](task5-machine-translation/) | opus-mt-en-fr, opus-mt-tc-big-en-fr | Main model: BLEU **34.3**, chrF **60.9** | ✅ Done |
 
 **About the Task 3 result:** the best model is a one-line rule that flags an answer if it is not copied word for word from the evidence. It wins because right answers in this dataset are mostly copied, not because it understands them, and it is clearly worse than TF-IDF on hard cases. On the same test, TF-IDF reaches F1 0.95, MiniCheck 0.65 and the small NLI cross-encoder 0.28. See the [Task 3 README](task3-hallucination-detection/) for the limits.
 
 **About the Task 4 result:** the task is to group different names of the same scientific concept across papers. On the same test, the exact string reaches F1 0.12, shared words 0.53 and the general model without training 0.60. The final model is still weak when two names share no word (F1 0.16). Task 4 is also a Python project, not a notebook. See the [Task 4 README](task4-concept-coreference/) for the limits.
+
+**About the Task 5 result:** two free models translate the same 2,887 sentences from Global Voices. The second model gets BLEU 34.7 and chrF 61.7, and is better by 2.4 BLEU points when both sides use the same quotes and apostrophes. But it cannot write `@`, `#` or letters such as `ã`. Many of the sentences were probably in the training data of both models, so the scores may be too high. See the [Task 5 README](task5-machine-translation/) and its [error report](task5-machine-translation/reports/error-report.md).
 
 ## Method used on every task
 
@@ -42,9 +44,11 @@ Task 3 is separate: it has its own pinned `requirements.txt` and runs on a norma
 
 Task 4 is separate too, with its own pinned `requirements.txt`, and runs on a normal laptop without a GPU. See [how to run it](task4-concept-coreference/README.md#run-it).
 
+Task 5 also has its own pinned `requirements.txt`. The tests and charts run without a GPU. See [how to run it](task5-machine-translation/README.md#run-it).
+
 ## Reproducibility
 
-Random seeds and samples are given in each task's README. Saved results are in `results/` for Task 1, and in `reports/results/` and `reports/v2/` for Task 3. For Task 4, they are in `reports/results/`.
+Random seeds and samples are given in each task's README. Saved results are in `results/` for Task 1, and in `reports/results/` and `reports/v2/` for Task 3. For Tasks 4 and 5, they are in `reports/results/`.
 
 ## Author
 

@@ -1,45 +1,257 @@
 # Task 5 – Machine Translation Evaluation & Error Analysis
 
-**Status:** 🚧 Not started
+**Status:** ✅ Done, including the bonus (a second model on the same sentences)
+
+This task is a Python project, not a notebook: the code is in `src/`, the tests in `tests/` and the results in `reports/`. The translations were made on a free Kaggle GPU.
+
+**In short:** on 2,887 English sentences from Global Voices, opus-mt-en-fr reaches a BLEU of **34.3** and a chrF of **60.9**. A newer and bigger model looks equal with the default BLEU (+0.4), but it is 2.4 points better once both sides use the same quotes and apostrophes. Neither number shows the most regular error of the second model: it cannot write `@`, `#`, or letters such as `ã` and `ñ`.
+
+The short error report is in [reports/error-report.md](reports/error-report.md).
 
 ## 1. Goal
-_What problem are we solving, in one or two sentences?_
+
+Measure how well a free model translates news and blog text from English to French, find the errors that repeat, and show what the automatic scores miss.
 
 ## 2. Papers / references
-- _Paper 1 – what I took from it_
-- _Paper 2 – what I took from it_
+
+- **[Prokopidis et al., Parallel Global Voices (2016)](https://aclanthology.org/L16-1144/):** the data. The sentence pairs were made by a program.
+- **[Post, A Call for Clarity in Reporting BLEU Scores (2018)](https://aclanthology.org/W18-6319/):** SacreBLEU, and why the settings must be saved.
+- **[Popović, chrF (2015)](https://aclanthology.org/W15-3049/):** a score on characters instead of words.
+- **[Mathur et al., Tangled up in BLEU (2020)](https://arxiv.org/abs/2006.06264):** small BLEU differences often mean nothing for people.
+- **[Tiedemann and Thottingal, OPUS-MT (2020)](https://aclanthology.org/2020.eamt-1.61/):** the project behind both models.
+
+Notes on each paper are in [docs/papers.md](docs/papers.md).
 
 ## 3. Data
-- **Dataset:** Parallel Global Voices (English–French)
-- Size, splits, example records, length distributions, oddities found.
+
+[Parallel Global Voices, English-French](https://huggingface.co/datasets/Nicolas-BZRD/Parallel_Global_Voices_English_French): 342,060 pairs in one Parquet file. I use 3,000 random pairs for the evaluation and 200 others, the pilot, for writing the code (seed 42). The row numbers are in [sample_ids.json](reports/results/sample_ids.json).
+
+**What the checks found in the 342,060 pairs**
+
+| Problem | Rows | What I did |
+|---|---|---|
+| Exact duplicate pairs | 0 | – |
+| English sentence already seen | 1,670 | Kept the first one only |
+| French sentence already seen | 731 | Kept the first one only |
+| Fewer than 5 English words (titles, labels) | 14,121 | Removed |
+| More than 80 English words | 546 | Removed |
+| English side in another language | 202 | Removed |
+| French side in another language, often English that was never translated | 587 | Removed |
+| Same text on both sides | 28 | Removed |
+
+One row can have several problems. In total, 17,010 rows were removed before the sample was drawn.
+
+**Badly aligned pairs.** In the sample, 113 of 3,000 pairs (3.8%) are not more similar in meaning than sentences that are only neighbours, measured with the LaBSE model. The main score leaves them out. The score with them is given too.
+
+**The file was already filtered** by someone before me: no French text is shorter than 0.56 or longer than 1.67 times the English one.
 
 ## 4. Baselines
-_Dumb baselines and their scores (these must be beaten)._
+
+| Control, on the same 2,887 sentences | BLEU | chrF |
+|---|---|---|
+| Copy the English source | 3.8 | 27.3 |
+| A French reference of another sentence (must fail) | 0.2 | 16.0 |
+
+A chrF of 16 is what unrelated French text gets, so chrF does not start from zero.
 
 ## 5. Model(s)
-- Helsinki-NLP/opus-mt-en-fr
+
+| | Main model | Second model (bonus) |
+|---|---|---|
+| Name | [opus-mt-en-fr](https://huggingface.co/Helsinki-NLP/opus-mt-en-fr) | [opus-mt-tc-big-en-fr](https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-en-fr) |
+| Released | February 2020 | March 2022 |
+| Size | 512 numbers per token | 1,024 numbers per token |
+| Training data | OPUS | OPUS, plus back-translated text |
+| Time for 3,000 sentences on a T4 GPU | 93 s | 137 s |
+
+Both have 6 layers on each side. Both use their default beam size (4). Nothing was trained or tuned.
 
 ## 6. Results
-| Model | BLEU | chrF |
-|-------|------|------|
-| _TBD_ | _TBD_ | _TBD_ |
 
-Reference points (published / human): _TBD_
+Corpus scores, with 95% intervals from 1,000 resamples of the sentences.
+
+| | Sentences | Main model | Second model | Difference |
+|---|---|---|---|---|
+| **BLEU** | 2,887 | **34.3** [33.5, 35.0] | 34.7 [34.0, 35.4] | +0.4 [-0.0, +0.8] |
+| **chrF** | 2,887 | **60.9** [60.2, 61.4] | 61.7 [61.2, 62.2] | +0.9 [+0.5, +1.3] |
+| BLEU, with the badly aligned pairs | 3,000 | 33.4 | 33.8 | +0.4 [+0.0, +0.8] |
+| chrF, with the badly aligned pairs | 3,000 | 59.7 | 60.6 | +0.9 [+0.5, +1.2] |
+| BLEU, one style of quotes and dashes | 2,887 | 34.7 | 37.1 | **+2.4** [+2.0, +2.8] |
+| chrF, one style of quotes and dashes | 2,887 | 61.0 | 62.8 | **+1.8** [+1.5, +2.2] |
+
+![Scores](reports/figures/scores.png)
+
+*The second model is clearly better only when both sides use the same quotes, apostrophes and dashes.*
+
+**SacreBLEU signatures**
+- BLEU: `nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0`
+- chrF: `nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0` (beta 2, so it is chrF2)
+
+**Reference points.** The model cards give a BLEU between 27.5 and 40.0 for the main model on older news tests, and 40.3 for the second one on newsdiscusstest2015. These are other texts, so they cannot be compared directly with my scores.
+
+### Why the scores change so little, or so much (bonus)
+
+This part was made after the scores were seen. All numbers use one style of quotes and dashes on both sides, except the first point.
+
+**What changes**
+- **BLEU by default: almost nothing (+0.4).** The second model writes the curly apostrophe `’` in 769 sentences, and the references almost never do. BLEU counts these words as wrong. With one style, the difference is +2.4.
+- **chrF: +0.9 by default, and +1.8 with one style.** An apostrophe is only one character, so chrF hides less of the difference.
+
+**Where the difference comes from**
+
+| Group of sentences | Sentences | BLEU, second minus main | chrF, second minus main |
+|---|---|---|---|
+| Source with `@`, `#` or a foreign letter such as `ã` | 174 | **-4.7** [-6.7, -2.8] | -0.8 [-1.7, +0.2] |
+| All other sentences | 2,713 | **+2.9** [+2.5, +3.3] | +2.0 [+1.6, +2.4] |
+| Without the 4 runaway outputs of the main model | 2,883 | +2.3 [+2.0, +2.7] | +1.6 [+1.4, +1.8] |
+
+**About a third of the gain comes from the input.** The source text has curly quotes `“ ”`, which the main model does not know. Its model card lists a normalization step, but the Hugging Face version does not do it by default. I translated the same sentences again with simple quotes:
+
+| Simple quotes in the source | Main model | Second model | Difference |
+|---|---|---|---|
+| BLEU | 35.5 (+0.7) | 37.1 (-0.1) | +1.6 [+1.2, +2.0] |
+| chrF | 61.4 (+0.4) | 62.8 (-0.0) | +1.4 [+1.2, +1.6] |
+| Sentences where all quotation marks are lost, of 252 | 10 instead of 195 | 11 instead of 8 | – |
+
+**Which errors get better or worse with the second model**
+
+| Better | About the same | Worse |
+|---|---|---|
+| Meaning, in the 100 sentences read (27 → 17) | Terminology (8 → 7) | `@` and `#` (always lost) |
+| Quotation marks lost (195 → 8 of 252) | Grammar (7 → 6) | Foreign letters in names |
+| Runaway outputs (4 → 0) | Negation (rare in both) | Language tags such as `[es]` lost (33 → 74 of 120) |
 
 ## 7. Error analysis
-_Representative failures, grouped by type, with hypotheses on why._
+
+I counted errors in two ways. The full tables and more examples are in the [error report](reports/error-report.md).
+
+**1. Reading 100 random sentences**, both models, without knowing which model wrote which text. This is a first reading, not checked by hand.
+
+![Reading](reports/figures/reading.png)
+
+*Errors of meaning are the most frequent. The second model has fewer of them, but more errors in names.*
+
+| | Main model | Second model |
+|---|---|---|
+| Sentences with an error | 57 | 48 |
+| Sentences with a serious error | 25 | 21 |
+
+**2. Automatic checks on all 2,887 sentences**, also run on the human reference as a control.
+
+![Checks](reports/figures/checks.png)
+
+*The models lose fewer negations and use fewer unusual terms than the human translators seem to, because translators rewrite more. So a flag alone is not an error.*
+
+**The errors that repeat**
+
+| Pattern | Where it can happen | Main | Second | Example |
+|---|---|---|---|---|
+| All quotation marks lost | 252 sentences | **195** | 8 | The reader no longer sees who is speaking |
+| `@`, `#` or a foreign letter lost | 203 sentences | 0 | **157** | "São Paulo" → "So Paulo" |
+| Language tag not kept | 120 sentences | 33 | **74** | "[fr]" → "[en]" (main) |
+| Word-for-word translation | 100 read | **12** | 7 | "spread the word" → "répandre le mot" |
+| Wrong sense of a word | 100 read | **9** | 7 | "pool of photos" → "piscine de photos" |
+| Whole sentence missing | 146 with two sentences or more | 7 | 10 | "Pple will starve." is gone |
+
+**Negation** errors are rare but dangerous. The main model turned "its never bad to prepare" into "c'est toujours mal de se préparer". The second one turned "Lawyers Back Candidates" into "les avocats ne peuvent pas soutenir les candidats".
+
+**What BLEU and chrF miss**
+
+![Metric limits](reports/figures/metric_limits.png)
+
+*Sentences with a serious error can score as high as good ones.*
 
 ## 8. Limits & caveats
-_What these metrics do not tell us._
+
+**The scores may be too high**
+- **The models have probably seen many of these sentences.** 1,893 of the 3,000 English sentences are word for word in the OPUS copy of Global Voices, and 1,701 also have the same French. OPUS is the source of the training data of both models. The model cards do not list the exact texts, so I cannot prove it.
+- With one typography, the main model gets a BLEU of 35.0 on the sentences found in OPUS and 34.2 on the others. The gap is small, but this test is weak: the other sentences can be in the training data with different cuts.
+
+**The metrics**
+- **One reference per sentence.** A good translation with other words loses points.
+- **The references are not perfect.** Some add or drop a phrase, and 3.8% of the pairs were badly aligned. LaBSE can also miss a bad pair or refuse a good one.
+- **LaBSE prefers literal translations,** so leaving out these pairs can help the models. With them, BLEU is 0.9 points lower.
+
+**The error counts**
+- **100 sentences is a small sample.** Between the two models, only the difference in meaning errors has a p-value below 0.05 (12 sentences against 2, p = 0.013). I tested ten differences, so even this one is a hint and not a proof.
+- **The reading was not fully blind.** Quotes were made the same, but a missing `@` can show which model wrote the text.
+- **The automatic checks miss errors.** They only see what they were written for.
+
+**The set-up**
+- **The analysis in "Why the scores change" came after the scores.** It explains them, but it was not planned.
+- **I used the models as Hugging Face gives them.** The run with simple quotes shows that the main scores are a little unfair to the main model (0.7 BLEU with one typography). With other software, more errors may disappear.
+
+**What was not checked by hand**
+- The work was done during an unattended run. The choices are listed in [docs/decisions.md](docs/decisions.md) to be reviewed.
+- The paper notes, the error labels and the causes were not verified by hand.
 
 ## 9. What I learned
-_Concepts in my own words._
+
+- **A small choice of characters can hide a real difference.** Two kinds of apostrophe were worth about 2 BLEU points.
+- **Look at the vocabulary of a model first.** Two of the biggest errors come from characters that a model does not know.
+- **An error check needs a control.** The human translations raised more "negation lost" flags than the models.
+- **My guess was wrong.** Before the run with simple quotes, I expected a gain of 1 to 2 BLEU points for the main model. It was 0.7.
 
 ## 10. Next steps / bonus
-_Ideas not yet done._
+
+**Bonus done:** the second model, compared in sections 6 and 7.
+
+**Not done yet**
+- Ask people who read both languages to judge a part of the translations, and compare their judgement with the scores.
+- Repeat the test with articles published after both models were trained, so they cannot have seen them.
+- Add a metric that compares meaning, such as COMET.
+- Give the second model back the characters it cannot write, for example by protecting `@names` before translation.
+
+## Run it
+
+Made and tested on Windows 11 with Python 3.12, no GPU needed. This task has its own pinned `requirements.txt`. Run everything from this folder:
+
+```
+cd task5-machine-translation
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m pytest
+.venv\Scripts\python.exe -m src.charts
+```
+
+The tests check that the saved scores match the saved translations. `src.charts` draws the charts again from the saved results.
+
+**Slower commands** (optional)
+
+```
+.venv\Scripts\python.exe -m src.data
+.venv\Scripts\python.exe -m src.errors
+.venv\Scripts\python.exe -m src.explain
+.venv\Scripts\python.exe -m src.vocabulary
+.venv\Scripts\python.exe -m src.normalized
+```
+
+- `src.data` downloads the dataset (58 MB), checks it, and confirms that the same sample comes out. It takes about 4 minutes after the download.
+- The others count the errors and make the explanations again, and overwrite their files in `reports/results/`. Each takes 2 minutes or less.
+- `python -m src.evaluate` refuses to run, because the scores are already saved.
+- The translations need a GPU. `python -m src.kaggle_jobs build translate` writes the notebook that was used. It needs a file `kaggle_work/user.json` with your Kaggle name: `{"user": "..."}`.
+
+**Files to look at**
+
+| Path | What it holds |
+|---|---|
+| [`reports/error-report.md`](reports/error-report.md) | The short error report |
+| [`reports/results/sample_ids.json`](reports/results/sample_ids.json) | The row numbers of the sample, and the seed |
+| [`reports/results/metrics.json`](reports/results/metrics.json) | All scores, intervals and signatures |
+| [`reports/results/translations.json`](reports/results/translations.json) | The 3,000 sentences with both translations |
+| [`reports/results/reading.json`](reports/results/reading.json) | The 100 sentences read, with each error |
+| [`reports/results/checks.json`](reports/results/checks.json) | The automatic checks, with examples |
+| [`reports/results/training_overlap.json`](reports/results/training_overlap.json) | How many sentences are in OPUS |
+| [`docs/`](docs/) | Decisions and paper notes |
 
 ## Reproducibility
-Seed: _TBD_ · Sample IDs: `results/`
 
-## Attribution
-Data from the Parallel Global Voices corpus, content by [Global Voices](https://globalvoices.org), licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Adapted content in this folder retains this attribution.
+Seed 42 · Dataset and models pinned by revision in `config.yaml`, with a checksum for the data file · Kaggle: Tesla T4, PyTorch 2.11.0, Transformers 5.20.2 · Saved results in `reports/results/`. Another GPU can change a few words in the translations.
+
+## Attribution and licence
+
+The sentences come from **Parallel Global Voices (English-French)**, made by the NLP group of the [Institute for Language and Speech Processing](http://www.ilsp.gr/) for the European Language Resources Coordination, from the articles of [Global Voices](https://globalvoices.org) and its volunteer authors and translators. They are under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
+**Changes made:** I took a sample, and added machine translations and error notes. The sentences quoted here and the files in `reports/results/` keep this attribution.
+
+The code and reports are under the [MIT licence](LICENSE). opus-mt-en-fr is under Apache 2.0 and opus-mt-tc-big-en-fr under CC BY 4.0, both by the Language Technology Research Group at the University of Helsinki.

@@ -21,8 +21,8 @@ _Dumb baselines and their scores (these must be beaten)._
 
 ## 6. Results
 | Model | BLEU | chrF |
-|-------|----|
-| _TBD_ | _TBD_ |
+|-------|------|------|
+| _TBD_ | _TBD_ | _TBD_ |
 
 Reference points (published / human): _TBD_
 

@@ -1,0 +1,527 @@
+{
+ "counts": {
+  "missed_by_wording": {
+   "one contains the other": 2067,
+   "some shared words": 8005,
+   "no shared word": 3920,
+   "same text": 15
+  },
+  "false_by_wording": {
+   "same text": 210,
+   "one contains the other": 2136,
+   "some shared words": 8085,
+   "no shared word": 228
+  },
+  "false_by_relation": {
+   "not linked": 3316,
+   "same parent": 1310,
+   "parent and child": 6033
+  }
+ },
+ "examples": [
+  {
+   "error": "missed",
+   "topic": 969,
+   "wording": "one contains the other",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "fine-grained categorization",
+    "sentence": "We propose a new deep net structure for fine-grained categorization that follows the taxonomy workflow , which makes it interpretable and understandable for humans .",
+    "paper": "51d98902d38cb0451f719183e9819e30bf23a062",
+    "mention": 15
+   },
+   "b": {
+    "text": "fine - grained visual categorization",
+    "sentence": "The ConvNet models pre - trained on ImageNet have been proven to benefit a multitude of other computer vision tasks , ranging from fine - grained visual categorization ( FGVC ) , object detection , semantic segmentation to scene parsing , where labeled data are insufficient for training from scratch .",
+    "paper": "2451db113552afb6d9ad15ef4009ec4133d28f74",
+    "mention": 24
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 1015,
+   "wording": "one contains the other",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "online marketing",
+    "sentence": "For supporting sales for a company , they can use a technology for online marketing using e-commerce .",
+    "paper": "7bba4e81cfcabce8c5ea41ee4553b6e9a95dd6fc",
+    "mention": 0
+   },
+   "b": {
+    "text": "Online Target marketing",
+    "sentence": "To address this issue , we develop the Visual Perception Model ( VP ) for Online Target marketing and then conducted an experiment by manipulating the independent variables ( i.e. perceived security of online banner ads and match between web user ’s need and banner ad contents ) .",
+    "paper": "0fe2aa37829940f6028ed609b09d9fe4ee4b29dd",
+    "mention": 9
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 1003,
+   "wording": "one contains the other",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "numerical representation of the salient features",
+    "sentence": "In CB3DR , shape descriptors are used to provide a numerical representation of the salient features of the data , while similarity functions capture the high level semantic concepts .",
+    "paper": "ddeae72dc5f5fdee0d21cc7ce556d576f7b89738",
+    "mention": 40
+   },
+   "b": {
+    "text": "numerical representation",
+    "sentence": "Furthermore , it is necessary to generate a numerical representation from the text so the network can be trained using this representation .",
+    "paper": "2ead783089fc757052abb908287a2fb743a4ebef",
+    "mention": 43
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 928,
+   "wording": "one contains the other",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "GloVe",
+    "sentence": "On the basis of this principle , this study aims to verify whether the performance of GloVe can be improved after processing certain calibrations on the GloVe model .",
+    "paper": "29f04b6678620b68a3a50e4afcc65940f9712f82",
+    "mention": 8
+   },
+   "b": {
+    "text": "GloVe [ 1 ] model",
+    "sentence": "The model of embedding we use is the GloVe [ 1 ] model , with dimensionality size equal to 300 or 50 .",
+    "paper": "39f30dd570269e4a49ac384dc05c209c2fc9c882",
+    "mention": 15
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 862,
+   "wording": "some shared words",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "entropy decoding",
+    "sentence": "Each 8 × 8 block in a JPEG compressed image is first processed by entropy decoding , and then the parity of the number of non-zero alternating current ( AC ) coefficients in each quantized discrete cosine transform ( DCT ) block is modified to embed the watermark .",
+    "paper": "e42343440fcbb52624f20ee34b041a5b0371d2c9",
+    "mention": 38
+   },
+   "b": {
+    "text": "toentropy decoding",
+    "sentence": "In a process of performing entropy decoding on a predetermined entropy slice , based on the corresponding probability estimation , of the predetermined entropy slice , debugged by utilizing the previously decoded part of the corresponding entropy slice , and a probability estimation used in entropy decoding of a spatially neighboring , in entropy slice order preceding entropy slice at a neighboring part thereof , the current part of the predetermined entropy slice is subjected toentropy decoding .",
+    "paper": "ea22b9e06e1421477ae7a0e0c53aa5ce89c2933f",
+    "mention": 50
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 844,
+   "wording": "some shared words",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "DDPG algorithm",
+    "sentence": "DDPG algorithm is also applied on CloudPSS to solve the OPF problem , which combines the advantages of reinforcement learning and cloud simulation .",
+    "paper": "c7166a0bcb493ebef03f9483c5e7584a47df7138",
+    "mention": 25
+   },
+   "b": {
+    "text": "deep deterministic policy gradient algorithm",
+    "sentence": "This allows us to leverage the deep deterministic policy gradient algorithm from reinforcement learning to learn a delay minimizing scheduling policy under two scenarios : ( i ) an ideal setup where a centralized scheduler performs all per slot scheduling decisions and has full instantaneous knowledge of network state and ( ii ) again a centralized scheduler , but network state feedback and scheduling decisions are limited to once per frame , i.e. per many slots .",
+    "paper": "a661c83f96e36779d65a6a458e7c4ba6eb6ba6ea",
+    "mention": 35
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 957,
+   "wording": "some shared words",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "sentence segment embedding",
+    "sentence": "In addition , we propose an effective way to learn sentence segment embedding on sentence-level based on an extra forward LSTM network .",
+    "paper": "6f35e6bd71741c5b416d623c2f6c219b6beffad7",
+    "mention": 30
+   },
+   "b": {
+    "text": "sentence representation",
+    "sentence": "In this work , we combine the strengths of both architectures and propose a novel and unified model called C - LSTM for sentence representation and text classification .",
+    "paper": "10f62af29c3fc5e2572baddca559ffbfd6be8787",
+    "mention": 31
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 1031,
+   "wording": "some shared words",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "PSPNet deep learning architecture",
+    "sentence": "Here the results of the comparative analysis for semantic segmentation accuracy obtained by PSPNet deep learning architecture are presented for fine and coarse annotated images from Cityscapes dataset .",
+    "paper": "32ae8f6d612500909920290774158b6e3a5ad34d",
+    "mention": 7
+   },
+   "b": {
+    "text": "outper-forming PSPNet",
+    "sentence": "Furthermore , our ShelfNet achieves 79.0 % mIoU on Cityscapes Dataset with ResNet34 backbone , outper-forming PSPNet and BiSeNet with large backbones such as ResNet101 .",
+    "paper": "9b8aac79ac9409ce232e4000fa4f20738e6956dd",
+    "mention": 12
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 867,
+   "wording": "no shared word",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "Mask - RCNN",
+    "sentence": "Experiments show that the collaborate with GHM , the performance of single - stage detector can easily surpass modern state - of - the - art two - stage detectors like FPN and Mask - RCNN with the same network backbone .",
+    "paper": "2298490e82ff3fd03a3a28bd9c9f307bd897a753",
+    "mention": 22
+   },
+   "b": {
+    "text": "region-based convolutional network",
+    "sentence": "The system integrates a breast segmentation module together with a modified region-based convolutional network to obtain detection and classification of masses according to BI-RADS score .",
+    "paper": "ede41b4f61b6c1fdcc500f2f0b9a1b47b1dc6c47",
+    "mention": 41
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 998,
+   "wording": "no shared word",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "optimization iteration process",
+    "sentence": "The optimization has been carried out using the genetic algorithm ( GA ) and the GRNN is directly trained during optimization iteration process to provide the closed loop feedback optimal controller .",
+    "paper": "e092cf0ed04318fce9106100dddc59e3c0fdc996",
+    "mention": 47
+   },
+   "b": {
+    "text": "optimisation",
+    "sentence": "From the perspective of optimisation , one of the most important reasons is that Bayesian learning guards against overfitting .",
+    "paper": "73e8633886dc380a46fc02f2e1ec5bf68dba0734",
+    "mention": 53
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 880,
+   "wording": "no shared word",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "forecast tool",
+    "sentence": "The study found the forecast model is an effective forecast tool with Probability of Detection of dust storm occurrence exceeding 68 percent over Northern Africa , with a 16 percent False Alarm Rate .",
+    "paper": "92532dac452b845cb38e6ab8e02d91985aff8b9e",
+    "mention": 5
+   },
+   "b": {
+    "text": "forecasting and pre-processing technique",
+    "sentence": "Abstract Singular spectrum analysis ( SSA ) has become a popular and widely used forecasting and pre-processing technique in time series analysis which is currently exploited in chemical process monitoring and fault detection .",
+    "paper": "907da7a12f58a19f8600d10e7729f060e254a18d",
+    "mention": 52
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 932,
+   "wording": "no shared word",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "Distributed word representations",
+    "sentence": "Distributed word representations are now claimed ( and on a reasonable basis ) to be one of the most promising distributional semantics models .",
+    "paper": "f7467051fc01356ed598f5757fdc4ecdeac70b89",
+    "mention": 16
+   },
+   "b": {
+    "text": "embedding layer",
+    "sentence": "The embedding layer for our 90 K vocabulary can be initialized randomly or using pre - trained word - vector embeddings .",
+    "paper": "47570e7f63e296f224a0e7f9a0d08b0de3cbaf40",
+    "mention": 34
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 951,
+   "wording": "same text",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "ESIM",
+    "sentence": "Table [ reference ] shows the frequency of aforementioned annotation tags in the SNLI test set along with the performance ( accuracy ) of ESIM , DR - BiLSTM ( Single ) , and DR - BiLSTM ( Ensemble ) .",
+    "paper": "3c1d781f2dab8da12e3cb0e4d7abfb440a340a09",
+    "mention": 40
+   },
+   "b": {
+    "text": "ESIM )",
+    "sentence": "DBLP : conf / acl / ChenZLWJI17 proposed an enhanced sequential inference model ( ESIM ) , which is one of the best models so far and is used as one of our baselines in this paper .",
+    "paper": "3b1d8eb163ffff598c2faa0d9d7cf933857a359f",
+    "mention": 43
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 1026,
+   "wording": "same text",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "Transformer",
+    "sentence": "We propose Weighted Transformer , a Transformer with modified attention layers , that not only outperforms the baseline network in BLEU score but also converges faster .",
+    "paper": "3861ae2a6bdd2a759c2d901a6583e63a216bc2fc",
+    "mention": 11
+   },
+   "b": {
+    "text": "Transformer + +",
+    "sentence": "Table [ reference ] shows that Transformer + + with this re - ranking ( + Re - ranking ) achieved better scores than the state - of - the - art .",
+    "paper": "ff482c357716e884f64e8e54d8f1307df6e061b5",
+    "mention": 20
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 1000,
+   "wording": "same text",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "data & information security",
+    "sentence": "Encryption of data is the most effective way of computer science concerned with developing schemes and formula to achieve data & information security .",
+    "paper": "e1c7ff9e79aec5adb35452a2e273eb8a2f8daa89",
+    "mention": 32
+   },
+   "b": {
+    "text": "data information security",
+    "sentence": "The invention realizes the self-erasing of the PROM through the self-erasing circuit and ensures the implementation of data information security .",
+    "paper": "2bfc4572ab85145202d053c4f60f8cb00db3d25a",
+    "mention": 34
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 854,
+   "wording": "same text",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "WGAN",
+    "sentence": "However , how to leverage the information contained in the discriminator of Wasserstein GANs ( WGAN ) is less explored .",
+    "paper": "4e06a6cf95fe6bc183d6ab974bbe2833ab2a4393",
+    "mention": 7
+   },
+   "b": {
+    "text": "WGAN )",
+    "sentence": "Most recently , propose to minimize the Earth - Mover distance between the density of generated samples and the true data density , and they show the resultant Wasserstein GAN ( WGAN ) can address the vanishing gradient problem that the classic GAN suffers .",
+    "paper": "4b71ab38d3ac6eee0da5e68ef666d33d1028bad8",
+    "mention": 25
+   }
+  },
+  {
+   "error": "false",
+   "topic": 888,
+   "wording": "some shared words",
+   "gold_relation": "not linked",
+   "a": {
+    "text": "heterogeneous multi-access networks",
+    "sentence": "Scenarios of heterogeneous multi-access networks are introduced , and new requirements are analysed .",
+    "paper": "e22380b4d4bef8d7963bea061321f7a1a0606faf",
+    "mention": 21
+   },
+   "b": {
+    "text": "heterogeneous network architecture",
+    "sentence": "This heterogeneous network architecture , as shown in Fig .",
+    "paper": "8704a532929e309423060ebd7eff758b3a423837",
+    "mention": 50
+   }
+  },
+  {
+   "error": "false",
+   "topic": 1025,
+   "wording": "some shared words",
+   "gold_relation": "not linked",
+   "a": {
+    "text": "inception mode",
+    "sentence": "It was found that teams that received training spent more time in the member support function , more time in the inception mode , and less time in the conflict resolution mode .",
+    "paper": "28075c4dccb1473aee86b18b78b54793d9b9a69a",
+    "mention": 6
+   },
+   "b": {
+    "text": "Inception architecture",
+    "sentence": "In , authors propose modification of Inception architecture to capture action unit activation which can be beneficial for facial expression recognition .",
+    "paper": "0f0cab9235bbf185acdd4f9713fd111ca50effca",
+    "mention": 12
+   }
+  },
+  {
+   "error": "false",
+   "topic": 911,
+   "wording": "some shared words",
+   "gold_relation": "not linked",
+   "a": {
+    "text": "3D attention mechanisms",
+    "sentence": "To leverage the performance , 3D attention mechanisms were integrated into the AID-Net to provide complementary information for classification tasks .",
+    "paper": "6f0445871bf946881833fff543cbcf0394fd5041",
+    "mention": 33
+   },
+   "b": {
+    "text": "3D channel attention modules",
+    "sentence": "Secondly , to strengthen the learning significance of the spatiotemporal representations , our approach includes 3D channel attention modules , which regulate the between-channel consistency of the features from the encoder and the decoder , and a 3D global pooling module , which selects the most distinctive features at the top of the encoder .",
+    "paper": "2080a0581336c24db84ba486e5b6edc72d6a08ae",
+    "mention": 34
+   }
+  },
+  {
+   "error": "false",
+   "topic": 1006,
+   "wording": "some shared words",
+   "gold_relation": "not linked",
+   "a": {
+    "text": "semi supervised text categorization",
+    "sentence": "This paper proposes a semi supervised text categorization using bootstrapping .",
+    "paper": "b822a2eb917e015064f9a4be3871a48337e6e0cb",
+    "mention": 30
+   },
+   "b": {
+    "text": "semi - supervised classification task",
+    "sentence": "subsection : Semi - Supervised Node Embeddings On this simple example of a GCN applied to the karate club network it is interesting to observe how embeddings react during training on a semi - supervised classification task .",
+    "paper": "36eff562f65125511b5dfab68ce7f7a943c27478",
+    "mention": 40
+   }
+  },
+  {
+   "error": "false",
+   "topic": 885,
+   "wording": "some shared words",
+   "gold_relation": "same parent",
+   "a": {
+    "text": "video anomaly detection",
+    "sentence": "In addition , we adopt the auto-encoding capability of our proposed method for applications like defense against adversarial example attacks and video anomaly detection .",
+    "paper": "8f45d7624129a7d5fcd0e18354ee4a396c74d6c2",
+    "mention": 63
+   },
+   "b": {
+    "text": "camera anomaly detection",
+    "sentence": "In this article , we present a fast and accurate approach for camera anomaly detection , which consists of the application of low-level computer vision techniques combined with a unique automatic parameter calibration method that eliminates the need for manual parameter tuning .",
+    "paper": "0b0e2aa231f673c33969bfb1d664c1e99fb95c43",
+    "mention": 69
+   }
+  },
+  {
+   "error": "false",
+   "topic": 1039,
+   "wording": "some shared words",
+   "gold_relation": "same parent",
+   "a": {
+    "text": "volumetric medical image analysis",
+    "sentence": "When N and n are large as in the case of volumetric medical image analysis this cost becomes prohibitive .",
+    "paper": "6ec486ef05425ee90975c404bd09f0c27ce1ae95",
+    "mention": 31
+   },
+   "b": {
+    "text": "volumetric medical image classification and segmentation",
+    "sentence": "We demonstrate the superiority of 3D-DSC on volumetric medical image classification and segmentation , which are two challenging tasks often encountered in biomedical image computing .",
+    "paper": "8f98680f7f96cc18ef3a56cc7f4de38d02c1e52f",
+    "mention": 36
+   }
+  },
+  {
+   "error": "false",
+   "topic": 967,
+   "wording": "some shared words",
+   "gold_relation": "same parent",
+   "a": {
+    "text": "deformable convolution operation",
+    "sentence": "The deformable convolution operation also yields higher classification accuracy than that of a standard convolution unit .",
+    "paper": "6f340e051daa39b619caf0a94648ea81910dc6f5",
+    "mention": 4
+   },
+   "b": {
+    "text": "deformable convolution structure",
+    "sentence": "These results show that U-Net with deformable convolution structure has a good diagnostic capability and a better performance than the improved VGG-Net .",
+    "paper": "d543089b6669b741bc680b28d74da25206c42e02",
+    "mention": 8
+   }
+  },
+  {
+   "error": "false",
+   "topic": 867,
+   "wording": "some shared words",
+   "gold_relation": "same parent",
+   "a": {
+    "text": "Region-based Fully ConvNet ( R-FCN )",
+    "sentence": "Region-based Fully ConvNet ( R-FCN ) designed for general object detection is difficult to be directly applied for pedestrian detection , due to being with large human pose and scale changes , and even with partial occlusion in surveillance scenarios .",
+    "paper": "e7a4e1fda9cf8e03e8d4ec96b6a1591914b8e1c6",
+    "mention": 28
+   },
+   "b": {
+    "text": "Region-based fully convolutional networks",
+    "sentence": "In this paper , we propose using state-of-art Region-based fully convolutional networks to solve object detection tasks in aerial images .",
+    "paper": "bff8bb99347ff866e1fb77476fe3a660f4dc2af5",
+    "mention": 39
+   }
+  },
+  {
+   "error": "false",
+   "topic": 855,
+   "wording": "some shared words",
+   "gold_relation": "parent and child",
+   "a": {
+    "text": "face identity swap",
+    "sentence": "Among the different databases available and discussed in the survey , FaceForensics++ is for example one of the most widely used for detecting both face identity swap and facial expression manipulations , with results in the literature in the range of 90 - 100 % of manipulation detection accuracy .",
+    "paper": "96bcd003424aa4b2f9d6e8ade013a3a4293fecf5",
+    "mention": 16
+   },
+   "b": {
+    "text": "face swapping and editing face images",
+    "sentence": "This abstract introduces a generative neural network for face swapping and editing face images .",
+    "paper": "4ae6c0051713282b1c34c551188d300e3dfd5da5",
+    "mention": 19
+   }
+  },
+  {
+   "error": "false",
+   "topic": 1024,
+   "wording": "one contains the other",
+   "gold_relation": "parent and child",
+   "a": {
+    "text": "Saliency detection",
+    "sentence": "Saliency detection includes two elements : image representation and saliency measurement .",
+    "paper": "5e0ed79a37e24b2ceb5569170927ddccbd67dc37",
+    "mention": 0
+   },
+   "b": {
+    "text": "video-level saliency detection",
+    "sentence": "On the other hand , compared with the prosperous image-based datasets , the datasets in video-level saliency detection and segmentation usually have smaller scale and less diversity of contents .",
+    "paper": "fd0ae5bc9e5811296f6d93efbbd4e568dba4f788",
+    "mention": 34
+   }
+  },
+  {
+   "error": "false",
+   "topic": 1037,
+   "wording": "some shared words",
+   "gold_relation": "parent and child",
+   "a": {
+    "text": "unsupervised visual representation learning",
+    "sentence": "We present Momentum Contrast ( MoCo ) for unsupervised visual representation learning .",
+    "paper": "ec46830a4b275fd01d4de82bffcabe6da086128f",
+    "mention": 25
+   },
+   "b": {
+    "text": "Unsupervised Feature Learning",
+    "sentence": "section : Unsupervised Feature Learning Distributed representations have been proposed to model structural relationship between concepts",
+    "paper": "fff114cbba4f3ba900f33da574283e3de7f26c83",
+    "mention": 32
+   }
+  },
+  {
+   "error": "false",
+   "topic": 985,
+   "wording": "one contains the other",
+   "gold_relation": "parent and child",
+   "a": {
+    "text": "hand gesture image recognition",
+    "sentence": "The new algorithm is applied to hand gesture image recognition , the results show that it is more effective and performs better than other nearest neighbor methods .",
+    "paper": "95a5d2223d944f361111a97711718bff81f4ab6b",
+    "mention": 9
+   },
+   "b": {
+    "text": "hand-based gesture recognition",
+    "sentence": "The hand-based gesture recognition proposed in this paper would be a key technology of future automobile user interfaces .",
+    "paper": "5ce6dc0704a9f430bda5388abeb7068ac6a71e0a",
+    "mention": 12
+   }
+  }
+ ]
+}

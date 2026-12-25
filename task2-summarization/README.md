@@ -8,7 +8,7 @@ This task is a Python project, not a notebook: the code is in `src/`, the tests 
 
 **The biggest limit:** ROUGE does not see wrong facts. In an automatic reading of 40 summaries, 6 had an error. In 16 of the 3,000, BART gives an opinion to a writer that the article never names. The human summary names another writer in 14 of these 16. No person has checked these readings yet.
 
-BILLSUM_SHORT
+**Bonus 2:** a small model, fine-tuned for one hour on US bills, goes from a ROUGE-2 of 13.2 to **33.2**. But it also writes wrong numbers: in 20 summaries with a flagged number, an automatic reading found 9 real errors.
 
 ## 1. Goal
 
@@ -131,11 +131,37 @@ F1 × 100 on 3,000 articles, with 95% intervals from 2,000 resamples of the arti
 
 ### Bonus 2: fine-tuning on US bills
 
-BILLSUM_SECTION
+**Data:** [BillSum](https://huggingface.co/datasets/FiscalNote/billsum), bills of the US Congress with summaries written by experts. The licence is CC0 (public domain). It is far from news: the summaries have 179 words on average, and 851 of the 1,000 test bills are longer than 1,024 tokens.
+
+**Training:** distilbart-cnn-6-6 (230 million parameters), 18,098 bills, 2 epochs, 60 minutes on a T4 GPU. The last epoch is used, as decided before. No settings were searched.
+
+**Leakage:** the same bill often comes back in a later Congress. So 551 training bills that look like one of the 1,000 test bills or 300 validation bills were removed.
+
+Same 1,000 random test bills for all systems, with the same writing settings before and after:
+
+| System | Words | ROUGE-1 | ROUGE-2 | ROUGE-Lsum |
+|---|---|---|---|---|
+| **After fine-tuning** | 175 | **53.4** [52.6, 54.3] | **33.2** [32.4, 34.1] | **47.7** [46.9, 48.6] |
+| Before fine-tuning | 49 | 27.9 [27.2, 28.6] | 13.2 [12.7, 13.7] | 23.9 [23.4, 24.5] |
+| Before, forced to write at least 200 tokens | 155 | 38.2 [37.6, 38.8] | 15.7 [15.3, 16.2] | 33.7 [33.1, 34.3] |
+| First sentences, up to 179 words | 135 | 37.4 [36.6, 38.1] | 17.2 [16.6, 17.7] | 32.2 [31.5, 32.9] |
+| TextRank, up to 179 words | 166 | 40.3 [39.6, 41.1] | 17.9 [17.2, 18.6] | 32.2 [31.4, 33.0] |
+| First 3 sentences | 26 | 16.2 [15.6, 16.9] | 9.5 [9.0, 10.0] | 14.0 [13.4, 14.5] |
+| Human summary of another bill | 179 | 22.8 [22.4, 23.3] | 3.3 [3.1, 3.4] | 19.0 [18.6, 19.4] |
+| *After minus before* | | *+25.5 [+24.4, +26.7]* | *+20.0 [+19.1, +21.0]* | *+23.8 [+22.8, +24.8]* |
+
+![Bonus 2](reports/figures/billsum.png)
+
+*Fine-tuning helps much more than only writing longer summaries.*
+
+- **It is not only length.** Before fine-tuning, the model writes short summaries, and this costs points. When it is forced to write more, it only gains 2.5 points of ROUGE-2.
+- **It learned the style of the experts:** "Amends the Internal Revenue Code to allow a tax credit to ...". Before, half of its sentences were copied word for word from the bill. After, 1% are.
+- **It is probably not memory.** This was checked after the scores: 26 of the 1,000 human summaries have at least half of their groups of 8 words in one training summary. Without them, the gain is still 19.9 points.
+- **More wrong numbers.** See section 7.
 
 ## 7. Error analysis
 
-ROUGE counts shared words. It cannot see a wrong name or an invented fact, so this was checked in four other ways. All of them are automatic, and **no person has checked them yet**.
+ROUGE counts shared words. It cannot see a wrong name or an invented fact, so this was checked in other ways. All of them are automatic, and **no person has checked them yet**.
 
 ### 1. An automatic reading of 40 random summaries
 
@@ -192,6 +218,25 @@ It easily sees a summary of the wrong article, but it misses small errors, as th
 
 BART mainly picks sentences and shortens them. This explains why it makes few errors, and also why it can keep an old "today" or lose the context of a sentence.
 
+### 5. Numbers in the summaries of bills (bonus 2)
+
+These counts were made after the scores. They are bills with at least one number that is not in the bill, of 1,000.
+
+| Kind of number | Before | After | Human summaries |
+|---|---|---|---|
+| Any | 37 | 92 | 101 |
+| A year | 3 | 19 | 30 |
+| Another number | 34 | 37 | 59 |
+| Only the numbers of a list, such as "(7)" (not an error) | 0 | 36 | 21 |
+
+One bill can have a wrong year and another wrong number, so the rows do not always add up to "Any".
+
+An automatic reading of 20 of the 92 bills found **9 real errors**. The other 11 only number a list. Two patterns:
+- **The year of the short title moves by one:** "PREP Act of 2017" for the PREP Act of 2016. This happens in 12 of the 1,000 bills.
+- **Wrong amounts:** "$12 million" for $12,000,000,000.
+
+The check of names does not work on bills. It flags 91% of the new summaries and 86% of the human ones, because this style uses many capital letters.
+
 ## 8. Limits & caveats
 
 **The data**
@@ -211,11 +256,14 @@ BART mainly picks sentences and shortens them. This explains why it makes few er
 - **The automatic checks miss errors.** They compare letters. A right name in the wrong place gets no flag. Only 25 of the 103 name flags were read.
 - **Longer articles are read less well.** The model never sees the end, so it cannot summarize it.
 
-BILLSUM_LIMITS
+**Bonus 2**
+- **One training run, one seed.** Another run would give a slightly different score.
+- **The gain is for US bills only.** The fine-tuned model was not tested on news again, so it may be worse there now.
+- **The model reads the start of a bill only.** 851 of the 1,000 test bills were cut. If this hurts was only measured on news, not on bills.
+- **1,895 of the 18,949 training summaries are longer than the 400 tokens** that the model learned to write, so their end was cut. 53 of the 1,000 new summaries stopped at this limit.
+- **The model is not published.** It is only saved in the output of the private Kaggle notebook.
 
-**What was fixed before the scores, and what was not.** The commit history shows that the settings, the sample, the checks and the guesses were saved before the test sample was scored, and that the reading was saved before the scores too. Two parts came after the scores: the count of wrong writers, and the scores of the 40 summaries that were read.
-
-FRESH_INSTALL
+**What was fixed before the scores, and what was not.** The commit history shows that the settings, the sample, the checks and the guesses were saved before the test sample was scored, and that the reading was saved before the scores too. These parts came after the scores: the count of wrong writers, the scores of the 40 summaries that were read, and for bonus 2 the check of memory and the count and reading of numbers.
 
 **What was not checked by hand**
 - The work was done during an unattended run. The choices are listed in [docs/decisions.md](docs/decisions.md) to be reviewed.
@@ -227,7 +275,7 @@ FRESH_INSTALL
 - **On news, the start is almost enough.** Half of the input gives nearly the same score.
 - **A good summarizer can be mostly a copier.** That keeps the facts right most of the time, but not the context.
 - **Human summaries are not a perfect control.** They have more flags than BART, because people add facts that are not in the article.
-BILLSUM_LEARNED
+- **Fine-tuning on the right kind of text changes a lot,** more than any baseline with the same length. But a higher ROUGE does not mean fewer wrong numbers.
 - **Two of the six guesses written before the scores were partly wrong.** They are in [docs/experiments.md](docs/experiments.md).
 
 ## 10. Next steps / bonus
@@ -259,7 +307,7 @@ The tests check the code and compare the saved scores with the scores of each ar
 - `python -m src.data` downloads the test split and confirms that the same sample comes out.
 - `python -m src.evaluate news` and `python -m src.evaluate billsum` refuse to run, because the scores are already saved.
 - The models need a GPU. `python -m src.kaggle_jobs test` writes the notebook that was used. It needs a file `kaggle_work/user.json` with your Kaggle name: `{"user": "..."}`.
-- `src.reading` and `src.writers` need the summaries of the notebook, which are not published because they are mostly copied from the articles.
+- `src.reading`, `src.writers` and `src.bill_checks` need the summaries of the notebooks. They are not published, because the news summaries are mostly copied from the articles.
 
 **Files to look at**
 
@@ -272,6 +320,7 @@ The tests check the code and compare the saved scores with the scores of each ar
 | [`reports/results/writers.json`](reports/results/writers.json) | The wrong writers |
 | [`reports/results/data.json`](reports/results/data.json) | Lengths, duplicates and cut articles |
 | [`reports/results/billsum.json`](reports/results/billsum.json) | The scores of bonus 2 |
+| [`reports/results/bill_checks.json`](reports/results/bill_checks.json) | Bonus 2: memory and wrong numbers, with the notes in [bill_flags_notes.txt](reports/results/bill_flags_notes.txt) |
 | [`docs/`](docs/) | Decisions, guesses and paper notes |
 
 ## Reproducibility

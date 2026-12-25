@@ -28,7 +28,7 @@ articles to try the code.
 | 3 | 25% to 35% of the articles are cut. BART is worse on them, and so are the first 3 sentences | 30.1% cut. BART -4.11, first 3 sentences -3.80 | Yes |
 | 4 | With 512 tokens, BART loses less than 1 point. The central sentences of the whole article do worse than the start | -0.16 [-0.64, +0.30], and -0.41 [-0.91, +0.08] | First part yes. Second part: the interval includes 0, so it is not shown |
 | 5 | BART has fewer new numbers and names than the human summaries | 4.3% of the summaries against 29.3% | Yes |
-| 6 | Fine-tuning adds more than 10 points of ROUGE-2, and more than half stays when the old model must write long summaries | GUESS6 | GUESS6R |
+| 6 | Fine-tuning adds more than 10 points of ROUGE-2, and more than half stays when the old model must write long summaries | +20.0 [+19.1, +21.0]. Against the old model with long summaries, 17.5 points stay | Yes |
 
 All differences are in points of ROUGE-2.
 
@@ -43,4 +43,9 @@ All differences are in points of ROUGE-2.
 | Fine-tuning on 18,098 bills, 2 epochs, 4,526 steps | Kaggle T4 | 60 minutes |
 | Summaries of 1,000 bills, 3 times | Kaggle T4 | 35 minutes |
 
+The scoring of the bills was started twice. The first try was stopped by a time limit before it saved or showed anything.
+
 The validation loss of the fine-tuned model went from 5.72 to 1.52 after epoch 1 and 1.46 after epoch 2. The last epoch was used, as decided before.
+
+The check of summaries that look like training summaries ran later on Kaggle, without a GPU. All finished runs are also logged on this computer with Trackio
+(`python -m src.tracking`).

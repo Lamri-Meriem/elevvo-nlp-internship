@@ -274,6 +274,11 @@ The check of names does not work on bills. It flags 91% of the new summaries and
 
 **What was fixed before the scores, and what was not.** The commit history shows that the settings, the sample, the checks and the guesses were saved before the test sample was scored, and that the first reading was saved before the scores too. These parts came after the scores: the 2 corrections of the reading, the count of wrong writers, the scores of the 40 summaries that were read, and for bonus 2 the check of memory and the count and reading of numbers.
 
+**What the installation test covers**
+- The steps of "Run it" were tested from a new copy with new packages, on the same computer: the tests, the charts, and the notebook writer. The charts are identical, the saved results did not change, and the two final evaluations refuse to run again.
+- The installation needed several tries, because the internet connection was lost. It downloads many packages.
+- Not tested in the new copy: `src.data`, and the scripts that need the summaries of the notebooks. The models were not run again, and other systems than Windows 11 were not tried.
+
 **What was not checked by hand**
 - The work was done during an unattended run. The choices are listed in [docs/decisions.md](docs/decisions.md) to be reviewed.
 - No person has checked the readings, the paper notes or the causes. 20 summaries are ready to be judged.

@@ -1,0 +1,28 @@
+# Single source of settings.
+seed: 42
+
+data:
+  dataset: allenai/scico
+  revision: 9256d8db312490c01004fda24b3d5600b1710cac   # refs/convert/parquet
+  sha256:
+    train: f36c5069ef41ecfa1189b8ed1d8dee250f2d5cc5797f517dbc64fb2f466414b5
+    validation: 0824af085d28eda2649e28bf6c7575afbb8e2e3c319f288a5fe1653e1a66b710
+    test: 6d90371e3f8921770693eadbee9e4efc412963a4d0258b8f3ab0e5e5bab5f27d
+
+models:
+  general:
+    name: sentence-transformers/all-mpnet-base-v2
+    revision: e8c3b32edf5434bc2275fc9bab85f82640a19130
+    joiner: ": "        # mention + joiner + sentence
+  scientific:
+    name: sentence-transformers/allenai-specter
+    revision: 2c68eeca61259b2dd70c3f2628219f925df7031a
+    joiner: " [SEP] "   # SPECTER was trained on "title [SEP] abstract"
+
+evaluation:
+  bootstrap_samples: 1000
+  threshold_step: 0.01
+
+tracking:
+  project: concept-coreference
+  dir: .trackio         # used as TRACKIO_DIR, local only

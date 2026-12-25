@@ -1,0 +1,119 @@
+{
+ "note": "Made after the scores were seen. Only names that are missing in the article are counted.",
+ "summaries": 3000,
+ "bart_names_a_writer": 16,
+ "verdicts": {
+  "another writer": 14,
+  "same writer": 1,
+  "no writer in the human summary": 1
+ },
+ "names": {
+  "Zelizer": 6,
+  "Bergen": 3,
+  "Sutter": 1,
+  "Drexler": 1,
+  "Rothkopf": 1,
+  "Stanley": 1,
+  "Ghitis": 1,
+  "Granderson": 1,
+  "Navarrette": 1
+ },
+ "cases": [
+  {
+   "id": "c7caf9181c2e94a79d9102da6e11cde48c880aa5",
+   "bart": "Bergen",
+   "human_summary": "Klass",
+   "verdict": "another writer"
+  },
+  {
+   "id": "a37f0005819d1973a72a8bac4cbee8bbb28c16dd",
+   "bart": "Bergen",
+   "human_summary": "Louis",
+   "verdict": "another writer"
+  },
+  {
+   "id": "5ddf9c6800d012326f0cc44edfc7df58712fa910",
+   "bart": "Zelizer",
+   "human_summary": "Ghitis",
+   "verdict": "another writer"
+  },
+  {
+   "id": "38f35106857e2ab7ddc0f59fec6b059f332eeb09",
+   "bart": "Sutter",
+   "human_summary": "Welch",
+   "verdict": "another writer"
+  },
+  {
+   "id": "7f33bc95458ae729aab0eed1c0b6a18223176a83",
+   "bart": "Bergen",
+   "human_summary": "Bradin",
+   "verdict": "another writer"
+  },
+  {
+   "id": "fcf6bd6796bd9943cbca3771bc5e29f0d1cea069",
+   "bart": "Drexler",
+   "human_summary": "Robbins",
+   "verdict": "another writer"
+  },
+  {
+   "id": "45e8d92555003f56ff5096abf8e67a164e0e47be",
+   "bart": "Zelizer",
+   "human_summary": "Miller",
+   "verdict": "another writer"
+  },
+  {
+   "id": "983163a6b3600a5329efbf4b57d13d9db0b6319b",
+   "bart": "Zelizer",
+   "human_summary": "Pease",
+   "verdict": "another writer"
+  },
+  {
+   "id": "2ac81d1efa4e86351f7ce1941f03ae227b38e614",
+   "bart": "Zelizer",
+   "human_summary": "Zelizer",
+   "verdict": "same writer"
+  },
+  {
+   "id": "456d8e5033ddfcf0a78f931b696804f94972f639",
+   "bart": "Rothkopf",
+   "human_summary": null,
+   "verdict": "no writer in the human summary"
+  },
+  {
+   "id": "50bc14f1ce9a8bb43a37d914ac020a5ddbad0337",
+   "bart": "Stanley",
+   "human_summary": "Bass",
+   "verdict": "another writer"
+  },
+  {
+   "id": "323c822ef31775a479360563a461074dd9588f4a",
+   "bart": "Zelizer",
+   "human_summary": "Stanley",
+   "verdict": "another writer"
+  },
+  {
+   "id": "0408464fb6eb2702626d2ca1cbb7c28e76ddd255",
+   "bart": "Ghitis",
+   "human_summary": "Liu",
+   "verdict": "another writer"
+  },
+  {
+   "id": "f782aa3252b15efad651865e08f223ce67e17eac",
+   "bart": "Granderson",
+   "human_summary": "Moskos",
+   "verdict": "another writer"
+  },
+  {
+   "id": "e62d06941331f96b3e686fd9c02e11a35c9dda05",
+   "bart": "Zelizer",
+   "human_summary": "Sobel",
+   "verdict": "another writer"
+  },
+  {
+   "id": "42bcce7ade313c7576ed593d2f965c1020243808",
+   "bart": "Navarrette",
+   "human_summary": "LZ",
+   "verdict": "another writer"
+  }
+ ]
+}

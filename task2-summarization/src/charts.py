@@ -83,7 +83,7 @@ def truncation(metrics):
 
 def facts(checks):
     names = {"number_not_in_article": "A number that is not in the article", "name_not_in_article": "A name word that is not in the article",
-             "name_new_combination": "Two name words never side by side", "notice": "A site notice, such as “Click here”"}
+             "name_new_combination": "Two names never side by side in the article", "notice": "A site notice, such as “Click here”"}
     fig, ax = plt.subplots(figsize=(8.5, 3.6), layout="constrained")
     dots(ax, list(names.values()), [(label, c, [(100 * checks["flags"][s][k]["rate"], *(100 * x for x in checks["flags"][s][k]["interval"]))
                                                for k in names]) for s, label, c in (("bart", "BART", BLUE), ("reference", "Human summary", GRAY))],

@@ -6,7 +6,7 @@ import numpy as np
 
 from src.data import ROOT, load_relations, load_split, write_json
 from src.embed import vectors
-from src.hierarchy import FEATURES, choose, link_counts, link_scores, train
+from src.hierarchy import FEATURES, above, choose, link_counts, link_scores, train
 from src.metrics import difference, summary
 from src.navigation import report, search
 
@@ -40,6 +40,10 @@ def run(rows, labels, relations, plain, controls, model, threshold, chosen=None)
             table = search(rows, labels, how, relations, x)
             out[f"search, {name} links, control by {ranking} model"] = {
                 "all starts": report(table), "starts with something below": report(table, only_parents=True)}
+    # A ceiling, not a result: the dataset's own clusters and links also define what is relevant.
+    perfect = {t: above(r) for t, r in relations.items()}
+    out["ceiling, the dataset's own clusters and links"] = {
+        "starts with something below": report(search(rows, rows.cluster, perfect, relations, plain), only_parents=True)}
     return out
 
 
@@ -47,7 +51,7 @@ def show(out):
     for k, v in out["links"].items():
         print(f"links, {k}: P {v['precision']:.3f} R {v['recall']:.3f} F1 {v['f1']:.3f}")
     for k, v in out.items():
-        if k.startswith("search"):
+        if k.startswith(("search", "ceiling")):
             for start, r in v.items():
                 print(f"\n{k} | {start}")
                 for s, a in r.items():
@@ -66,6 +70,11 @@ if __name__ == "__main__":
     weights = dict(zip(FEATURES, model[-1].coef_[0].round(3).tolist()))
     threshold = best_link_threshold(rows, labels, link_scores(rows, labels, plain, model), relations)
     out = run(rows, labels, relations, plain, {"general": plain, "final": final_vectors(rows, "validation")}, model, threshold)
-    write_json(OUT, {"feature_weights": weights, **out})
-    print(weights, threshold)
+    # the links with the better F1, and the control ranking that finds more (the harder one to beat)
+    links = max(out["links"], key=lambda k: out["links"][k]["f1"])
+    found = {r: out[f"search, {links} links, control by {r} model"]["starts with something below"]
+             ["similar, same cost as + children"]["recall"] for r in ("general", "final")}
+    chosen = {"links": links, "threshold": threshold, "control": max(found, key=found.get)}
+    write_json(OUT, {"chosen": chosen, "feature_weights": weights, **out})
+    print(weights, chosen)
     show(out)

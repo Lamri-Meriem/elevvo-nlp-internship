@@ -1,0 +1,67 @@
+{
+ "final": {
+  "what": "general model trained on SciCo, mention only, average linkage",
+  "epoch": 3,
+  "threshold": 0.6
+ },
+ "final_abbreviations": {
+  "what": "secondary: idea 4 on top of the final system. Not kept on validation",
+  "epoch": 3,
+  "threshold": 0.6
+ },
+ "thresholds": {
+  "edit_distance": 0.5,
+  "word_overlap": 0.38,
+  "general_mention_connected": 0.8,
+  "general_mention_average": 0.71,
+  "general_sentence_connected": 0.65,
+  "general_sentence_average": 0.52,
+  "scientific_mention_connected": 0.96,
+  "scientific_mention_average": 0.93,
+  "scientific_sentence_connected": 0.91,
+  "scientific_sentence_average": 0.85
+ },
+ "comparisons": [
+  [
+   "final",
+   "general_mention_average"
+  ],
+  [
+   "final",
+   "word_overlap"
+  ],
+  [
+   "final",
+   "exact"
+  ],
+  [
+   "final_abbreviations",
+   "final"
+  ],
+  [
+   "general_mention_average",
+   "word_overlap"
+  ],
+  [
+   "general_mention_average",
+   "exact"
+  ],
+  [
+   "general_mention_average",
+   "general_mention_connected"
+  ],
+  [
+   "general_mention_average",
+   "scientific_mention_average"
+  ],
+  [
+   "general_mention_average",
+   "general_sentence_average"
+  ]
+ ],
+ "bonus": {
+  "links": "trained",
+  "threshold": 0.1,
+  "control": "general"
+ }
+}

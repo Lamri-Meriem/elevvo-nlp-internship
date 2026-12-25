@@ -60,23 +60,27 @@ def frozen():
     return read_json(ROOT / "reports" / "results" / "frozen.json")
 
 
-def final_vectors(mentions, split):
-    """Vectors of the final model (the general model trained on SciCo)."""
-    from src.finetune import load_finetuned
-    from src.ideas import mention_texts, saved_vectors
-    epoch = frozen()["final"]["epoch"]
-    return saved_vectors(f"{split}_finetuned_{epoch}", mention_texts(mentions), lambda: load_finetuned(epoch))
-
-
 def mixed_similarity(mentions, x, weight):
-    """weight x cosine similarity + (1 - weight) x word overlap."""
+    """Idea 3, not kept: weight x cosine similarity + (1 - weight) x word overlap."""
     cosine, overlap = cosine_similarity(x), overlap_similarity(mentions)
     if weight == 1:
         return cosine
     return lambda rows: weight * cosine(rows) + (1 - weight) * overlap(rows)
 
 
-def final_labels(mentions, split):
-    final = frozen()["final"]
-    sim = mixed_similarity(mentions, final_vectors(mentions, split), final["cosine_weight"])
-    return cut(build_trees(mentions, sim, "average"), final["threshold"])
+def final_vectors(mentions, split, long_forms=False):
+    """Vectors of the final model (the general model trained on SciCo). long_forms is idea 4, not kept."""
+    from src.abbrev import dictionaries, expand
+    from src.finetune import load_finetuned
+    from src.ideas import saved_vectors
+    epoch, texts = frozen()["final"]["epoch"], list(mentions.text)
+    if long_forms:
+        known = dictionaries("test" if split == "test" else "validation")
+        texts = [expand(t, known[k]) for t, k in zip(mentions.text, mentions.topic)]
+    return saved_vectors(f"{split}_finetuned_{epoch}{'_long' if long_forms else ''}", texts, lambda: load_finetuned(epoch))
+
+
+def final_labels(mentions, split, long_forms=False):
+    x = final_vectors(mentions, split, long_forms)
+    choice = frozen()["final_abbreviations" if long_forms else "final"]
+    return cut(build_trees(mentions, cosine_similarity(x), "average"), choice["threshold"])

@@ -42,16 +42,16 @@ def cluster_output(mentions, labels):
 
 def evaluate(rows, relations, split, folder, track):
     choices, pairs, labels, results = frozen(), Pairs(rows), {}, {}
-    for name in [*RULES, *SIMILARITIES, "final"]:
+    for name in [*RULES, *SIMILARITIES, "final", "final_abbreviations"]:
         start = time.time()
         if name in RULES:
             labels[name] = rule_labels(name, rows, load_config()["seed"])
-        elif name == "final":
-            labels[name] = final_labels(rows, split)
+        elif name.startswith("final"):
+            labels[name] = final_labels(rows, split, long_forms=name == "final_abbreviations")
         else:
             labels[name] = cut(trees_for(name, rows, split), choices["thresholds"][name])
         results[name] = {**scores(rows, pairs, labels[name]),
-                         "threshold": choices["final"]["threshold"] if name == "final" else choices["thresholds"].get(name)}
+                         "threshold": choices[name]["threshold"] if name in choices else choices["thresholds"].get(name)}
         show(name, results[name])
         if track:
             from src.tracking import log_run
@@ -78,7 +78,7 @@ if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) == 2 else ""
     if mode == "embed":
         texts = load_split("test")      # without the answers
-        final_vectors(texts, "test")
+        final_vectors(texts, "test"), final_vectors(texts, "test", long_forms=True)
         for with_sentence in (False, True):
             for model in ("general", "scientific"):
                 vectors(texts, "test", model, with_sentence)

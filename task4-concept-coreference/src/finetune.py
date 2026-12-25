@@ -94,6 +94,5 @@ def load_finetuned(epoch):
 
 
 if __name__ == "__main__":
-    from src.ideas import mention_texts
     rows = load_split("train")
-    print(train(mention_texts(rows), rows, stop_after=8 if sys.argv[1:] == ["time"] else None))
+    print(train(list(rows.text), rows, stop_after=8 if sys.argv[1:] == ["time"] else None))

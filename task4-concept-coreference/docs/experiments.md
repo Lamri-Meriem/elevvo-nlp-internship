@@ -66,3 +66,63 @@ nothing new. The filler list has 88 words and includes a few that do carry meani
   concept, and below 0.5 for all other pairs, parent and child included.
 - 3 epochs, learning rate 0.00002, seed 42. No other setting is tried. After each epoch the model is scored on
   validation, and the best epoch is used.
+
+**Result: kept.** F1 0.637 to 0.714, a gain of +0.077 [+0.049, +0.104]. The guess was +0.08.
+
+| Epoch | Precision | Recall | F1 | F1, no shared word | F1, hardest 20% of topics |
+|---|---|---|---|---|---|
+| before | 0.595 | 0.686 | 0.637 | 0.245 | 0.534 |
+| 1 | 0.674 | 0.729 | 0.700 | 0.232 | 0.656 |
+| 2 | 0.678 | 0.747 | 0.711 | 0.366 | 0.669 |
+| **3** | 0.709 | 0.719 | **0.714** | 0.357 | 0.682 |
+
+Training took 92 minutes on the laptop. The epoch and the threshold were chosen on the same 100 topics, so this gain may
+be slightly too high.
+
+### Idea 3, mixing with word overlap: not kept
+Best weight 0.9 for the model and 0.1 for the words: F1 0.711, a change of -0.003 [-0.022, +0.020]. Every weight from
+0.1 to 0.9 is below the model alone. The trained model already uses the words.
+
+### Idea 4, writing abbreviations in full: not kept
+F1 0.727, a change of +0.014 [-0.015, +0.043]. The interval includes zero, so the rule says no.
+- Looked at after the decision: on pairs with no shared word, F1 goes from 0.357 to 0.615, a gain of +0.258
+  [+0.054, +0.436] (`reports/results/idea4_by_view.json`). Most of it comes from a few topics that are about one
+  abbreviation, such as VQA or LSTM.
+- It is also run on the test set, as a **secondary system declared before the test**. It cannot replace the final system.
+
+**End of the loop:** 4 ideas tested, 1 kept, 2 failures in a row at the end. About 2 hours of computing.
+
+## C. Bonus: do parent and child links help navigation? (validation)
+
+**What counts as success, fixed before any score (decisions 12 to 14):** links must beat "open the same number of papers,
+closest first", not only "no links". No guess was written for this part before its validation run.
+
+**Predicting the links** (pairs of mentions, final clusters): the word rule reaches F1 0.208 (precision 0.372, recall
+0.144). The trained logistic regression reaches 0.364 (precision 0.324, recall 0.416) and is used.
+
+**The search task**, 100 topics, starting from every mention whose concept has something below it:
+
+| Strategy | Relevant papers found | Papers opened | Share that is relevant |
+|---|---|---|---|
+| Same cluster | 0.370 | 8.8 | 0.900 |
+| + children | 0.643 | 19.5 | 0.708 |
+| + parents | 0.467 | 13.5 | 0.742 |
+| + both | 0.737 | 24.1 | 0.657 |
+| No links, as many papers as "+ children" | 0.647 | 19.5 | 0.713 |
+| No links, as many papers as "+ both" | 0.745 | 24.1 | 0.663 |
+
+**Conclusion:** child links find many more papers than the cluster alone (+0.272 [+0.224, +0.320]), but not more than
+opening the same number of papers by similarity (-0.004 [-0.017, +0.008]).
+
+**Ceiling:** with the dataset's own clusters and links, child links beat similarity by +0.132 [+0.112, +0.154] at the same
+cost. This is not a result, because those links also define what is relevant. It shows that better links could help.
+
+## D. Test plan, frozen before the test
+
+`reports/results/frozen.json` holds every choice. The test is run once with `python -m src.final test`.
+- **Final system:** the general model trained on SciCo for 3 epochs, mention only, average linkage, threshold 0.60.
+- **Main number:** pairwise F1 over all pairs. Main comparison: final system minus the general model as downloaded.
+- **Also reported:** the baselines, the 8 embedding settings, idea 4 as a secondary system, and the bonus with trained
+  links at probability 0.10.
+- **Guess:** F1 of about 0.70, a little below validation. The gain over the general model stays above zero. Child links
+  again do not beat similarity at the same cost.

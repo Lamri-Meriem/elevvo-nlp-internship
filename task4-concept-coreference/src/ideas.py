@@ -19,15 +19,6 @@ from src.metrics import Pairs, difference
 from src.systems import cosine_similarity, overlap_similarity
 
 SAVED = ROOT / "reports" / "results" / "ideas.json"
-CLEANED = False      # set to True only if idea 1 is kept
-
-
-def mention_texts(mentions):
-    """The input text of the current best system."""
-    if not CLEANED:
-        return list(mentions.text)
-    fillers = set(filler_words(load_split("train")))
-    return [clean(t, fillers) for t in mentions.text]
 
 
 def saved_vectors(name, texts, net):
@@ -73,7 +64,7 @@ if __name__ == "__main__":
         from src.finetune import FOLDER as MODELS, load_finetuned
         best, before, done = None, start_labels(rows, pairs), read_json(MODELS / "log.json")["epochs"]
         for epoch in range(1, len(done) + 1):
-            x = saved_vectors(f"validation_finetuned_{epoch}", mention_texts(rows), lambda: load_finetuned(epoch))
+            x = saved_vectors(f"validation_finetuned_{epoch}", list(rows.text), lambda: load_finetuned(epoch))
             judge(f"finetune_epoch_{epoch}", rows, pairs, build_trees(rows, cosine_similarity(x), "average"), before,
                   sum(e["seconds"] for e in done[:epoch]), train_loss=done[epoch - 1]["loss"])
     if sys.argv[1] == "mix":

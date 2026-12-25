@@ -7,7 +7,7 @@ import urllib.request
 
 from src.data import RESULTS, load_config, read_json, write_json
 
-CHARACTERS = {"signs": "@#%&_[]", "quotes": "'’\"«»", "French letters": "àâäçéèêëîïôöùûüÿœæÀÂÇÉÈÊÎÔŒ",
+CHARACTERS = {"signs": "@#%&_[]", "quotes and dots": "'’‘\"“”«»…", "French letters": "àâäçéèêëîïôöùûüÿœæÀÂÇÉÈÊÎÔŒ",
               "letters of other languages": "áãåíñóõúıışğćčđłńřśšýžşțßø"}
 
 
@@ -23,7 +23,7 @@ def main():
     if path.exists():
         rows = [r for r in read_json(path)["rows"] if r["aligned"]]
         for which in out:
-            gone = set("".join(out[which]["missing"].values())) - set("'’\"")
+            gone = set("".join(out[which]["missing"].values())) - set("'’‘\"“”«»…")
             out[which]["scored_sentences_with_a_missing_character"] = {
                 side: sum(bool(gone & set(r[side])) for r in rows) for side in ("en", "fr")}
     write_json(RESULTS / "vocabulary.json", out)

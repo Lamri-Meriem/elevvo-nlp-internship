@@ -2,6 +2,7 @@
 
     python -m src.kaggle_jobs build check      # pilot translations, alignment, overlap with OPUS
     python -m src.kaggle_jobs build translate  # the evaluation sample, main model first
+    python -m src.kaggle_jobs build normalized # the same, with normalized punctuation in the source
 
 The notebooks download the public dataset themselves. Only row numbers are sent to Kaggle.
 Push with:  kaggle kernels push -p kaggle_work/<job> --accelerator NvidiaTeslaT4
@@ -119,11 +120,23 @@ for which in ("main", "second"):
 print(OUT["gpu"], OUT["seconds"], OUT["reached_max_length"])
 '''
 
+NORMALIZED = r'''
+subprocess.run(["pip", "install", "-q", "sacremoses==0.1.1"], check=True)
+from sacremoses import MosesPunctNormalizer
+clean = MosesPunctNormalizer("en").normalize
+ev = IDS["evaluation"]
+source = [clean(corpus.en[i]) for i in ev]
+OUT["evaluation_ids"], OUT["source"] = ev, source
+for which in ("main", "second"):
+    OUT[which] = translate(which, source); save()
+print(OUT["gpu"], OUT["seconds"], OUT["reached_max_length"], OUT["unknown_tokens_in_source"])
+'''
+
 
 def build(job):
     cfg, ids = load_config(), read_json(RESULTS / "sample_ids.json")
     ids = {k: ids[k] for k in ("pilot", "evaluation")}
-    cells = [f"CFG_TEXT = {json.dumps(cfg)!r}\nIDS_TEXT = {json.dumps(ids)!r}", COMMON, {"check": CHECK, "translate": TRANSLATE}[job]]
+    cells = [f"CFG_TEXT = {json.dumps(cfg)!r}\nIDS_TEXT = {json.dumps(ids)!r}", COMMON, {"check": CHECK, "translate": TRANSLATE, "normalized": NORMALIZED}[job]]
     book = {"cells": [{"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": c.strip()}
                       for c in cells],
             "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},

@@ -6,6 +6,10 @@
    "quotes": "’",
    "French letters": "",
    "letters of other languages": ""
+  },
+  "scored_sentences_with_a_missing_character": {
+   "en": 0,
+   "fr": 0
   }
  },
  "second": {
@@ -15,6 +19,10 @@
    "quotes": "",
    "French letters": "äöüÿæÂÇÈÊÎÔŒ",
    "letters of other languages": "áãåíñóõúışğćčđłńřśšýžțßø"
+  },
+  "scored_sentences_with_a_missing_character": {
+   "en": 174,
+   "fr": 177
   }
  }
 }

@@ -1,0 +1,2057 @@
+{
+ "credit": "Sentences from Parallel Global Voices (English-French), made by the NLP group of ILSP from Global Voices (https://globalvoices.org), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+ "note": "Automatic flags: suspicions, not proven errors. 'fr' is the human reference.",
+ "sentences": 2887,
+ "checks": {
+  "negation_lost": {
+   "sentences_checked": 497,
+   "main": {
+    "flagged": 13,
+    "rate": 0.0262,
+    "interval": [
+     0.0153,
+     0.0442
+    ],
+    "examples": [
+     {
+      "id": 18175,
+      "found": [
+       "not"
+      ],
+      "en": "Last but not least, Rory of Carbon smart reminds readers that the factors that ‘killed the electric car decades ago' are still in play.",
+      "output": "Enfin, Rory of Carbon smart rappelle aux lecteurs que les facteurs qui ont « tué la voiture électrique il y a des décennies » sont toujours en jeu.",
+      "reference": "Rory sur Carbon smart rappelle aux lecteurs que les obstacles qui ont “tué la voiture électrique il y a des dizaines d'années” sont toujours à prendre en considération."
+     },
+     {
+      "id": 119557,
+      "found": [
+       "No"
+      ],
+      "en": "No matter how much u change the law, its still here, u idiots!!",
+      "output": "Peu importe combien vous changez la loi, c'est toujours ici, idiots!!",
+      "reference": "Vous avez beau changer la loi, le problème est toujours là, bande d'imbéciles !!"
+     },
+     {
+      "id": 4199,
+      "found": [
+       "n't"
+      ],
+      "en": "-And why do people take drugs? -Lots of celebrities take drugs these days, wasn't Xie Dong busted at home just recently?",
+      "output": "- Et pourquoi les gens prennent de la drogue ?",
+      "reference": "-Et pourquoi les gens se droguent-ils? -Des tas de célébrités se droguent actuellement, est-ce que ce n'est pas Xie Dong qui a arrêté chez lui récemment?  Ils ont trouvé beaucoup de drogue."
+     },
+     {
+      "id": 104121,
+      "found": [
+       "never"
+      ],
+      "en": "You know all things are uncertain.. but its never bad to prepare for something.. so i guess better plan up if your goin home for good…",
+      "output": "Tu sais que tout est incertain... mais c'est toujours mal de se préparer à quelque chose... alors je pense qu'il vaut mieux planifier si tu rentres chez toi pour de bon...",
+      "reference": "Vous savez, rien n'est sûr. .mais ce n'est jamais mauvais d'anticiper les choses… je pense donc qu'il vaut mieux planifier comme il faut son retour définitif au pays…"
+     },
+     {
+      "id": 51670,
+      "found": [
+       "not"
+      ],
+      "en": "Given all its flaws and not so reliable filter result, the question followed is why the MIIT would spend more than 41 million yuans to pay the software company, Jinhui Technologies, one year license fee?",
+      "output": "Compte tenu de tous ses défauts et du résultat de filtre peu fiable, la question suivante est pourquoi le MIIT dépenserait plus de 41 millions de yuans pour payer la société de logiciels, Jinhui Technologies, un an de droits de licence?",
+      "reference": "Avec toutes ses imperfections et ses résultats de filtrage pas très fiables, la question suivante était pourquoi le MIIT allait dépenser plus de 41 million de yuans pour payer une licence annuelle à la société de logiciels, Jinhui Technologies ?"
+     },
+     {
+      "id": 327944,
+      "found": [
+       "No"
+      ],
+      "en": "Because of the prestige? -No, Because he's clean.",
+      "output": "- Parce qu'il est clean.",
+      "reference": "A cause du prestige? -Non, parce qu'il est propre."
+     },
+     {
+      "id": 26230,
+      "found": [
+       "n't"
+      ],
+      "en": "Anime seem to be very popular as products of the Japanese subculture and that day there were stands selling manga or cosplay [lit. “costume-play”] goods or games and there were a lot of Brazilians dressed up in costumes inspired by manga that I know but also manga that I didn't know.",
+      "output": "L'anime semble très populaire en tant que produits de la sous-culture japonaise et ce jour-là il y avait des stands de vente de manga ou de cosplay [lit. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+      "reference": "Les anime sont des produits de la sous-culture japonaise très populaires, et il y avait des stands vendant des mangas ou des jeux et des accessoires de cosplay et il y avait beaucoup de Brésiliens déguisés en personnages de mangas que je connaissais, mais aussi que je ne connaissais pas."
+     },
+     {
+      "id": 49233,
+      "found": [
+       "No"
+      ],
+      "en": "According to the group's statement, “the decree violates the public policies of the Venezuelan state, since Internet was declared a priority in Decree No. 825 and the State has made efforts to use Internet for the benefit of efficiency in public administration, health and education.”",
+      "output": "Selon la déclaration du groupe, le décret viole les politiques publiques de l'État vénézuélien, puisque l'Internet a été déclaré prioritaire par le décret no 825 et que l'État s'est efforcé d'utiliser l'Internet au profit de l'efficacité de l'administration publique, de la santé et de l'éducation.",
+      "reference": "Selon une déclaration collective, ” le décret vient transgresser les politiques publiques de l'état vénézuélien, puisqu'Internet avait été déclaré prioritaire par le décret n° 825 et que l'État s'est efforcé d'utiliser Internet, rendant ainsi plus efficace l'administration publique, les domaines de la santé et de l'éducation “."
+     }
+    ]
+   },
+   "second": {
+    "flagged": 10,
+    "rate": 0.0201,
+    "interval": [
+     0.011,
+     0.0366
+    ],
+    "examples": [
+     {
+      "id": 18175,
+      "found": [
+       "not"
+      ],
+      "en": "Last but not least, Rory of Carbon smart reminds readers that the factors that ‘killed the electric car decades ago' are still in play.",
+      "output": "Enfin, Rory of Carbon smart rappelle aux lecteurs que les facteurs qui ont «tué la voiture électrique il y a des décennies» sont toujours en jeu.",
+      "reference": "Rory sur Carbon smart rappelle aux lecteurs que les obstacles qui ont “tué la voiture électrique il y a des dizaines d'années” sont toujours à prendre en considération."
+     },
+     {
+      "id": 119557,
+      "found": [
+       "No"
+      ],
+      "en": "No matter how much u change the law, its still here, u idiots!!",
+      "output": "Peu importe à quel point vous changez la loi, c'est toujours là, imbéciles !!",
+      "reference": "Vous avez beau changer la loi, le problème est toujours là, bande d'imbéciles !!"
+     },
+     {
+      "id": 319008,
+      "found": [
+       "No"
+      ],
+      "en": "- Amr No 2 CC (@Cairo67Unedited) February 8, 2015",
+      "output": "- Amr No 2 CC (Cairo67Unedited) 8 février 2015",
+      "reference": "- Amr No 2 CC (@Cairo67Unedited) 8 février 2015"
+     },
+     {
+      "id": 278180,
+      "found": [
+       "n't"
+      ],
+      "en": "Below are six photos from the Can't Be Okay Facebook page, republished with permission:",
+      "output": "Vous trouverez ci-dessous six photos de la page Facebook Can't Be Okay, republiées avec permission:",
+      "reference": "Ci-dessous, six photos tirées de la page Facebook “Ca ne peut pas aller”, republiées avec autorisation:"
+     },
+     {
+      "id": 231547,
+      "found": [
+       "No"
+      ],
+      "en": "On twitter the hashtag #NonAlaTutelle [No to Guardianship] was chosen by the campaign to make itself known.",
+      "output": "Sur Twitter, le hashtag NonAlaTutelle a été choisi par la campagne pour se faire connaître.",
+      "reference": "Sur twitter, la campagne a choisi le mot clé #NonAlaTutelle pour faire connaitre sa campagne."
+     },
+     {
+      "id": 194530,
+      "found": [
+       "No"
+      ],
+      "en": "This video shows the anti-far-right protesters, too, holding posters saying ‘No Garda', ‘No Racism'.",
+      "output": "Cette vidéo montre aussi les manifestants anti-extrême droite, brandissant des affiches disant « No Garda », « No Racism ».",
+      "reference": "Cette vidéo montre les manifestants anti-extrême-droite, à leur tour, tenant des banderoles disant ‘Non à la Garde', ‘Non au racisme'."
+     },
+     {
+      "id": 53155,
+      "found": [
+       "no"
+      ],
+      "en": "Asked how the two are different and what he means by ‘negative', Umeda brings up a passage from the book “Webu wa baka to himajin no mono ウェブはバカと暇人のもの” (which literally translates to ‘The web belongs to idiots and people with too much time on their hands') by Junichiro Nakagawa, editor of Ameba News.",
+      "output": "Interrogé sur la façon dont les deux sont différents et ce qu’il entend par «négatif», Umeda évoque un passage du livre «Webu wa baka to himajin no mono » (qui se traduit littéralement par «Le web appartient aux idiots et aux gens qui ont trop de temps entre leurs mains») par Junichiro Nakagawa, rédacteur en chef d’Ameba News.",
+      "reference": "Peut-être que le web est devenu une chose négative ; je n'ai pas la motivation pour l'analyser.” Umeda, questionné sur la différence entre les deux webs et ce qu'il veut dire par ‘negative', cite un extrait du livre “Webu wa baka to himajin no mono ウェブはバカと暇人のもの” (traduction : “Le web appartient aux idiots et aux gens qui ont trop de temps libre”) par Junichiro Nakagawa, rédacteur en chef du site Ameba News [en japonais]."
+     },
+     {
+      "id": 49233,
+      "found": [
+       "No"
+      ],
+      "en": "According to the group's statement, “the decree violates the public policies of the Venezuelan state, since Internet was declared a priority in Decree No. 825 and the State has made efforts to use Internet for the benefit of efficiency in public administration, health and education.”",
+      "output": "Le décret viole les politiques publiques de l’État vénézuélien, car Internet a été déclaré prioritaire par le décret n ° 825 et l’État s’est efforcé d’utiliser Internet au profit de l’efficacité de l’administration publique, de la santé et de l’éducation.",
+      "reference": "Selon une déclaration collective, ” le décret vient transgresser les politiques publiques de l'état vénézuélien, puisqu'Internet avait été déclaré prioritaire par le décret n° 825 et que l'État s'est efforcé d'utiliser Internet, rendant ainsi plus efficace l'administration publique, les domaines de la santé et de l'éducation “."
+     }
+    ]
+   },
+   "fr": {
+    "flagged": 36,
+    "rate": 0.0724,
+    "interval": [
+     0.0528,
+     0.0987
+    ]
+   },
+   "both_models": 7,
+   "only_main": 6,
+   "only_second": 3,
+   "p_value": 0.50781
+  },
+  "negation_added": {
+   "sentences_checked": 1220,
+   "main": {
+    "flagged": 2,
+    "rate": 0.0016,
+    "interval": [
+     0.0004,
+     0.006
+    ],
+    "examples": [
+     {
+      "id": 257531,
+      "found": [
+       "pas"
+      ],
+      "en": "Observers are astonished to find that Saturday morning's newspapers in Turkey are virtually silent about the protests.",
+      "output": "Les observateurs sont étonnés de constater que les journaux de samedi matin en Turquie ne parlent pratiquement pas des manifestations.",
+      "reference": "Les observateurs sont stupéfaits de découvrir que les journaux du samedi matin en Turquie [étaient] à peu près muets sur les manifestations."
+     },
+     {
+      "id": 56610,
+      "found": [
+       "pas"
+      ],
+      "en": "We're always happy to hear from all of you, so feel free to send us a […]",
+      "output": "Nous sommes toujours heureux d'entendre de vous tous, alors n'hésitez pas à nous envoyer un [...]",
+      "reference": "Nous serons toujours heureux de savoir ce que vous pensez, n'hésitez donc pas à nous envoyer un message […]"
+     }
+    ]
+   },
+   "second": {
+    "flagged": 3,
+    "rate": 0.0025,
+    "interval": [
+     0.0008,
+     0.0072
+    ],
+    "examples": [
+     {
+      "id": 56610,
+      "found": [
+       "pas"
+      ],
+      "en": "We're always happy to hear from all of you, so feel free to send us a […]",
+      "output": "Nous sommes toujours heureux d'avoir de vos nouvelles, alors n'hésitez pas à nous [...]",
+      "reference": "Nous serons toujours heureux de savoir ce que vous pensez, n'hésitez donc pas à nous envoyer un message […]"
+     },
+     {
+      "id": 168826,
+      "found": [
+       "pas"
+      ],
+      "en": "Its such a long time since I've laughed like that on Twitter!!",
+      "output": "a fait tellement longtemps que je n'ai pas ri comme ça sur Twitter !!",
+      "reference": "Ça fait longtemps que je n'avais pas ris comme ça sur Twitter !!"
+     },
+     {
+      "id": 155972,
+      "found": [
+       "pas"
+      ],
+      "en": "China: Lawyers Back Candidates Barred From Recent Election",
+      "output": "Chine : les avocats ne peuvent pas soutenir les candidats empêchés par les récentes élections",
+      "reference": "Chine : Des avocats pour soutenir les candidats interdits d'élections"
+     }
+    ]
+   },
+   "fr": {
+    "flagged": 15,
+    "rate": 0.0123,
+    "interval": [
+     0.0075,
+     0.0202
+    ]
+   },
+   "both_models": 1,
+   "only_main": 1,
+   "only_second": 2,
+   "p_value": 1.0
+  },
+  "number_changed": {
+   "sentences_checked": 410,
+   "main": {
+    "flagged": 7,
+    "rate": 0.0171,
+    "interval": [
+     0.0083,
+     0.0348
+    ],
+    "examples": [
+     {
+      "id": 330745,
+      "found": [
+       "32628"
+      ],
+      "en": "We also found out that another member of parliament, Boutros Harb, requested money from Saudi Arabia in order to create a political party (doc32628).",
+      "output": "Nous avons également découvert qu'un autre député, Boutros Harb, avait demandé de l'argent à l'Arabie saoudite pour créer un parti politique (doc.",
+      "reference": "Quant au député Boutros Harb, il a sollicité l'Arabie Saoudite pour la création d'un parti politique (doc32628)."
+     },
+     {
+      "id": 23527,
+      "found": [
+       "12",
+       "14",
+       "17",
+       "30",
+       "21",
+       "20",
+       "23"
+      ],
+      "en": "Local Times: New York 07:00 | Buenos Aires 10:00 | London 12:00 | Johannesburg, Beirut 14:00 | Nairobi, Moscow 15:00 | New Delhi 17:30 | Tokyo 21:00 | Hong Kong 20:00 | Sydney 23:00",
+      "output": "Horaires locaux: New York 07:00.00 Buenos Aires 10:00.00.00.00.00.00.00.00.00.00.00.00.00.00. Nairobi, Moscou 15:00.00.00.00.00.00.00.00.00.00.",
+      "reference": "Heure du chat: New York 07:00 | Buenos Aires 10:00 | London 12:00 | Johannesburg, Beirut 14:00 | Nairobi, Moscow 15:00 | New Delhi 17:30 | Tokyo 21:00 | Hong Kong 20:00 | Sydney 23:00"
+     },
+     {
+      "id": 315660,
+      "found": [
+       "16"
+      ],
+      "en": "One of the heroes of the Philippines is Lapu-Lapu (there's monument commemorating him in Mactan), a local chieftain who died resisting Spanish invaders in the 16th century.",
+      "output": "L'un des héros des Philippines est Lapu-Lapu (le monument le commémorant à Mactan), un chef local qui est mort en résistant aux envahisseurs espagnols au XVIe siècle.",
+      "reference": "L'un des héros des Philippines est Lapu-Lapu (il existe un monument à sa mémoire à Mactan), un chef local qui est mort en résistant aux envahisseurs espagnols au 16e siècle."
+     },
+     {
+      "id": 285565,
+      "found": [
+       "19"
+      ],
+      "en": "This owing to the large Indian population that has lived in Kenya since the 19th century, and whom we consider as our fellow Kenyans.",
+      "output": "Cela est dû à la grande population indienne qui vit au Kenya depuis le XIXe siècle, et que nous considérons comme nos concitoyens kényans.",
+      "reference": "La raison en est simple, une importante communauté indienne vit au Kenya depuis le 19e siècle et nous considérons ses membres comme nos compatriotes kényans."
+     },
+     {
+      "id": 213002,
+      "found": [
+       "25"
+      ],
+      "en": "Commenter “أردني غترب” [Jordanian Expatriate] (June 25):",
+      "output": "Commenter ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
+      "reference": "Commentaire “أردني غترب” [Expatrié jordanien] (25 juin):"
+     },
+     {
+      "id": 4202,
+      "found": [
+       "00"
+      ],
+      "en": "-w00t! -Go ahead, declare war.",
+      "output": "Allez-y, déclarez la guerre.",
+      "reference": "-w00t!  Allez-y, déclarez la guerre."
+     },
+     {
+      "id": 101752,
+      "found": [
+       "0420"
+      ],
+      "en": "The fire was said to have started at about 0420GMT during a heavy rain characterized by intermittent power cuts.",
+      "output": "L'incendie aurait commencé vers 4 h 20 GMT lors d'une forte pluie caractérisée par des coupures de courant intermittentes.",
+      "reference": "[tous les liens sont en anglais] L'incendie semble avoir commencé à environ 04h20 TU pendant une lourde averse caractérisée par les coupures de courant intermittentes."
+     }
+    ]
+   },
+   "second": {
+    "flagged": 4,
+    "rate": 0.0098,
+    "interval": [
+     0.0038,
+     0.0248
+    ],
+    "examples": [
+     {
+      "id": 142686,
+      "found": [
+       "4"
+      ],
+      "en": "In addition to this, next Monday, April 4th, children were allowed to go back to school [es] in La Greda after the Minister of Health asserted that Codelco had presented a written commitment promising that there will not be a similar case in the next three months while the school is opened, before it is relocated in a place that does not endanger children's health.",
+      "output": "En plus de cela, lundi prochain, les enfants ont été autorisés à retourner à l'école à La Greda après que le ministre de la Santé a affirmé que Codelco avait présenté un engagement écrit promettant qu'il n'y aura pas de cas similaire dans les trois prochains mois pendant l'ouverture de l'école, avant qu'elle ne soit déplacée dans un endroit qui ne met pas en danger la santé des enfants.",
+      "reference": "En outre, lundi 4 avril, les enfants ont été autorisés à retourner à l'école à La Greda après que le ministre de la santé eut affirmé que Codelco a présenté un engagement écrit promettant qu'il n'y aurait plus aucun cas semblable dans les trois prochains mois que l'école restera ouverte, avant qu'elle ne soit délocalisée dans un endroit où la santé des enfants ne sera pas exposée à des dangers."
+     },
+     {
+      "id": 29957,
+      "found": [
+       "3",
+       "20"
+      ],
+      "en": "Other mornings, I wake up disoriented, first wondering where I am, as I'm sleeping in some hospital waiting room or ambulance office, or the house of a driver since the Red Crescent office in eastern Jabaliya was first shelled and then made off-limits by the invading Israeli forces in the eastern Jabaliya region…and the north, the northwest, the east, the south… […] 3:20 am: I've left the bed and given up on feigning sleep.",
+      "output": "D'autres matins, je me réveille désorienté, me demandant d'abord où je suis, alors que je dors dans une salle d'attente d'hôpital ou un bureau d'ambulance, ou la maison d'un chauffeur depuis que le bureau du Croissant-Rouge dans l'est de Jabaliya a d'abord été bombardé puis hors-limites par les forces israéliennes d'invasion dans la région orientale de Jabaliya ... et le nord, le nord-ouest, l'est, l'est, le sud.",
+      "reference": "D'autres matins, je me réveille désorientée, je me demande d'abord où je me trouve, étant donné que je dors dans la salle d'attente d'un hôpital, ou dans un bureau des ambulances, ou chez un ambulancier, puisque le Croissant Rouge de Jabaliya-Est a été d'abord bombardé, puis rendu inaccessible par l'invasion des forces israéliennes dans l'est de Jabaliya…et le nord, et le nord-ouest, et l'est, et le sud… […] 3:20 am: Je me suis levée et j'ai arrêté de faire semblant de dormir."
+     },
+     {
+      "id": 276321,
+      "found": [
+       "70"
+      ],
+      "en": "A man in his 70s, Fukushima provisional housing: “For the younger generation, isn't the best choice for them to flee Fukushima?",
+      "output": "Un homme d'une soixantaine d'années, un logement provisoire à Fukushima: \"Pour la jeune génération, n'est-ce pas le meilleur choix pour eux de fuir Fukushima?",
+      "reference": "Un homme sur les 70 ans, au campement provisoire de Fukushima : “Pour la jeune génération, ce n'est pas mieux pour eux de fuir Fukushima ?"
+     },
+     {
+      "id": 4202,
+      "found": [
+       "00"
+      ],
+      "en": "-w00t! -Go ahead, declare war.",
+      "output": "Allez-y, déclarez la guerre.",
+      "reference": "-w00t!  Allez-y, déclarez la guerre."
+     }
+    ]
+   },
+   "fr": {
+    "flagged": 2,
+    "rate": 0.0049,
+    "interval": [
+     0.0013,
+     0.0176
+    ]
+   },
+   "both_models": 1,
+   "only_main": 6,
+   "only_second": 3,
+   "p_value": 0.50781
+  },
+  "name_changed": {
+   "sentences_checked": 1262,
+   "main": {
+    "flagged": 98,
+    "rate": 0.0777,
+    "interval": [
+     0.0641,
+     0.0937
+    ],
+    "examples": [
+     {
+      "id": 6330,
+      "found": [
+       "Albania"
+      ],
+      "en": "Kolin of Living in Shkoder, Albania offers advice on buying property in Albania - “as one who has bought land, and an apartment in Albania.”",
+      "output": "Kolin of Living in Shkoder, Albanie offre des conseils sur l'achat d'une propriété en Albanie - comme celui qui a acheté un terrain, et un appartement en Albanie.",
+      "reference": "Le blogueur Kolin, sur le blog Living in Shkoder, Albania [anglais] dispense des conseils d'initié sur l'acquisition d'un bien immobilier en Albanie “ J'ai moi-même acheté du terrain et un appartement en Albanie”."
+     },
+     {
+      "id": 4199,
+      "found": [
+       "Dong",
+       "Xie"
+      ],
+      "en": "-And why do people take drugs? -Lots of celebrities take drugs these days, wasn't Xie Dong busted at home just recently?",
+      "output": "- Et pourquoi les gens prennent de la drogue ?",
+      "reference": "-Et pourquoi les gens se droguent-ils? -Des tas de célébrités se droguent actuellement, est-ce que ce n'est pas Xie Dong qui a arrêté chez lui récemment?  Ils ont trouvé beaucoup de drogue."
+     },
+     {
+      "id": 14310,
+      "found": [
+       "Cool"
+      ],
+      "en": "About Ramadan, he said that it could be compared to an abstinence week, and to the question of whether he himself could cope with fasting, he replied that, “If he only went in for it…” Cool.",
+      "output": "A propos de Ramadan, il a dit qu'il pouvait être comparé à une semaine d'abstinence, et à la question de savoir si lui-même pouvait faire face au jeûne, il a répondu que, S'il n'y allait que pour elle...",
+      "reference": "A propos du Ramadan, il a dit que ce pouvait être comparé à une semaine d'abstinence.  A la question de savoir si lui même serait capable de jeûner, il a répondu : “Si je le décidais vraiment…” Cool."
+     },
+     {
+      "id": 120800,
+      "found": [
+       "Help",
+       "Map"
+      ],
+      "en": "Russia: “Help Map” Wins Runet Award",
+      "output": "Russie: Carte de l'aide",
+      "reference": "Russie : le site “Help Map” reçoit le Prix du web russe"
+     },
+     {
+      "id": 43319,
+      "found": [
+       "Japan",
+       "Observing"
+      ],
+      "en": "Tobias Harris at Observing Japan covers the chain of misadventures in detail in a post titled “Drowing in Noise“.",
+      "output": "Tobias Harris à Observer le Japon couvre la chaîne de mésaventures en détail dans un post intitulé -Drowing in Noise.",
+      "reference": "Le blogueur Tobias Harris, du blog Observing Japan, a relaté la succession des bourdes en détails dans son billet titré “Drowning in Noise” (“Noyé dans le bruit”) [en anglais]."
+     },
+     {
+      "id": 137054,
+      "found": [
+       "URGENT"
+      ],
+      "en": "URGENT | Security forces assault the protesters with electric sticks and confiscate tents at the sit-in #Sanaa #yemen #ArabRev",
+      "output": "Les forces de sécurité attaquent les manifestants avec des bâtons électriques et confisquent des tentes au sit-in #Sanaa #yemen #ArabRev",
+      "reference": "URGENT | Les forces de l'ordre ont attaqué les manifestants avec des matraques électriques et ont confisqué les tentes près du sit-in #Sanaa #yemen #ArabRev"
+     },
+     {
+      "id": 38209,
+      "found": [
+       "The"
+      ],
+      "en": "On The Muqata, Litvshe gushes:",
+      "output": "Sur la Muqata, Litvshe dit:",
+      "reference": "Sur le blog The Muqata, Litvshe s'extasie :"
+     },
+     {
+      "id": 53430,
+      "found": [
+       "The"
+      ],
+      "en": "The Beatroot comments on a current dispute between Russia and Poland about a Russian state TV-documentary, claiming that Nazi Germany, Poland, and Japan were preparing to invade the Soviet Union during the early stages of World War II.",
+      "output": "Le Beatroot commente un différend actuel entre la Russie et la Pologne au sujet d'un télé-documentaire d'État russe, affirmant que l'Allemagne nazie, la Pologne et le Japon se préparaient à envahir l'Union soviétique pendant les premières étapes de la Seconde Guerre mondiale.",
+      "reference": "The Beatroot commente (en anglais) une polémique actuelle entre la Russie et la Pologne au sujet d'un documentaire de la TV d'Etat russe, qui soutient que les nazis allemands, polonais et japonais se préparaient à envahir l'Union soviétique au début de la deuxième guerre mondiale."
+     }
+    ]
+   },
+   "second": {
+    "flagged": 113,
+    "rate": 0.0895,
+    "interval": [
+     0.075,
+     0.1066
+    ],
+    "examples": [
+     {
+      "id": 170175,
+      "found": [
+       "Access",
+       "Open"
+      ],
+      "en": "But if research about diseases like Malaria continues to remain behind pay walls, Open Access proponents ask, what good is it?",
+      "output": "Mais si la recherche sur des maladies comme le paludisme continue de rester derrière les murs de paiement, les partisans du libre accès se demandent à quoi cela sert-il?",
+      "reference": "Néanmoins, les partisans de Open Access se demandent ce qu'on peux tirer de bon des recherches sur des maladies comme le paludisme si elles se cachent derrière des barrières financières."
+     },
+     {
+      "id": 286796,
+      "found": [
+       "Hábitos"
+      ],
+      "en": "The association for cultural intervention Maus Hábitos (Bad Habits) in Porto opened its door for the venue of the #OpenDataDay in Portugal.",
+      "output": "L’association d’intervention culturelle Maus Hbitos (mauvaises habitudes) à Porto a ouvert ses portes pour le lieu de la OpenDataDay au Portugal.",
+      "reference": "L'association pour l'intervention culturelle Maus Hábitos (Mauvaises Habitudes) à Porto a ouvert ses portes pour accueillir la Journée des Données Ouvertes au Portugal."
+     },
+     {
+      "id": 194708,
+      "found": [
+       "Madrid",
+       "País"
+      ],
+      "en": "The Madrid edition of newspaper El País has drawn up a list of all the compromises demanded [es] by the multibillionaire, classified into six categories: labour, investment, infrastructure, real estate and urbanisation, legal framework, and taxation.",
+      "output": "L’édition madrilène du journal El Pas a dressé une liste de tous les compromis demandés par le multimilliardaire, classés en six catégories : travail, investissement, infrastructures, immobilier et urbanisation, cadre juridique et fiscalité.",
+      "reference": "L'édition de Madrid du journal El País a fait la liste de toutes les contreparties exigées par le multimillionnaire, répertoriées en six catégories : travail, investissement, infrastructures, foncier et urbanisme, cadre réglementaire, imposition."
+     },
+     {
+      "id": 217775,
+      "found": [
+       "António"
+      ],
+      "en": "Martin Schulz's words were republished [pt] by on the Cabinda Mpalapanda Civic Association wesbite by Cisco António:",
+      "output": "Les paroles de Martin Schulz ont été republiées par Cisco Antnio sur le site de la Cabinda Mpalapanda Civic Association :",
+      "reference": "Les propos de Martin Schulz ont été reproduits sur le site internet de l'Association civique Cabinda Mpalapanda par Cisco António :"
+     },
+     {
+      "id": 198989,
+      "found": [
+       "Ceará"
+      ],
+      "en": "Considering the government's lack of transparency in mobilizing 250 million reais to build the Acquario Ceará, many have questioned the arguments used by Governor Cid Gomes during recent strikes by military police officers and teachers, occasions in which he refused to comply with workers' demands.",
+      "output": "Compte tenu du manque de transparence du gouvernement dans la mobilisation de 250 millions de reais pour construire l'Acquario Cear, beaucoup ont remis en question les arguments utilisés par le gouverneur Cid Gomes lors des récentes grèves de policiers militaires et d'enseignants, occasions dans lesquelles il a refusé de se conformer aux demandes des travailleurs.",
+      "reference": "Devant le manque de transparence du gouvernement quant à l'utilisation de ces 250 millions de réaux, nombreux sont ceux qui critiquent les arguments du gouverneur Cid Gomes dans son refus de répondre aux revendications des personnels de l'éducation et de la sécurité pendant les récentes grèves. Outre Fortaleza, différentes villes du Ceará ont organisé des manifestations, comme le rapporte le professeur Tiago Coutinho :"
+     },
+     {
+      "id": 227103,
+      "found": [
+       "Juárez",
+       "Mexico"
+      ],
+      "en": "As pointed out by Priscila Mosqueda, it's striking that while the Mexico DF Twitter account [es] exceeds 62,000 tweets with more than 6,000 followers, in Ciudad Juárez [es], only two tweets and 14 followers appear, although according to Romero this is normal at the beginning.",
+      "output": "Comme l’a souligné Priscila Mosqueda, il est frappant de constater que, bien que le compte Twitter du Mexique DF dépasse 62 000 tweets avec plus de 6 000 abonnés, à Ciudad Jurez, seuls deux tweets et 14 abonnés apparaissent, bien que, selon Romero, c’est normal au début.",
+      "reference": "Comme le remarque Priscila Mosqueda, alors que le compte Twitter de Mexico DF dépasse les 62 000 tweets avec plus de 6 000 abonnés, pour Ciudad Juárez, il n'y a que deux tweets et 14 abonnés, même si selon Romero ceci est habituel pour un début."
+     },
+     {
+      "id": 229330,
+      "found": [
+       "Sofá"
+      ],
+      "en": "Blog Activismo de Sofá reacted:",
+      "output": "Blog Activismo de Sof a réagi :",
+      "reference": "Le blog Activismo de Sofá a réagi [pt]:"
+     },
+     {
+      "id": 281036,
+      "found": [
+       "Arts"
+      ],
+      "en": "In the middle of June 2013, the Angolan portal Mwelo Weto published an interview with Daniel Peres Sasuku, an Angolan linguist and lecturer in the Faculty of Arts of the Agostinho Neto University, who advocates for the prioritisation of national languages in teaching:",
+      "output": "À la mi-juin 2013, le portail angolais Mwelo Weto a publié un entretien avec Daniel Peres Sasuku, linguiste angolais et maître de conférences à la Faculté des Lettres de l’Université Agostinho Neto, qui plaide pour la priorisation des langues nationales dans l’enseignement :",
+      "reference": "Mi-juin 2013, le portail angolais Mwelo Weto a publié un entretien avec Daniel Peres Sasuku, un linguiste et conférencier angolais à la Faculté des Arts de l'Université Agostinho Neto, qui se fait l'avocat de la priorisation des langues nationales dans l'apprentissage :"
+     }
+    ]
+   },
+   "fr": {
+    "flagged": 0,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.003
+    ]
+   },
+   "both_models": 54,
+   "only_main": 44,
+   "only_second": 59,
+   "p_value": 0.16744
+  },
+  "handle_or_link_changed": {
+   "sentences_checked": 126,
+   "main": {
+    "flagged": 12,
+    "rate": 0.0952,
+    "interval": [
+     0.0553,
+     0.1591
+    ],
+    "examples": [
+     {
+      "id": 319008,
+      "found": [
+       "@Cairo67Unedited"
+      ],
+      "en": "- Amr No 2 CC (@Cairo67Unedited) February 8, 2015",
+      "output": "- Amr No 2 CC (@Le Caire67Non édité) 8 février 2015",
+      "reference": "- Amr No 2 CC (@Cairo67Unedited) 8 février 2015"
+     },
+     {
+      "id": 153090,
+      "found": [
+       "#Aleppo"
+      ],
+      "en": "Over 1000 regime forces on university campus of #Aleppo-Over 50 students arrested after protests in response to #AssadSpeech #Syria",
+      "output": "Plus de 1000 forces du régime sur le campus universitaire de #Alep-Plus de 50 étudiants arrêtés après des manifestations en réponse à #AssadSpeech #Syria",
+      "reference": "Plus de 1000 policiers du régime sur le campus universitaire d'#Alep-Plus de 50 étudiants arrêtés après les manifestations en réaction à #AssadSpeech #Syria"
+     },
+     {
+      "id": 235106,
+      "found": [
+       "#Christmas"
+      ],
+      "en": "The most beautiful #Christmas tree ever, and right where it belongs.",
+      "output": "Le plus beau arbre #Noël jamais, et juste là où il appartient.",
+      "reference": "Le plus beau de tous les arbres de #Noël, exactement là où il faut."
+     },
+     {
+      "id": 127476,
+      "found": [
+       "@KermlinRussia"
+      ],
+      "en": "While all government-Twitterers ignored this channel of information, the only “official” Twitterer to realize this was @KermlinRussia, popular president's fake account.",
+      "output": "Alors que tous les gouvernements-Twitterers ont ignoré ce canal d'information, le seul Twitterer officiel à réaliser que c'était @KermlinRussie, le faux compte du président populaire.",
+      "reference": "Tandis que tous les Twitteurs gouvernementaux ont ignoré ce canal d'information, le seul Twitteur “officiel” à s'en apercevoir fut @KermlinRussia, le populaire compte bidon du président."
+     },
+     {
+      "id": 149321,
+      "found": [
+       "#KarachiAttacks"
+      ],
+      "en": "Check out more updates on this developing story using these hashtags - #Karachi, #Pakistan, #KarachiAttacks and #mehran.",
+      "output": "Découvrez d'autres mises à jour sur cette histoire en développement à l'aide de ces hashtags - #Karachi, #Pakistan, #KarachiAttaks et #mehran.",
+      "reference": "Pour suivre les événements, suivez les mots-clés #Karachi, #Pakistan, #KarachiAttacks et #mehran."
+     },
+     {
+      "id": 216572,
+      "found": [
+       "@medabdouDo"
+      ],
+      "en": "@medabdouDo you have updates about those arrested during the General's play?",
+      "output": "@medabdouAvez-vous des mises à jour sur les personnes arrêtées pendant la pièce du général ?",
+      "reference": "@medabdou Quelqu'un a des nouvelles de ceux qui ont été arrêtés pendant le jeu du Général ?"
+     },
+     {
+      "id": 203520,
+      "found": [
+       "#شكرا"
+      ],
+      "en": "Jordanian Twitter users have been using the hashtag #شكرا, or “thank you”, to tweet sarcastically about what the Jordanian monarchy has done for the country.",
+      "output": "Les utilisateurs de Twitter jordaniens ont utilisé le hashtag #شшرا, ou encore merci pour tweeter sarcastiquement sur ce que la monarchie jordanienne a fait pour le pays.",
+      "reference": "[Liens en arabe et en anglais] Les twitternautes jordaniens ont lancé le hashtag #شكرا, ou “merci”, pour tweeter de façon sarcastique sur le bilan des actions entreprises par la monarchie jordanienne pour le pays."
+     },
+     {
+      "id": 203403,
+      "found": [
+       "#tbilisi"
+      ],
+      "en": "@JohnHesslewood: If your main argument is ‘how can you promote something like that in the street' then I would ask the same thing of you, christians #tbilisi",
+      "output": "@JohnHesslewood: Si votre argument principal est ‘comment pouvez-vous promouvoir quelque chose comme ça dans la rue' alors je vous demanderais la même chose, chrétiens #tbilissi",
+      "reference": "@JohnHesslewood: Si votre principal argument est “comment pouvez-vous défendre une telle cause dans la rue”, alors je vous demande la même chose, chrétiens #tbilisi"
+     }
+    ]
+   },
+   "second": {
+    "flagged": 124,
+    "rate": 0.9841,
+    "interval": [
+     0.944,
+     0.9956
+    ],
+    "examples": [
+     {
+      "id": 297854,
+      "found": [
+       "#menagainstrape"
+      ],
+      "en": "Whether you are on the cynical side of social media trends or an enthusiast, discussions like #menagainstrape provide a small window in to young minds and their perceptions about sexual violence.",
+      "output": "Que vous soyez du côté cynique des tendances des médias sociaux ou enthousiaste, des discussions comme menagainstrape offrent une petite fenêtre sur les jeunes esprits et leurs perceptions de la violence sexuelle.",
+      "reference": "Que vous soyez du côté des cyniques concernant les tendances sur les média sociaux ou du côté des optimistes, les discussions telles que #menagainstrape offre une petite fenêtre sur les jeunes mentalités et leurs perceptions de la violence sexuelle."
+     },
+     {
+      "id": 149005,
+      "found": [
+       "#acampadabcn",
+       "#acampadalgño",
+       "#acampadasol",
+       "#acampadavalencia",
+       "#democraciarealya",
+       "#esunaopcion",
+       "#juntaelectoralfacts",
+       "#nonosvamos",
+       "#notenemosmiedo",
+       "#pijamabloc",
+       "#spanishrevolution",
+       "#tomalaplaza",
+       "#yeswecamp"
+      ],
+      "en": "With hashtags rapidly appearing, changing, and replacing one another on Twitter, it's hard for both the media and the main political parties to keep up: #democraciarealya, #spanishrevolution, #acampadasol, #nonosvamos, #yeswecamp, #notenemosmiedo, #juntaelectoralfacts, #esunaopcion, #tomalaplaza, #pijamabloc, coexist with the tags for local camps, one for each city: #acampadavalencia, #acampadalgño, #acampadabcn…",
+      "output": "Avec des hashtags qui apparaissent, changent et se remplacent rapidement sur Twitter, il est difficile pour les médias et les principaux partis politiques de suivre: democraciarealya, spanishrevolution, acampadasol, nonosvamos, yeswecamp, notenemosmiedo, juntaelectoralfacts, esunaoppacion, tomala",
+      "reference": "Il est difficile de donner un ou des hashtags (mots clés) sur Twitter, tant ils changent rapidement, apparaissent et disparaissent, se chevauchent.  En conséquence, il est difficile pour les médias et les partis politiques de se tenir au courant : #democraciarealya, #spanishrevolution, #acampadasol, #nonosvamos, #yeswecamp, #notenemosmiedo, #juntaelectoralfacts, #esunaopcion, #tomalaplaza, #pijamabloc."
+     },
+     {
+      "id": 269228,
+      "found": [
+       "@Mavric_xia"
+      ],
+      "en": "@Mavric_xia Pak army can't fight with Blocuch nationalists how they fights against islamist.",
+      "output": "Mavric_xia L'armée Pak ne peut pas se battre avec les nationalistes Blocuch comment ils se battent contre l'islamiste.",
+      "reference": "Moin Warraich (@moinwarraich) a écrit sur la page de Xia que l'armée pakistanaise est impuissante à combattre les talibans :"
+     },
+     {
+      "id": 265280,
+      "found": [
+       "#mercredirouge",
+       "#patriotes229"
+      ],
+      "en": "The key words #mercredirouge and #patriotes229 also compile the advice and opinions of the participants in the movement:",
+      "output": "Les mots-clés mercredirouge et patriotes229 compilent également les conseils et les opinions des participants au mouvement:",
+      "reference": "Les mots clés #Mercredirouge et #patriotes229 regroupent aussi les avis et opinions des acteurs du mouvement."
+     },
+     {
+      "id": 192334,
+      "found": [
+       "#StopIC",
+       "#StopKony"
+      ],
+      "en": "Before you support IC, get the facts straight. http://bit.ly/Anf4Sd #StopIC #StopKony",
+      "output": "Avant de soutenir IC, obtenez les faits directement. http://bit.ly/Anf4Sd StopIC StopKony",
+      "reference": "Avant de soutenir IC, vérifiez les faits. http://bit.ly/Anf4Sd #StopIC #StopKony"
+     },
+     {
+      "id": 271385,
+      "found": [
+       "#OPCW",
+       "#Vladmir_Putin"
+      ],
+      "en": "#Vladmir_Putin shld have won the Nobel Peace Prize, and NOT the #OPCW without Putin's nod they wouldnt have done isht in Syria!",
+      "output": "Vladmir_Poutine shld ont remporté le prix Nobel de la paix, et PAS l'OPCW sans le hochement de tête de Poutine qu'ils n'auraient pas fait isht en Syrie!",
+      "reference": "“Poutine aurait dû recevoir le Prix Nobel de la Paix et NON PAS l'OIAC.  Sans l'aval de Poutine, ils n'auraient pas pu entrer [investiguer] en Syrie”"
+     },
+     {
+      "id": 206460,
+      "found": [
+       "@AlvaroSosaC",
+       "@DavidHurtadoT"
+      ],
+      "en": "[translator's note: all Twitter links are in Spanish] A couple of the first accounts on Twitter were by the journalists Álvaro Sosa (@AlvaroSosaC) and David Hurtado (@DavidHurtadoT):",
+      "output": "Quelques-uns des premiers comptes Twitter ont été créés par les journalistes lvaro Sosa (AlvaroSosaC) et David Hurtado (DavidHurtadoT) :",
+      "reference": "Voici quelques réactions apparues dans la twitosphère locale.  Les premiers à rendre compte de ces faits sur Twitter ont été les journalistes Álvaro Sosa (@AlvaroSosaC) et David Hurtado (@DavidHurtadoT) :"
+     },
+     {
+      "id": 164512,
+      "found": [
+       "@FaresAzzabi",
+       "@azyyoz"
+      ],
+      "en": "@FaresAzzabi: according to some Facebook pages, @azyyoz was arrested for inventing a joke on bananas in front of a police officer! any confirmation?",
+      "output": "FaresAzzabi: selon certaines pages Facebook, azyyoz a été arrêté pour avoir inventé une blague sur les bananes devant un policier!",
+      "reference": "@FaresAzzabi D'après des pages fb @azyyoz est arrêté pour avoir sorti une blague sur les bananes devant un policier!"
+     }
+    ]
+   },
+   "fr": {
+    "flagged": 17,
+    "rate": 0.1349,
+    "interval": [
+     0.086,
+     0.2055
+    ]
+   },
+   "both_models": 12,
+   "only_main": 0,
+   "only_second": 112,
+   "p_value": 0.0
+  },
+  "characters_dropped": {
+   "sentences_checked": 203,
+   "main": {
+    "flagged": 0,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.0186
+    ],
+    "examples": []
+   },
+   "second": {
+    "flagged": 157,
+    "rate": 0.7734,
+    "interval": [
+     0.711,
+     0.8256
+    ],
+    "examples": [
+     {
+      "id": 227631,
+      "found": [
+       "@DesertFlower26"
+      ],
+      "en": "@DesertFlower26: please guys be considerate & stop sharing photos of the victims!",
+      "output": "DesertFlower26: s'il vous plaît, soyez prévenants et arrêtez de partager des photos des victimes!",
+      "reference": "@DesertFlower26: je vous en prie tous ayez des égards & cessez de publier des photos des victimes !"
+     },
+     {
+      "id": 332847,
+      "found": [
+       "#IAmAPerson"
+      ],
+      "en": "Using the hashtag #IAmAPerson, she invited “any and everyone to join me in taking a photo sending a positive / constructive message on social media to combat ignorance, xenophobia, intolerance and racism”:",
+      "output": "En utilisant le hashtag IAmAPerson, elle a invité « tout le monde à se joindre à moi pour prendre une photo en envoyant un message positif / constructif sur les médias sociaux pour lutter contre l’ignorance, la xénophobie, l’intolérance et le racisme » :",
+      "reference": "En utilisant le hashtag #IAmAPerson, elle a invité “toute personne intéressée à la rejoindre en prenant une photo qui envoie un message positif et constructif sur les réseaux sociaux pour combattre l'ignorance, la xénophobie, l'intolérance et le racisme ” :"
+     },
+     {
+      "id": 265645,
+      "found": [
+       "Dušan",
+       "Milisavljević"
+      ],
+      "en": "Dušan Milisavljević continues to talk about the issue at hand online and support seems to be on the rise:",
+      "output": "Duan Milisavljevi continue de parler de la question en ligne et le soutien semble être à la hausse:",
+      "reference": "Dušan Milosavljević continue de parler de cette question en ligne et le soutien semble s'accentuer :"
+     },
+     {
+      "id": 241224,
+      "found": [
+       "@MathiasCarnaghi"
+      ],
+      "en": "@MathiasCarnaghi: To celebrate that Maxima Zorreguieta becomes queen is to keep on supporting monarchy around the world.",
+      "output": "MathiasCarnaghi: Célébrer le fait que Maxima Zorreguieta devienne reine, c’est continuer à soutenir la monarchie dans le monde entier.",
+      "reference": "@MathiasCarnaghi: Faire la fête parce que Máxima Zorreguieta est couronnée reine, c'est valider le principe monarchique dans le monde."
+     },
+     {
+      "id": 172429,
+      "found": [
+       "#occupyTunis"
+      ],
+      "en": "#occupyTunis : Protests took place in Tunis and Djerba, for reminding that the enemies of freedom aren't only political but also economical",
+      "output": "occupyTunis : Des manifestations ont eu lieu à Tunis et Djerba, pour rappeler que les ennemis de la liberté ne sont pas seulement politiques mais aussi économiques",
+      "reference": "#occupyTunis : Des manifestations ont eu lieu à Tunis et Djerba, pour rappeler que les ennemis de la liberté ne sont pas que politiques mais aussi économiques"
+     },
+     {
+      "id": 271466,
+      "found": [
+       "#vietnam"
+      ],
+      "en": "Goodbye, General Vo Nguyen Giap.  #vietnam",
+      "output": "Au revoir, général Vo Nguyen Giap. vietnam",
+      "reference": "Au revoir, Général Vo Nguyen Giap."
+     },
+     {
+      "id": 37367,
+      "found": [
+       "#BDR"
+      ],
+      "en": "seoexpertbd: The #BDR panic is still live and leaving office early now.",
+      "output": "seoexpertbd: La panique BDR est toujours vivante et quitte le bureau plus tôt maintenant.",
+      "reference": "seoexpertbd On est encore en plein affolement à cause des #BDR et je quitte mon travail plus tôt maintenant."
+     },
+     {
+      "id": 149321,
+      "found": [
+       "#Karachi",
+       "#KarachiAttacks",
+       "#Pakistan",
+       "#mehran"
+      ],
+      "en": "Check out more updates on this developing story using these hashtags - #Karachi, #Pakistan, #KarachiAttacks and #mehran.",
+      "output": "Découvrez plus de mises à jour sur cette histoire en développement en utilisant ces hashtags - Karachi, Pakistan, KarachiAttacks et mehran.",
+      "reference": "Pour suivre les événements, suivez les mots-clés #Karachi, #Pakistan, #KarachiAttacks et #mehran."
+     }
+    ]
+   },
+   "fr": {
+    "flagged": 2,
+    "rate": 0.0099,
+    "interval": [
+     0.0027,
+     0.0352
+    ]
+   },
+   "both_models": 0,
+   "only_main": 0,
+   "only_second": 157,
+   "p_value": 0.0
+  },
+  "unusual_term": {
+   "sentences_checked": 371,
+   "main": {
+    "flagged": 9,
+    "rate": 0.0243,
+    "interval": [
+     0.0128,
+     0.0455
+    ],
+    "examples": [
+     {
+      "id": 316438,
+      "found": [
+       "freedom of expression"
+      ],
+      "en": "SN: In the last general meeting of IFEX (International Freedom of Expression Exchange, the international umbrella organization covering similar organizations all over the world, Mahabat Foundation in Lebanon) which took place in Phnom Penh - Cambodia; I had the chance to tell other participants about [the project] and had very positive responses.",
+      "output": "SN: Lors de la dernière réunion générale de l'IFEX (International Freedom of Expression Exchange, organisation-cadre internationale couvrant des organisations similaires dans le monde entier, la Fondation Mahabat au Liban) qui s'est tenue à Phnom Penh - Cambodge; j'ai eu l'occasion de parler aux autres participants de [le projet] et j'ai eu des réponses très positives.",
+      "reference": "SN : Lors de la dernière assemblée générale d'IFEX (Echange International de la Liberté d'Expression, l'organisation internationale parapluie qui couvre les organisations similaires à travers le monde, au Liban la Fondation Mahabat) qui s'est tenue à Phnom Penh au Cambodge, j'ai eu l'opportunité de parler aux autres participants [du projet] et les réactions ont été très positives."
+     },
+     {
+      "id": 232122,
+      "found": [
+       "human rights",
+       "freedom of expression"
+      ],
+      "en": "In April 2009, the European Tribunal on Human Rights recognize that the right to freedom of expression specifically includes the right to access to information [es] in the hands of public entities.",
+      "output": "En avril 2009, le Tribunal européen des droits de l ' homme reconnaît que le droit à la liberté d ' expression inclut expressément le droit d ' accès à l ' information [aux] des entités publiques.",
+      "reference": "En avril 2009, la Cour Européenne des Droits de l'Homme a reconnu que le droit de liberté d'expression comprend expressément le doit d'accès à l'information des entités publiques."
+     },
+     {
+      "id": 291300,
+      "found": [
+       "human rights"
+      ],
+      "en": "This can only happen if both sides fully respect human rights and the rule of law.",
+      "output": "Cela ne peut se faire que si les deux parties respectent pleinement les droits de l ' homme et l ' état de droit.",
+      "reference": "Cela ne peut se produire que si les deux parties respectent pleinement les droits de l'homme et la primauté du droit."
+     },
+     {
+      "id": 116115,
+      "found": [
+       "government"
+      ],
+      "en": "Yesterday, I read the news about a second generation government official running over people and causing one death.",
+      "output": "Hier, j'ai lu les nouvelles d'un fonctionnaire de la deuxième génération qui courait sur les gens et causait une mort.",
+      "reference": "Hier, j'ai lu les infos sur le fils d'un fonctionnaire gouvernemental qui a renversé des gens et a causé un décès."
+     },
+     {
+      "id": 239118,
+      "found": [
+       "protester"
+      ],
+      "en": "This video shows police officers severely injuring a demonstrator [Warning: These images may shock certain audiences]:",
+      "output": "Cette vidéo montre des policiers grièvement blessés par un démonstrateur [Attention: Ces images peuvent choquer certains publics]:",
+      "reference": "Cette vidéo montre des policiers battant sévèrement un manifestant [Attention: Images violentes pouvant choquer] :"
+     },
+     {
+      "id": 203561,
+      "found": [
+       "human rights"
+      ],
+      "en": "However, human rights groups argue that minority rights, including those that encourage same sex marriages, should be promoted.",
+      "output": "Toutefois, les groupes de défense des droits de l ' homme font valoir qu ' il faut promouvoir les droits des minorités, y compris ceux qui encouragent les mariages de même sexe.",
+      "reference": "De leur côté, des militants répondent que les droits des minorités, y compris celles qui réclament le droit de se marier entre personnes de même sexe, devraient être défendus."
+     },
+     {
+      "id": 327301,
+      "found": [
+       "government"
+      ],
+      "en": "For months, opposition leaders have been leaking audio recordings, which appear to confirm suspicions of a variety of criminal misdeeds committed by top government officials, including election fraud, illegal wiretapping and hiding details in the investigation into 22-year-old Martin Neshkovski's death.",
+      "output": "Pendant des mois, les dirigeants de l'opposition ont divulgué des enregistrements audio, ce qui semble confirmer les soupçons de divers actes criminels commis par des hauts fonctionnaires, y compris des fraudes électorales, des écoutes illégales et des détails cachés dans l'enquête sur la mort de Martin Neshkovski, âgé de 22 ans.",
+      "reference": "Depuis des mois, les leaders de l'opposition ont fait “fuiter” des enregistrements audio [en anglais], qui confirmeraient les soupçons dans de nombreuses affaires impliquant de hauts responsables d'Etat, parmi lesquelles des fraudes électorales, des écoutes téléphoniques illégales et la dissimulation de preuves dans une enquête sur le meurtre d'un jeune homme de 22 ans, Martin Neskovski."
+     },
+     {
+      "id": 317427,
+      "found": [
+       "activist"
+      ],
+      "en": "Kyrgyzstan's devochki-activistki (girl-activists) are girls aged between 13 and 17-years-old fighting for equality, justice and diversity in a challenging environment for girls' rights.",
+      "output": "Les devochki-activistki du Kirghizistan (girl-activists) sont des filles âgées de 13 à 17 ans qui luttent pour l'égalité, la justice et la diversité dans un environnement difficile pour les droits des filles.",
+      "reference": "Les jeunes activistes du Kirghizistan sont de jeunes filles âgées de 13 à 17 ans, luttant pour l'égalité, la justice et la diversité dans un climat particulièrement difficile pour les droits des jeunes femmes."
+     }
+    ]
+   },
+   "second": {
+    "flagged": 7,
+    "rate": 0.0189,
+    "interval": [
+     0.0092,
+     0.0384
+    ],
+    "examples": [
+     {
+      "id": 316438,
+      "found": [
+       "freedom of expression"
+      ],
+      "en": "SN: In the last general meeting of IFEX (International Freedom of Expression Exchange, the international umbrella organization covering similar organizations all over the world, Mahabat Foundation in Lebanon) which took place in Phnom Penh - Cambodia; I had the chance to tell other participants about [the project] and had very positive responses.",
+      "output": "SN : Lors de la dernière assemblée générale de l’IFEX (International Freedom of Expression Exchange, l’organisation faîtière internationale couvrant des organisations similaires dans le monde entier, la Fondation Mahabat au Liban) qui a eu lieu à Phnom Penh - Cambodge, j’ai eu l’occasion de parler aux autres participants du [projet] et j’ai eu des réponses très positives.",
+      "reference": "SN : Lors de la dernière assemblée générale d'IFEX (Echange International de la Liberté d'Expression, l'organisation internationale parapluie qui couvre les organisations similaires à travers le monde, au Liban la Fondation Mahabat) qui s'est tenue à Phnom Penh au Cambodge, j'ai eu l'opportunité de parler aux autres participants [du projet] et les réactions ont été très positives."
+     },
+     {
+      "id": 129743,
+      "found": [
+       "human rights"
+      ],
+      "en": "Human Rights Watch researcher Dan Williams among those arrested at Hisham Mubarak Law Centre, at least 24 journalists so far, equipment conf",
+      "output": "Dan Williams, chercheur à Human Rights Watch, parmi les personnes arrêtées au Hisham Mubarak Law Centre, au moins 24 journalistes à ce jour, conf",
+      "reference": "Le chercheur de Human Rights Watch Dan Williams parmi ceux arrêtés au Centre Juridique Hisham Mubarak, déjà au moins 24 journalistes, équipement conf(isqué)"
+     },
+     {
+      "id": 96831,
+      "found": [
+       "blog post",
+       "special coverage"
+      ],
+      "en": "This post is part of our special coverage Forest Focus: Amazon. A year from the tragic incidents in Bagua, where officially 34 people died (23 of them were policemen) and unofficial reports speak of a much larger number of casualties, Peruvians used blogs to express their different feelings: pain remembering what happened, frustration because the issue has not been resolved yet, and disenchantment with policies from the government that seem to favor businesses instead of individuals.",
+      "output": "A un an des incidents tragiques de Bagua, où officiellement 34 personnes sont mortes (23 d’entre elles étaient des policiers) et où des rapports non officiels parlent d’un nombre beaucoup plus important de victimes, les Péruviens ont utilisé des blogs pour exprimer leurs différents sentiments: douleur en se souvenant de ce qui s’est passé, frustration parce que le problème n’a pas encore été résolu et désenchantement des politiques du gouvernement qui semblent favoriser les entreprises plutôt que les individus.",
+      "reference": "[Liens en espagnol sauf mention contraire] Un an après les affrontements tragiques de Bagua [en français], où 34 personnes ont officiellement perdu la vie (dont 23 policiers) - des sources indépendantes parlent d'un nombre de victimes bien plus important -, les Péruviens expriment leurs ressentiments sur les blogs : souffrance au souvenir de ces événements, frustration devant une affaire qui n'a toujours pas été élucidée, désenchantement face aux mesures politiques prises par le gouvernement qui semblent favoriser les grandes entreprises plutôt que les individus."
+     },
+     {
+      "id": 7331,
+      "found": [
+       "blogger"
+      ],
+      "en": "Blogger A Blue Swan reflects on why cherry blossoms are so special to Japanese culture:",
+      "output": "Un cygne bleu explique pourquoi les fleurs de cerisier sont si spéciales pour la culture japonaise :",
+      "reference": "Le blogueur A Blue Swan (japonais) réfléchit à l'importance des fleurs de cerisiers dans la culture japonaise."
+     },
+     {
+      "id": 209725,
+      "found": [
+       "government"
+      ],
+      "en": "Will government officials stop their extravagant spending of taxpayers' money?",
+      "output": "Les fonctionnaires vont-ils arrêter leurs dépenses extravagantes de l'argent des contribuables?",
+      "reference": "Les agents du gouvernement vont-ils arrêter de gaspiller l'argent des contribuables ?"
+     },
+     {
+      "id": 317427,
+      "found": [
+       "activist"
+      ],
+      "en": "Kyrgyzstan's devochki-activistki (girl-activists) are girls aged between 13 and 17-years-old fighting for equality, justice and diversity in a challenging environment for girls' rights.",
+      "output": "Les devochki-activistki du Kirghizistan sont des filles âgées de 13 à 17 ans qui luttent pour l'égalité, la justice et la diversité dans un environnement difficile pour les droits des filles.",
+      "reference": "Les jeunes activistes du Kirghizistan sont de jeunes filles âgées de 13 à 17 ans, luttant pour l'égalité, la justice et la diversité dans un climat particulièrement difficile pour les droits des jeunes femmes."
+     },
+     {
+      "id": 183719,
+      "found": [
+       "mainland China"
+      ],
+      "en": "Mainland Chinese are not that bad?",
+      "output": "Les Chinois ne sont-ils pas si mauvais ?",
+      "reference": "Les Chinois continentaux ne sont pas si mauvais ?"
+     }
+    ]
+   },
+   "fr": {
+    "flagged": 42,
+    "rate": 0.1132,
+    "interval": [
+     0.0849,
+     0.1495
+    ]
+   },
+   "both_models": 3,
+   "only_main": 6,
+   "only_second": 4,
+   "p_value": 0.75391,
+   "by_term": {
+    "blogger": {
+     "in_source": 88,
+     "main": 0,
+     "second": 1,
+     "fr": 6
+    },
+    "netizen": {
+     "in_source": 15,
+     "main": 0,
+     "second": 0,
+     "fr": 0
+    },
+    "social media": {
+     "in_source": 22,
+     "main": 0,
+     "second": 0,
+     "fr": 2
+    },
+    "citizen media": {
+     "in_source": 2,
+     "main": 0,
+     "second": 0,
+     "fr": 0
+    },
+    "blog post": {
+     "in_source": 21,
+     "main": 0,
+     "second": 1,
+     "fr": 5
+    },
+    "activist": {
+     "in_source": 38,
+     "main": 1,
+     "second": 1,
+     "fr": 4
+    },
+    "protester": {
+     "in_source": 29,
+     "main": 1,
+     "second": 0,
+     "fr": 6
+    },
+    "human rights": {
+     "in_source": 18,
+     "main": 4,
+     "second": 1,
+     "fr": 5
+    },
+    "freedom of expression": {
+     "in_source": 9,
+     "main": 2,
+     "second": 1,
+     "fr": 0
+    },
+    "mainland China": {
+     "in_source": 1,
+     "main": 0,
+     "second": 1,
+     "fr": 0
+    },
+    "special coverage": {
+     "in_source": 2,
+     "main": 0,
+     "second": 1,
+     "fr": 2
+    },
+    "crackdown": {
+     "in_source": 5,
+     "main": 0,
+     "second": 0,
+     "fr": 1
+    },
+    "whistleblower": {
+     "in_source": 0,
+     "main": 0,
+     "second": 0,
+     "fr": 0
+    },
+    "lawmaker": {
+     "in_source": 5,
+     "main": 0,
+     "second": 0,
+     "fr": 0
+    },
+    "ruling party": {
+     "in_source": 2,
+     "main": 0,
+     "second": 0,
+     "fr": 0
+    },
+    "advocacy": {
+     "in_source": 4,
+     "main": 0,
+     "second": 0,
+     "fr": 0
+    },
+    "footage": {
+     "in_source": 2,
+     "main": 0,
+     "second": 0,
+     "fr": 1
+    },
+    "hashtag": {
+     "in_source": 17,
+     "main": 0,
+     "second": 0,
+     "fr": 2
+    },
+    "indigenous": {
+     "in_source": 7,
+     "main": 0,
+     "second": 0,
+     "fr": 1
+    },
+    "government": {
+     "in_source": 123,
+     "main": 2,
+     "second": 1,
+     "fr": 10
+    }
+   }
+  },
+  "english_left": {
+   "sentences_checked": 2887,
+   "main": {
+    "flagged": 9,
+    "rate": 0.0031,
+    "interval": [
+     0.0016,
+     0.0059
+    ],
+    "examples": [
+     {
+      "id": 6330,
+      "found": [
+       "kolin of living in"
+      ],
+      "en": "Kolin of Living in Shkoder, Albania offers advice on buying property in Albania - “as one who has bought land, and an apartment in Albania.”",
+      "output": "Kolin of Living in Shkoder, Albanie offre des conseils sur l'achat d'une propriété en Albanie - comme celui qui a acheté un terrain, et un appartement en Albanie.",
+      "reference": "Le blogueur Kolin, sur le blog Living in Shkoder, Albania [anglais] dispense des conseils d'initié sur l'acquisition d'un bien immobilier en Albanie “ J'ai moi-même acheté du terrain et un appartement en Albanie”."
+     },
+     {
+      "id": 247490,
+      "found": [
+       "2012 magazine of the"
+      ],
+      "en": "Asymptote was named 2012 Magazine of The Year by 3:am magazine alongside publications including The Times Literary Supplement and London Review of Books.",
+      "output": "Asymptote a été nommé 2012 Magazine of The Year par 3:am magazine aux côtés de publications dont The Times Literary Supplement et London Review of Books.",
+      "reference": "Asymptote a été désigné magazine de l'année 2012 par 3:am magazine et par des publications comme The Times Literary Supplement et London Review of Books."
+     },
+     {
+      "id": 276084,
+      "found": [
+       "crack in the wall"
+      ],
+      "en": "Crack in the Wall, a platform for conversation and engagement between Palestinians and Israelis using social media.  On joining the Facebook site “in the wall”, web users can connect through a forum which will have translation in Hebrew and Arabic.",
+      "output": "Crack in the Wall, une plate-forme de conversation et d'engagement entre Palestiniens et Israéliens utilisant les médias sociaux. En rejoignant le site Facebook dans le mur, les internautes peuvent se connecter à travers un forum qui aura la traduction en hébreu et en arabe.",
+      "reference": "Crack in the Wall, une plateforme offrant un espace de discussion et d'engagement entre Palestiniens et Israéliens utilisant les réseaux sociaux ; en s'abonnant à la page Facebook, les internautes peuvent se connecter à un forum qui bénéficiera de traductions en hébreu et en arabe ;"
+     },
+     {
+      "id": 268669,
+      "found": [
+       "paradoxe the enigma and"
+      ],
+      "en": "The article, which is entitled “L'enigme et le paradoxe” (The Enigma and the Paradox) [fr], states that there are no specifically identifiable causes that can explain the country's decline, but rather, that the cycle of social unrest is due to a fragmentation of classes and an inertia surrounding any idea of progressing to a more inclusive society (A PDF of the full study is available here) [fr].",
+      "output": "L'article, intitulé L'énigme et le paradoxe (The Enigma and the Paradox) [en], affirme qu'il n'y a pas de causes spécifiquement identifiables qui puissent expliquer le déclin du pays, mais plutôt que le cycle des troubles sociaux est dû à une fragmentation des classes et à une inertie entourant toute idée de progresser vers une société plus inclusive (un PDF de l'étude complète est disponible ici) [en].",
+      "reference": "L'article intitulé “L'énigme et le paradoxe” (PDF complet de l'étude ici) stipule qu'il n'existe pas de causes uniques identifiables pour expliquer ce déclin mais plutôt que l'instabilité sociale cyclique est dû à une fragmentation des classes et une inertie quant à une évolution vers une société plus inclusive."
+     },
+     {
+      "id": 1072,
+      "found": [
+       "this is zimbabwe kubatana"
+      ],
+      "en": "For much more on Zimbabwean police brutality visit This is Zimbabwe, Kubatana blogs. and SW Radio Africa.",
+      "output": "Pour beaucoup plus sur la brutalité de la police zimbabwéenne visite This is Zimbabwe, Kubatana blogs. and SW Radio Africa.",
+      "reference": "Pour plus d'informations sur les brutalités policières au Zimbabwe, voir le site This is Zimbabwe [en], Kubatana Blogs [En] et SW Radio Africa[En]. Zimpundit"
+     },
+     {
+      "id": 71265,
+      "found": [
+       "the lede and eternal"
+      ],
+      "en": "The NYTimes' The Lede and Eternal Remont write about the Russian government's attempts to fight alcoholism.",
+      "output": "The Lede and Eternal Remont des NYTimes écrit sur les tentatives du gouvernement russe pour lutter contre l'alcoolisme.",
+      "reference": "Le blog du New-York Times The Lede (vidéo) et Eternal Remont évoquent les tentatives du gouvernement russe pour lutter contre l'alcoolisme [liens en anglais]."
+     },
+     {
+      "id": 143440,
+      "found": [
+       "the diary of a"
+      ],
+      "en": "The Diary of A Gay Kenyan comments on the live proceedings from the ICC:",
+      "output": "The Diary of A Gay Kenyan comments on the live procedure from the ICC:",
+      "reference": "Le blog Diary of A Gay Kenyan (Journal d'un gay du Kenya) commente la retransmission en direct des débats de la CPI :"
+     },
+     {
+      "id": 138983,
+      "found": [
+       "pray for the japanese"
+      ],
+      "en": "Kim, after rebuking those insensitive comments as “something that should not be happening in real world”, posted [ko] an article on his Cyworld page entitled ‘Pray for the Japanese People':",
+      "output": "Kim, après avoir réprimandé ces commentaires insensibles comme quelque chose qui ne devrait pas se passer dans le monde réel, a publié [ko] un article sur sa page Cyworld intitulée «Pray for the Japanese People»:",
+      "reference": "Kim, après avoir critiqué ces commentaires cruels comme “quelque chose qui ne devrait pas arriver dans le monde réel”, a publié un article sur sa page sur le portail Internet Cyworld intitulé ‘Priez pour le peuple japonais' :"
+     }
+    ]
+   },
+   "second": {
+    "flagged": 6,
+    "rate": 0.0021,
+    "interval": [
+     0.001,
+     0.0045
+    ],
+    "examples": [
+     {
+      "id": 19493,
+      "found": [
+       "blog globalisation and the"
+      ],
+      "en": "However, the blog Globalisation and the Environment points out that it's hard to separate climate change and poverty's impacts on health.",
+      "output": "Cependant, le blog Globalisation and the Environment souligne qu’il est difficile de séparer les impacts du changement climatique et de la pauvreté sur la santé.",
+      "reference": "Cependant, le blog Globalisation and the Environment souligne qu'il est difficile de distinguer l'impact du changement climatique de celui de la pauvreté sur la santé."
+     },
+     {
+      "id": 276084,
+      "found": [
+       "crack in the wall"
+      ],
+      "en": "Crack in the Wall, a platform for conversation and engagement between Palestinians and Israelis using social media.  On joining the Facebook site “in the wall”, web users can connect through a forum which will have translation in Hebrew and Arabic.",
+      "output": "Crack in the Wall, une plate-forme de conversation et d’engagement entre Palestiniens et Israéliens utilisant les médias sociaux. En rejoignant le site Facebook « dans le mur », les internautes peuvent se connecter via un forum qui aura une traduction en hébreu et en arabe.",
+      "reference": "Crack in the Wall, une plateforme offrant un espace de discussion et d'engagement entre Palestiniens et Israéliens utilisant les réseaux sociaux ; en s'abonnant à la page Facebook, les internautes peuvent se connecter à un forum qui bénéficiera de traductions en hébreu et en arabe ;"
+     },
+     {
+      "id": 1072,
+      "found": [
+       "this is zimbabwe kubatana"
+      ],
+      "en": "For much more on Zimbabwean police brutality visit This is Zimbabwe, Kubatana blogs. and SW Radio Africa.",
+      "output": "Pour plus d'informations sur la brutalité policière au Zimbabwe, visitez This is Zimbabwe, Kubatana blogs. et SW Radio Africa.",
+      "reference": "Pour plus d'informations sur les brutalités policières au Zimbabwe, voir le site This is Zimbabwe [en], Kubatana Blogs [En] et SW Radio Africa[En]. Zimpundit"
+     },
+     {
+      "id": 284442,
+      "found": [
+       "dancing in the dust"
+      ],
+      "en": "“Dancing in the Dust” is a 1988 Ivorian film directed by Henri Duparc.",
+      "output": "Dancing in the Dust est un film ivoirien réalisé par Henri Duparc, sorti en 1988.",
+      "reference": "Bal Poussière est un film ivoirien de 1988 réalisé par Henri Duparc."
+     },
+     {
+      "id": 143440,
+      "found": [
+       "the diary of a"
+      ],
+      "en": "The Diary of A Gay Kenyan comments on the live proceedings from the ICC:",
+      "output": "The Diary of A Gay Kenyan commente les procédures en direct de la CPI :",
+      "reference": "Le blog Diary of A Gay Kenyan (Journal d'un gay du Kenya) commente la retransmission en direct des débats de la CPI :"
+     },
+     {
+      "id": 182465,
+      "found": [
+       "tweet and speak in"
+      ],
+      "en": "Among my translations, there is one that caught my attention: Languages: Let's Tweet and Speak in Quechua.",
+      "output": "Parmi mes traductions, il y en a une qui a attiré mon attention : Languages: Let's Tweet and Speak in Quechua.",
+      "reference": "Parmi mes traductions, il y en a une qui a retenu mon attention: Languages: Let's Tweet and Speak in Quechua."
+     }
+    ]
+   },
+   "fr": {
+    "flagged": 6,
+    "rate": 0.0021,
+    "interval": [
+     0.001,
+     0.0045
+    ]
+   },
+   "both_models": 4,
+   "only_main": 5,
+   "only_second": 2,
+   "p_value": 0.45312
+  },
+  "sentence_missing": {
+   "sentences_checked": 146,
+   "main": {
+    "flagged": 7,
+    "rate": 0.0479,
+    "interval": [
+     0.0234,
+     0.0957
+    ],
+    "examples": [
+     {
+      "id": 261917,
+      "found": [
+       "2 -> 1"
+      ],
+      "en": "Yin Yin Hnoung concluded her piece by mentioning what needs to be done to help those children.  She wrote:",
+      "output": "Yin Yin Hnoung a conclu son article en mentionnant ce qu'il faut faire pour aider ces enfants.",
+      "reference": "Yin Yin Hnoung conclut son article par des recommandations pour venir en aide à ces jeunes :"
+     },
+     {
+      "id": 196481,
+      "found": [
+       "2 -> 1"
+      ],
+      "en": "Last December, Chinese authorities set up new measures that forced microbloggers to sign up with their real names.  There is a widespread feeling, however, that Chinese Internet companies are popular and powerful enough to challenge the Government.",
+      "output": "En décembre dernier, les autorités chinoises ont mis en place de nouvelles mesures qui ont forcé les microblogueurs à s'inscrire avec leurs vrais noms.",
+      "reference": "En décembre dernier, les autorités chinoises ont mis en place de nouvelles mesures obligeant les micro-blogueurs à ouvrir leur compte sous leur vrai nom. Cependant, il existe un sentiment généralisé selon lequel les entreprises internet chinoises seraient suffisamment populaires et puissantes pour affronter le gouvernement."
+     },
+     {
+      "id": 174095,
+      "found": [
+       "2 -> 1"
+      ],
+      "en": "Eg. Iceland crowd-sourced it's Constitution.",
+      "output": "C'est la Constitution de l'Islande.",
+      "reference": "Par ex., l'Islande a “crowd-sourcé” sa Constitution."
+     },
+     {
+      "id": 324249,
+      "found": [
+       "2 -> 1"
+      ],
+      "en": "Humanitarian aid is blocked.  Pple will starve.",
+      "output": "L'aide humanitaire est bloquée.",
+      "reference": "L'aide humanitaire est bloquée."
+     },
+     {
+      "id": 31547,
+      "found": [
+       "2 -> 1"
+      ],
+      "en": "… You have broken my heart, Mamdouh - how could you let yourself be stolen from us?",
+      "output": "Tu m'as brisé le cœur, Mamdouh, comment t'es-tu laissé nous voler ?",
+      "reference": "… Tu m'as brisé le coeur, Mamdouh - comment tu as pu permettre qu'on te vole à nous ?"
+     },
+     {
+      "id": 96110,
+      "found": [
+       "2 -> 1"
+      ],
+      "en": "But given the timidity of this government, I don't know what they'll do aside from murmuring a bit about it.  Face it, our policy is shameful.",
+      "output": "Mais compte tenu de la timidité de ce gouvernement, je ne sais pas ce qu'ils feront en dehors de murmurer un peu à ce sujet.",
+      "reference": "Étant donné la timidité de ce gouvernement, je ne vois pas ce qu'ils vont faire, à part quelques vagues murmures sur ce sujet…Voyons les choses en face, notre politique est une honte."
+     },
+     {
+      "id": 240738,
+      "found": [
+       "2 -> 1"
+      ],
+      "en": "Besides advocating on issues like legal gay marriage and reverting the effects of climate change, he also emphasized the need for an immigration reform and an unconditional support to young immigrants, topics that are close to the hearts of the Latino community.  Also, two Latino figures, Sonia Sotomayor and Richard Blanco, played an important role during the ceremony.",
+      "output": "En plus de plaider sur des questions telles que le mariage gay légal et le retour aux effets du changement climatique, il a également souligné la nécessité d'une réforme de l'immigration et d'un soutien inconditionnel aux jeunes immigrants, des sujets qui sont proches du cœur de la communauté latine.",
+      "reference": "Plaidant en faveur de thèmes tels que la légalité du mariage de couples du même sexe et l'inversion des effets du changement climatique, le président a également mis l'accent sur la réforme de l'immigration et sur un soutien inconditionnel aux jeunes immigrants, thèmes chers aux “Latinos”."
+     }
+    ]
+   },
+   "second": {
+    "flagged": 10,
+    "rate": 0.0685,
+    "interval": [
+     0.0376,
+     0.1215
+    ],
+    "examples": [
+     {
+      "id": 168201,
+      "found": [
+       "2 -> 1"
+      ],
+      "en": "Whose Language?  The Royal Spanish Academy and Copyright",
+      "output": "L'Académie royale d'Espagne et le droit d'auteur",
+      "reference": "L’espagnol, l’Académie Royale de la Langue Espagnole et les droits d’auteur"
+     },
+     {
+      "id": 324249,
+      "found": [
+       "2 -> 1"
+      ],
+      "en": "Humanitarian aid is blocked.  Pple will starve.",
+      "output": "L'aide humanitaire est bloquée.",
+      "reference": "L'aide humanitaire est bloquée."
+     },
+     {
+      "id": 198079,
+      "found": [
+       "2 -> 1"
+      ],
+      "en": "In the case of scientists who have the core knowledge on the program [this] would save their lives after being beaten [by the government], but I felt really sorry for [ordinary] scientists who will be dragged into a prison camp for their failure. [ …] And there are South Koreans who will suffer from this launch failure: stock investors.",
+      "output": "Dans le cas des scientifiques qui ont les connaissances de base sur le programme [cela] leur sauverait la vie après avoir été battus [par le gouvernement], mais je me sentais vraiment désolé pour les scientifiques [ordinaires] qui seront traînés dans un camp de prisonniers pour leur échec.",
+      "reference": "Dans le cas des scientifiques qui ont établi le programme, celui-la même pourrait bien leur sauver la vie, une fois qu'ils auront été blâmés par le Gouvernement mais j'ai éprouvé du déchirement pour les autres scientifiques qui seront emmenés dans un camp de prisonniers en raison de leur échec […] Certains Sud-Coréens, je veux parler des investisseurs en bourse, vont subir les conséquences de l'échec de ce lancement."
+     },
+     {
+      "id": 96110,
+      "found": [
+       "2 -> 1"
+      ],
+      "en": "But given the timidity of this government, I don't know what they'll do aside from murmuring a bit about it.  Face it, our policy is shameful.",
+      "output": "Mais compte tenu de la timidité de ce gouvernement, je ne sais pas ce qu'ils vont faire à part murmurer un peu à ce sujet.",
+      "reference": "Étant donné la timidité de ce gouvernement, je ne vois pas ce qu'ils vont faire, à part quelques vagues murmures sur ce sujet…Voyons les choses en face, notre politique est une honte."
+     },
+     {
+      "id": 4618,
+      "found": [
+       "2 -> 1"
+      ],
+      "en": "She believes little words will do. She published Karim's address in prison for anyone interested in sending him a note.",
+      "output": "Elle a publié l'adresse de Karim en prison pour toute personne intéressée à lui envoyer une note.",
+      "reference": "Elle estime qu'un petit mot y parviendra.  Elle publie l'adresse de Karim en prison pour ceux qui souhaitent lui envoyer une lettre."
+     },
+     {
+      "id": 240738,
+      "found": [
+       "2 -> 1"
+      ],
+      "en": "Besides advocating on issues like legal gay marriage and reverting the effects of climate change, he also emphasized the need for an immigration reform and an unconditional support to young immigrants, topics that are close to the hearts of the Latino community.  Also, two Latino figures, Sonia Sotomayor and Richard Blanco, played an important role during the ceremony.",
+      "output": "En plus de plaider sur des questions telles que le mariage homosexuel légal et les effets du changement climatique, il a également souligné la nécessité d’une réforme de l’immigration et d’un soutien inconditionnel aux jeunes immigrants, des sujets qui sont proches du cœur de la communauté latino-américaine.",
+      "reference": "Plaidant en faveur de thèmes tels que la légalité du mariage de couples du même sexe et l'inversion des effets du changement climatique, le président a également mis l'accent sur la réforme de l'immigration et sur un soutien inconditionnel aux jeunes immigrants, thèmes chers aux “Latinos”."
+     },
+     {
+      "id": 331189,
+      "found": [
+       "2 -> 1"
+      ],
+      "en": "Unfortunately, the meeting did not result in any meaningful changes.  Orange Mali detailed their arguments to explain the slow Internet speed, blaming the AMRTP (for not granting them access to some radio frequencies that could help unclog the traffic).",
+      "output": "Orange Mali a détaillé ses arguments pour expliquer la lenteur de la vitesse d’Internet, blâmant l’AMRTP (pour ne pas leur avoir accordé l’accès à certaines fréquences radio qui pourraient aider à désengorger le trafic).",
+      "reference": "Arrivé des courses, aucun changement : Orange Mali a trouvé des arguments pour expliquer le débit bas, en reprochant à l'AMRTP de ne pas leur octroyer d'autres ondes radios, tout en restant muet sur le tarif des packages internet."
+     },
+     {
+      "id": 15100,
+      "found": [
+       "2 -> 1"
+      ],
+      "en": "I called him once to chat a bit and reminisce.  I told him that god's willing, I might go there for work and be one of you guys.",
+      "output": "Je lui ai dit que Dieu voulait que j'y aille pour le travail et que je sois l'un d'entre vous.",
+      "reference": "Je lui ai dit que, si Dieu voulait bien, il se pouvait que j'aille travailler là bas et que je devienne l'un d'entre eux."
+     }
+    ]
+   },
+   "fr": {
+    "flagged": 15,
+    "rate": 0.1027,
+    "interval": [
+     0.0633,
+     0.1626
+    ]
+   },
+   "both_models": 3,
+   "only_main": 4,
+   "only_second": 7,
+   "p_value": 0.54883
+  },
+  "too_short": {
+   "sentences_checked": 2887,
+   "main": {
+    "flagged": 4,
+    "rate": 0.0014,
+    "interval": [
+     0.0005,
+     0.0036
+    ],
+    "examples": [
+     {
+      "id": 196481,
+      "found": [
+       0.61
+      ],
+      "en": "Last December, Chinese authorities set up new measures that forced microbloggers to sign up with their real names.  There is a widespread feeling, however, that Chinese Internet companies are popular and powerful enough to challenge the Government.",
+      "output": "En décembre dernier, les autorités chinoises ont mis en place de nouvelles mesures qui ont forcé les microblogueurs à s'inscrire avec leurs vrais noms.",
+      "reference": "En décembre dernier, les autorités chinoises ont mis en place de nouvelles mesures obligeant les micro-blogueurs à ouvrir leur compte sous leur vrai nom. Cependant, il existe un sentiment généralisé selon lequel les entreprises internet chinoises seraient suffisamment populaires et puissantes pour affronter le gouvernement."
+     },
+     {
+      "id": 4199,
+      "found": [
+       0.38
+      ],
+      "en": "-And why do people take drugs? -Lots of celebrities take drugs these days, wasn't Xie Dong busted at home just recently?",
+      "output": "- Et pourquoi les gens prennent de la drogue ?",
+      "reference": "-Et pourquoi les gens se droguent-ils? -Des tas de célébrités se droguent actuellement, est-ce que ce n'est pas Xie Dong qui a arrêté chez lui récemment?  Ils ont trouvé beaucoup de drogue."
+     },
+     {
+      "id": 327944,
+      "found": [
+       0.49
+      ],
+      "en": "Because of the prestige? -No, Because he's clean.",
+      "output": "- Parce qu'il est clean.",
+      "reference": "A cause du prestige? -Non, parce qu'il est propre."
+     },
+     {
+      "id": 255663,
+      "found": [
+       0.54
+      ],
+      "en": "What's the use of bawling about getting closed down?",
+      "output": "A quoi bon se faire fermer ?",
+      "reference": "Quel intérêt de hurler à la fermeture ?"
+     }
+    ]
+   },
+   "second": {
+    "flagged": 3,
+    "rate": 0.001,
+    "interval": [
+     0.0004,
+     0.0031
+    ],
+    "examples": [
+     {
+      "id": 327944,
+      "found": [
+       0.61
+      ],
+      "en": "Because of the prestige? -No, Because he's clean.",
+      "output": "- Non, parce qu'il est propre.",
+      "reference": "A cause du prestige? -Non, parce qu'il est propre."
+     },
+     {
+      "id": 217415,
+      "found": [
+       0.58
+      ],
+      "en": "You will) visitor this past weekend.",
+      "output": "Visiteur ce week-end.",
+      "reference": "Vous allez comprendre) le week-end dernier."
+     },
+     {
+      "id": 121158,
+      "found": [
+       0.61
+      ],
+      "en": "Kuwait- shame on you :(",
+      "output": "Honte à toi :)",
+      "reference": "Koweït, honte à toi :("
+     }
+    ]
+   },
+   "fr": {
+    "flagged": 2,
+    "rate": 0.0007,
+    "interval": [
+     0.0002,
+     0.0025
+    ]
+   },
+   "both_models": 1,
+   "only_main": 3,
+   "only_second": 2,
+   "p_value": 1.0
+  },
+  "too_long": {
+   "sentences_checked": 2887,
+   "main": {
+    "flagged": 5,
+    "rate": 0.0017,
+    "interval": [
+     0.0007,
+     0.004
+    ],
+    "examples": [
+     {
+      "id": 289465,
+      "found": [
+       2.91
+      ],
+      "en": "I think some joker wrote the US President's executive order) [note: “)” is an understated smiley face -ed.]",
+      "output": "Je pense qu'un joker a écrit l'ordre exécutif du président américain) [note : --)--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
+      "reference": "A mon avis, c'est un plaisantin qui a écrit le projet de décret du Président des USA ) [note de l'éditeur : “)” est un smiley élégant.]"
+     },
+     {
+      "id": 15050,
+      "found": [
+       2.03
+      ],
+      "en": "UAE: Iran Quake's Tremors Felt in Dubai",
+      "output": "Émirats arabes unis : Les tremblements de Quake d'Iran se sont produits à Dubaï",
+      "reference": "Le tremblement de terre en Iran ressenti à Dubaï"
+     },
+     {
+      "id": 26230,
+      "found": [
+       2.05
+      ],
+      "en": "Anime seem to be very popular as products of the Japanese subculture and that day there were stands selling manga or cosplay [lit. “costume-play”] goods or games and there were a lot of Brazilians dressed up in costumes inspired by manga that I know but also manga that I didn't know.",
+      "output": "L'anime semble très populaire en tant que produits de la sous-culture japonaise et ce jour-là il y avait des stands de vente de manga ou de cosplay [lit. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+      "reference": "Les anime sont des produits de la sous-culture japonaise très populaires, et il y avait des stands vendant des mangas ou des jeux et des accessoires de cosplay et il y avait beaucoup de Brésiliens déguisés en personnages de mangas que je connaissais, mais aussi que je ne connaissais pas."
+     },
+     {
+      "id": 224725,
+      "found": [
+       1.89
+      ],
+      "en": "The Golden Dawn MP kicks me.",
+      "output": "Le député de l'Aube dorée me donne des coups de pied.",
+      "reference": "Le député de Aube Dorée me frappe."
+     },
+     {
+      "id": 213002,
+      "found": [
+       68.7
+      ],
+      "en": "Commenter “أردني غترب” [Jordanian Expatriate] (June 25):",
+      "output": "Commenter ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
+      "reference": "Commentaire “أردني غترب” [Expatrié jordanien] (25 juin):"
+     }
+    ]
+   },
+   "second": {
+    "flagged": 2,
+    "rate": 0.0007,
+    "interval": [
+     0.0002,
+     0.0025
+    ],
+    "examples": [
+     {
+      "id": 15050,
+      "found": [
+       1.85
+      ],
+      "en": "UAE: Iran Quake's Tremors Felt in Dubai",
+      "output": "Émirats arabes unis: les tremblements de terre en Iran ressentis à Dubaï",
+      "reference": "Le tremblement de terre en Iran ressenti à Dubaï"
+     },
+     {
+      "id": 224725,
+      "found": [
+       1.89
+      ],
+      "en": "The Golden Dawn MP kicks me.",
+      "output": "Le député de l'Aube dorée me donne des coups de pied.",
+      "reference": "Le député de Aube Dorée me frappe."
+     }
+    ]
+   },
+   "fr": {
+    "flagged": 0,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.0013
+    ]
+   },
+   "both_models": 2,
+   "only_main": 3,
+   "only_second": 0,
+   "p_value": 0.25
+  },
+  "repetition": {
+   "sentences_checked": 2887,
+   "main": {
+    "flagged": 5,
+    "rate": 0.0017,
+    "interval": [
+     0.0007,
+     0.004
+    ],
+    "examples": [
+     {
+      "id": 23527,
+      "found": [
+       "yes"
+      ],
+      "en": "Local Times: New York 07:00 | Buenos Aires 10:00 | London 12:00 | Johannesburg, Beirut 14:00 | Nairobi, Moscow 15:00 | New Delhi 17:30 | Tokyo 21:00 | Hong Kong 20:00 | Sydney 23:00",
+      "output": "Horaires locaux: New York 07:00.00 Buenos Aires 10:00.00.00.00.00.00.00.00.00.00.00.00.00.00. Nairobi, Moscou 15:00.00.00.00.00.00.00.00.00.00.",
+      "reference": "Heure du chat: New York 07:00 | Buenos Aires 10:00 | London 12:00 | Johannesburg, Beirut 14:00 | Nairobi, Moscow 15:00 | New Delhi 17:30 | Tokyo 21:00 | Hong Kong 20:00 | Sydney 23:00"
+     },
+     {
+      "id": 193761,
+      "found": [
+       "yes"
+      ],
+      "en": "Instead creating an environment hostile to animals we should teach and educate people how to treat goldfish, from the transporters to the buyers… instead of all the negative propaganda against goldfish, we should improve monitoring of goldfish suppliers… Influenced by the negative campaigns, some Iranians have replaced goldfish with turtles in recent years.",
+      "output": "Au lieu de créer un environnement hostile aux animaux, nous devrions enseigner et éduquer les gens à traiter le poisson rouge, des transporteurs aux acheteurs... au lieu de toute la propagande négative contre le poisson rouge, nous devrions améliorer la surveillance des fournisseurs de poisson rouge... Influencés par les campagnes négatives, certains Iraniens ont remplacé le poisson rouge par des tortues ces dernières années.",
+      "reference": "Au lieu d'ériger un environnement hostile pour les animaux, nous devons enseigner aux gens (des transporteurs aux acheteurs)comment traiter les poissons rouges… au lieu de toute cette propagande négative sur le poisson rouge, nous devons améliorer le suivi des ventes des fournisseurs de poissons rouges… Influencés par les campagnes négatives, quelques Iraniens ont substitués les poissons rouges par des tortues récemment."
+     },
+     {
+      "id": 123587,
+      "found": [
+       "yes"
+      ],
+      "en": "More relevant info and reactions - at Hungarian Spectrum (here, here, here, here, and here).",
+      "output": "Plus d'informations et de réactions pertinentes - au spectre hongrois (ici, ici, ici, ici, ici et ici).",
+      "reference": "Plus d'informations pertinentes et de réactions - sur Hungarian Spectrum (ici, ici, ici, ici, et ici) [en anglais]."
+     },
+     {
+      "id": 275625,
+      "found": [
+       "yes"
+      ],
+      "en": "I understand that the transit area of Hong Kong International Airport is an international zone, but it is also an area within the Hong Kong government's jurisdiction, and the Hong Kong authorities should at least consider my request to turn myself in.",
+      "output": "Je comprends que la zone de transit de l'aéroport international de Hong Kong est une zone internationale, mais c'est aussi une zone relevant de la juridiction du gouvernement de Hong Kong, et les autorités de Hong Kong devraient au moins examiner ma demande de me rendre.",
+      "reference": "Je sais bien que la zone de transit de l'aéroport de Hong Kong est une zone internationale, mais elle est sous la juridiction de Hong Kong, et les autorités devraient au moins considérer mon intention de me rendre."
+     },
+     {
+      "id": 37762,
+      "found": [
+       "yes"
+      ],
+      "en": "The article said that “Grass Mud Horse” is a creature living in “Ma Le Desert” (translator note: phonetically equivalent to “mother's cxxt”), the creature launches a battle with “river crab” (translator note: harmony / meaning censorship policy) in order to keep their stock grass (translator note: also phonetically equivalent to “fxxk”).",
+      "output": "L'article a dit que \"Grass Mud Horse\" est une créature vivant à \"Ma Le Desert\" (note du traducteur: équivalent phonétiquement à \"Cxxt\" de la mère), la créature lance une bataille avec \"Crabe de rivière\" (note du traducteur: harmonie / signification politique de censure) afin de garder leur gazon de stock (note du traducteur: également équivalent phonétiquement à \"Fxxk\").",
+      "reference": "Selon l'article [de Baidu], le “Cheval de l'Herbe et de la Boue” vit dans le “désert Ma Le” [qui se prononce de la même façon que “la cha*te de ta mère”].  Cette créature se bat contre des “crabes de rivière” [homonyme d'harmonie, qui fait référence à la censure] afin de préserver ses “réserves d'herbe” [également homonyme de “n*quer”]."
+     }
+    ]
+   },
+   "second": {
+    "flagged": 3,
+    "rate": 0.001,
+    "interval": [
+     0.0004,
+     0.0031
+    ],
+    "examples": [
+     {
+      "id": 193761,
+      "found": [
+       "yes"
+      ],
+      "en": "Instead creating an environment hostile to animals we should teach and educate people how to treat goldfish, from the transporters to the buyers… instead of all the negative propaganda against goldfish, we should improve monitoring of goldfish suppliers… Influenced by the negative campaigns, some Iranians have replaced goldfish with turtles in recent years.",
+      "output": "Au lieu de créer un environnement hostile aux animaux, nous devrions enseigner et éduquer les gens à traiter les poissons rouges, des transporteurs aux acheteurs ... au lieu de toute la propagande négative contre les poissons rouges, nous devrions améliorer la surveillance des fournisseurs de poissons rouges ... Influencés par les campagnes négatives, certains Iraniens ont remplacé les poissons rouges par des tortues ces dernières années.",
+      "reference": "Au lieu d'ériger un environnement hostile pour les animaux, nous devons enseigner aux gens (des transporteurs aux acheteurs)comment traiter les poissons rouges… au lieu de toute cette propagande négative sur le poisson rouge, nous devons améliorer le suivi des ventes des fournisseurs de poissons rouges… Influencés par les campagnes négatives, quelques Iraniens ont substitués les poissons rouges par des tortues récemment."
+     },
+     {
+      "id": 275625,
+      "found": [
+       "yes"
+      ],
+      "en": "I understand that the transit area of Hong Kong International Airport is an international zone, but it is also an area within the Hong Kong government's jurisdiction, and the Hong Kong authorities should at least consider my request to turn myself in.",
+      "output": "Je comprends que la zone de transit de l'aéroport international de Hong Kong est une zone internationale, mais c'est aussi une zone relevant de la juridiction du gouvernement de Hong Kong, et les autorités de Hong Kong devraient au moins examiner ma demande de me rendre.",
+      "reference": "Je sais bien que la zone de transit de l'aéroport de Hong Kong est une zone internationale, mais elle est sous la juridiction de Hong Kong, et les autorités devraient au moins considérer mon intention de me rendre."
+     },
+     {
+      "id": 37762,
+      "found": [
+       "yes"
+      ],
+      "en": "The article said that “Grass Mud Horse” is a creature living in “Ma Le Desert” (translator note: phonetically equivalent to “mother's cxxt”), the creature launches a battle with “river crab” (translator note: harmony / meaning censorship policy) in order to keep their stock grass (translator note: also phonetically equivalent to “fxxk”).",
+      "output": "L'article dit que \"Grass Mud Horse\" est une créature vivant dans \"Ma Le Desert\" (note du traducteur: phonétiquement équivalent à \"cxxt de la mère\"), la créature lance une bataille avec \"crabe de rivière\" (note du traducteur: harmonie / sens politique de censure) afin de garder leur herbe de stock (note du traducteur: aussi phonétiquement équivalent à \"fxxk\").",
+      "reference": "Selon l'article [de Baidu], le “Cheval de l'Herbe et de la Boue” vit dans le “désert Ma Le” [qui se prononce de la même façon que “la cha*te de ta mère”].  Cette créature se bat contre des “crabes de rivière” [homonyme d'harmonie, qui fait référence à la censure] afin de préserver ses “réserves d'herbe” [également homonyme de “n*quer”]."
+     }
+    ]
+   },
+   "fr": {
+    "flagged": 0,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.0013
+    ]
+   },
+   "both_models": 3,
+   "only_main": 2,
+   "only_second": 0,
+   "p_value": 0.5
+  },
+  "other_word_order": {
+   "sentences_checked": 2887,
+   "main": {
+    "flagged": 90,
+    "rate": 0.0312,
+    "interval": [
+     0.0254,
+     0.0382
+    ],
+    "examples": [
+     {
+      "id": 269972,
+      "found": [
+       0.21
+      ],
+      "en": "The mobile center will be fundamental to the management of security during the mega events by bringing together the most effective technology for rapid responses to incidents and threats.",
+      "output": "Le centre mobile sera fondamental pour la gestion de la sécurité lors des méga-événements en réunissant la technologie la plus efficace pour répondre rapidement aux incidents et aux menaces.",
+      "reference": "Chaque centre mobile réunissant le plus efficace en matière de technologie pour permettre une réponse rapide face à des incidents ou à des menaces sera un élément fondamental pour la gestion de la sécurité."
+     },
+     {
+      "id": 114864,
+      "found": [
+       0.17
+      ],
+      "en": "Every Zambian, regardless of party affiliation has a right to fair coverage, being the pay master of these dogs.",
+      "output": "Chaque Zambien, quelle que soit l'affiliation du parti, a droit à une couverture équitable, étant le maître de salaire de ces chiens.",
+      "reference": "Chaque Zambien, étant l'employeur de ces chiens de journalistes, a droit à des reportages équitables, indépendamment de son parti politique."
+     },
+     {
+      "id": 171222,
+      "found": [
+       0.36
+      ],
+      "en": "Africa Boyebi repost a report from the AFP on his blog that describes an uncontrolled weapons site [fr]:",
+      "output": "Africa Boyebi a publié un rapport de l'AFP sur son blog qui décrit un site d'armes non contrôlé [en]:",
+      "reference": "Africa Boyebi reprend sur son blog [fr] un rapport de l'AFP dans lequel on peut lire, décrivant un des sites découverts sans surveillance:"
+     },
+     {
+      "id": 9867,
+      "found": [
+       0.11
+      ],
+      "en": "At his most recent appeals hearing, according to Jean MacKenzie at IWPR, Kambakhsh was berated by his own judge:",
+      "output": "Lors de sa dernière audience d'appel, selon Jean MacKenzie, à l'IWPR, Kambakhsh a été condamné par son propre juge :",
+      "reference": "Lors des audiences de son procès en appel, Sayed Parwez Kambakhsh a été fustigé par le juge d'après Jean MacKenzie, de l'Institute for War and Peace Reporting :"
+     },
+     {
+      "id": 176530,
+      "found": [
+       0.43
+      ],
+      "en": "Unlike the authorities, social media users are reacting to empirical information about high levels of pollution in Skopje, the capital of Macedonia.",
+      "output": "Contrairement aux autorités, les utilisateurs des médias sociaux réagissent à des informations empiriques sur les niveaux élevés de pollution à Skopje, la capitale de la Macédoine.",
+      "reference": "[Liens en anglais ou macédonien] En Macédoine, à l'inverse des autorités, les réseaux sociaux réagissent à l'annonce officieuse de hauts niveaux de pollution dans la capitale Skopje."
+     },
+     {
+      "id": 62718,
+      "found": [
+       0.47
+      ],
+      "en": "Two-thirds of the students will be from Denmark and the rest from Africa.",
+      "output": "Les deux tiers des étudiants seront originaires du Danemark et le reste d'Afrique.",
+      "reference": "Deux tiers des étudiants sont danois, les autres viennent d'Afrique."
+     },
+     {
+      "id": 53091,
+      "found": [
+       0.4
+      ],
+      "en": "Iran: Videos of protests and vigils",
+      "output": "Iran: Vidéos de manifestations et de veillées",
+      "reference": "Iran : Manifestations et veillées en vidéos"
+     },
+     {
+      "id": 110895,
+      "found": [
+       0.43
+      ],
+      "en": "Later also came the reports of Greece's continuous military spending.",
+      "output": "Plus tard, les rapports sur les dépenses militaires continues de la Grèce sont également venus.",
+      "reference": "Puis sont aussi venues les informations sur les dépenses militaires ininterrompues de la Grèce [en anglais]."
+     }
+    ]
+   },
+   "second": {
+    "flagged": 75,
+    "rate": 0.026,
+    "interval": [
+     0.0208,
+     0.0324
+    ],
+    "examples": [
+     {
+      "id": 114864,
+      "found": [
+       0.11
+      ],
+      "en": "Every Zambian, regardless of party affiliation has a right to fair coverage, being the pay master of these dogs.",
+      "output": "Chaque Zambien, quelle que soit son affiliation à un parti a droit à une couverture équitable, étant le maître payeur de ces chiens.",
+      "reference": "Chaque Zambien, étant l'employeur de ces chiens de journalistes, a droit à des reportages équitables, indépendamment de son parti politique."
+     },
+     {
+      "id": 170175,
+      "found": [
+       -0.06
+      ],
+      "en": "But if research about diseases like Malaria continues to remain behind pay walls, Open Access proponents ask, what good is it?",
+      "output": "Mais si la recherche sur des maladies comme le paludisme continue de rester derrière les murs de paiement, les partisans du libre accès se demandent à quoi cela sert-il?",
+      "reference": "Néanmoins, les partisans de Open Access se demandent ce qu'on peux tirer de bon des recherches sur des maladies comme le paludisme si elles se cachent derrière des barrières financières."
+     },
+     {
+      "id": 319143,
+      "found": [
+       0.43
+      ],
+      "en": "Konstantin Zharinov, Chelyabinsk Zharinov, a member of the Democratic Choice opposition party and the author of two books on the history of terrorist and extremist organizations, shared a post with his VKontakte friends in March 2014.",
+      "output": "Konstantin Zharinov, Chelyabinsk Zharinov, membre du parti d’opposition Democratic Choice et auteur de deux livres sur l’histoire des organisations terroristes et extrémistes, a partagé un billet avec ses amis VKontakte en mars 2014.",
+      "reference": "Constantin Jarinov, Tchéliabinsk En mars 2014, C.  Jarinov, membre du parti d'opposition “Choix démocratique” et auteur de deux ouvrages sur l'histoire des groupes extrémistes et terroristes partage un post avec ses amis sur VKontakte."
+     },
+     {
+      "id": 83337,
+      "found": [
+       0.43
+      ],
+      "en": "It is posted on Facing South, the website of the Institute for Southern Studies.",
+      "output": "Il est publié sur le site Web de l'Institut d'études du Sud, Facing South.",
+      "reference": "Celui-ci est disponible en ligne sur Facing South, le site web de l'Institute for Southern Studies."
+     },
+     {
+      "id": 48374,
+      "found": [
+       0.47
+      ],
+      "en": "[…] A multi-ethnic Ukraine must exist, and its ideal should not be for stalemate, a platitudinous tolerance; Ukraine must seek a deep acceptance and respect for its diverse minority and indigenous groups.",
+      "output": "[...] Une Ukraine multiethnique doit exister, et son idéal ne doit pas être une impasse, une tolérance platitudinale ; l’Ukraine doit rechercher une acceptation et un respect profonds de ses minorités et de ses groupes autochtones divers.",
+      "reference": "[…] Il faut une Ukraine pluri-ethnique , c'est-à-dire, non pas un pays où règnerait une tolérance fade et sans avenir mais une Ukraine qui s'efforcerait d'accepter et de respecter sincèrement ses divers groupes et minorités ethniques."
+     },
+     {
+      "id": 211954,
+      "found": [
+       0.45
+      ],
+      "en": "Among the most common slogans were “Yes we can!”, “Yes, yes they do represent us!” and “This is our lineup!”, in reference to Spain's recent victory in the UEFA European Football Championship.",
+      "output": "Parmi les slogans les plus courants figuraient « Oui, nous pouvons ! », « Oui, ils nous représentent ! » et « C’est notre line-up ! », en référence à la récente victoire de l’Espagne au Championnat d’Europe de football de l’UEFA.",
+      "reference": "«Eux oui, ils nous représentent !»  «C'est ça notre Sélection !», en référence à la récente victoire de l'Espagne à l'Euro, font partie des slogans les plus entendus au cours de la manifestation."
+     },
+     {
+      "id": 325936,
+      "found": [
+       0.14
+      ],
+      "en": "Kenyan Lives Matter, African Students Say at Garissa Vigil in Beijing",
+      "output": "Les vies kényanes comptent, disent des étudiants africains à la veillée Garissa à Pékin",
+      "reference": "Des étudiants africains de Pékin organisent une veillée pour les victimes kényanes de Garissa"
+     },
+     {
+      "id": 114096,
+      "found": [
+       0.2
+      ],
+      "en": "The country's post-war rape stats are sky-high, and most of the victims are young girls.”",
+      "output": "Les statistiques du pays sur les viols d’après-guerre sont vertigineuses, et la plupart des victimes sont de jeunes filles. »",
+      "reference": "Depuis la fin de la guerre, les viols ont atteint des niveaux records dans le pays et la plupart des victimes sont des fillettes.”"
+     }
+    ]
+   },
+   "fr": {
+    "flagged": 0,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.0013
+    ]
+   },
+   "both_models": 57,
+   "only_main": 33,
+   "only_second": 18,
+   "p_value": 0.04887
+  },
+  "far_meaning": {
+   "sentences_checked": 2887,
+   "main": {
+    "flagged": 2,
+    "rate": 0.0007,
+    "interval": [
+     0.0002,
+     0.0025
+    ],
+    "examples": [
+     {
+      "id": 4199,
+      "found": [
+       0.5863
+      ],
+      "en": "-And why do people take drugs? -Lots of celebrities take drugs these days, wasn't Xie Dong busted at home just recently?",
+      "output": "- Et pourquoi les gens prennent de la drogue ?",
+      "reference": "-Et pourquoi les gens se droguent-ils? -Des tas de célébrités se droguent actuellement, est-ce que ce n'est pas Xie Dong qui a arrêté chez lui récemment?  Ils ont trouvé beaucoup de drogue."
+     },
+     {
+      "id": 213002,
+      "found": [
+       0.2053
+      ],
+      "en": "Commenter “أردني غترب” [Jordanian Expatriate] (June 25):",
+      "output": "Commenter ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
+      "reference": "Commentaire “أردني غترب” [Expatrié jordanien] (25 juin):"
+     }
+    ]
+   },
+   "second": {
+    "flagged": 0,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.0013
+    ],
+    "examples": []
+   },
+   "fr": {
+    "flagged": 0,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.0013
+    ]
+   },
+   "both_models": 0,
+   "only_main": 2,
+   "only_second": 0,
+   "p_value": 0.5
+  }
+ }
+}

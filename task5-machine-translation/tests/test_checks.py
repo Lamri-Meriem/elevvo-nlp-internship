@@ -71,3 +71,9 @@ def test_dropped_characters():
     assert "characters_dropped" not in found("See @maha in São Paulo", "Voir @maha à São Paulo")
     assert "characters_dropped" not in found("The city of Bogotá", "La ville de Bogota")
     assert "name_changed" not in found("Episode 1", "Épisode 1", "Episode 1")
+
+
+def test_groups_of_the_explanation():
+    from src.explain import RUNAWAY, SPECIAL
+    assert not SPECIAL.search("a plain sentence with i and é") and SPECIAL.search("são") and SPECIAL.search("@maha")
+    assert RUNAWAY.search("Horaires " + "00." * 14) and not RUNAWAY.search("Il est très, très content... vraiment !!!")

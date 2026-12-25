@@ -68,16 +68,19 @@ def scores(metrics):
 
 
 def checks(data):
-    order = sorted((k for k in CHECKS if data["checks"][k]["sentences_checked"]),
-                   key=lambda k: -max(data["checks"][k][s]["rate"] for s in ("main", "second")))
-    series = {s: [(100 * data["checks"][k][s]["rate"], *(100 * x for x in data["checks"][k][s]["interval"])) for k in order]
-              for s in ("main", "second", "fr")}
-    fig, ax = plt.subplots(figsize=(9, 7.4), layout="constrained")
-    rows_of_dots(ax, [f"{CHECKS[k]} ({data['checks'][k]['sentences_checked']:,})" for k in order], series, lambda v: f"{v:.1f}%")
-    ax.set_xlabel("Flagged, % of the sentences where the check applies (number in brackets)")
-    ax.margins(x=0.08)
-    title(ax, "Automatic checks: how often each one raises a flag")
-    ax.legend(loc="lower right", frameon=False)
+    """Two panels, because two problems of the second model would flatten everything else."""
+    big = ["handle_or_link_changed", "characters_dropped"]
+    small = sorted((k for k in CHECKS if k not in big and max(data["checks"][k][s]["rate"] for s in COLOR) >= 0.01),
+                   key=lambda k: -max(data["checks"][k][s]["rate"] for s in COLOR))
+    fig, axes = plt.subplots(2, 1, figsize=(9, 7), layout="constrained", height_ratios=[len(big), len(small)])
+    for ax, order, text in zip(axes, (big, small), ("Characters that the second model cannot write", "The other checks (another scale)")):
+        series = {s: [(100 * data["checks"][k][s]["rate"], *(100 * x for x in data["checks"][k][s]["interval"])) for k in order]
+                  for s in COLOR}
+        rows_of_dots(ax, [f"{CHECKS[k]} ({data['checks'][k]['sentences_checked']:,})" for k in order], series, lambda v: f"{v:.1f}%")
+        ax.margins(x=0.08)
+        title(ax, text)
+    axes[1].set_xlabel("Flagged, % of the sentences where the check applies (their number is in brackets)")
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside upper left", ncols=3, frameon=False)
     finish(fig, "checks.png")
 
 
@@ -112,7 +115,7 @@ def metric_limits(data):
     ax.set_xlim(0, 101)
     ax.grid(axis="x", color=GRID, linewidth=0.8)
     ax.set_xlabel("chrF of the single sentence (black line: median)")
-    title(ax, "The score of a sentence says little about its errors")
+    title(ax, "Sentences with a serious error can score as high as good ones")
     fig.legend(*ax.get_legend_handles_labels(), loc="outside lower left", ncols=2, frameon=False)
     finish(fig, "metric_limits.png")
 

@@ -1,0 +1,164 @@
+{
+ "note": "Made after the scores were seen. Same typography on both sides. 500 resamples.",
+ "groups": {
+  "source with @, # or a letter that only the main model can write": {
+   "sentences": 174,
+   "bleu": {
+    "main": 38.83,
+    "second": 34.1,
+    "second_minus_main": -4.73,
+    "interval": [
+     -6.7,
+     -2.8
+    ]
+   },
+   "chrf": {
+    "main": 62.33,
+    "second": 61.52,
+    "second_minus_main": -0.8,
+    "interval": [
+     -1.74,
+     0.18
+    ]
+   }
+  },
+  "all other sentences": {
+   "sentences": 2713,
+   "bleu": {
+    "main": 34.43,
+    "second": 37.34,
+    "second_minus_main": 2.91,
+    "interval": [
+     2.53,
+     3.3
+    ]
+   },
+   "chrf": {
+    "main": 60.88,
+    "second": 62.85,
+    "second_minus_main": 1.97,
+    "interval": [
+     1.62,
+     2.39
+    ]
+   }
+  },
+  "without the runaway outputs": {
+   "sentences": 2883,
+   "bleu": {
+    "main": 34.78,
+    "second": 37.12,
+    "second_minus_main": 2.34,
+    "interval": [
+     1.97,
+     2.73
+    ]
+   },
+   "chrf": {
+    "main": 61.17,
+    "second": 62.76,
+    "second_minus_main": 1.59,
+    "interval": [
+     1.36,
+     1.82
+    ]
+   }
+  }
+ },
+ "sentences_with_curly_apostrophe": {
+  "fr": 4,
+  "main": 0,
+  "second": 769
+ },
+ "sentences_with_straight_apostrophe": {
+  "fr": 1830,
+  "main": 1851,
+  "second": 968
+ },
+ "apostrophe_between_spaces": {
+  "fr": 0,
+  "main": 17,
+  "second": 3
+ },
+ "runaway_outputs": {
+  "main": {
+   "count": 4,
+   "interval": [
+    0.0005,
+    0.0036
+   ],
+   "ids": [
+    289465,
+    23527,
+    26230,
+    213002
+   ],
+   "longest_output": 3847
+  },
+  "second": {
+   "count": 0,
+   "interval": [
+    0.0,
+    0.0013
+   ],
+   "ids": [],
+   "longest_output": 517
+  }
+ },
+ "quotes_dropped": {
+  "sentences": 252,
+  "fr": 19,
+  "main": 195,
+  "second": 8
+ },
+ "language_tags": {
+  "sentences": 120,
+  "main": {
+   "kept": 87,
+   "became_another_language": 14,
+   "gone_or_rewritten": 19
+  },
+  "second": {
+   "kept": 46,
+   "became_another_language": 1,
+   "gone_or_rewritten": 73
+  }
+ },
+ "french_capital_that_second_cannot_write": {
+  "fr": 6,
+  "main": 5,
+  "second": 0
+ },
+ "second_when_main_writes_such_a_capital": [
+  {
+   "id": 8293,
+   "main": "Ça",
+   "second_starts": "Cela ne résoudra pas le problème en jeta"
+  },
+  {
+   "id": 283556,
+   "main": "Ça",
+   "second_starts": "a fait partie du processus."
+  },
+  {
+   "id": 161116,
+   "main": "Être",
+   "second_starts": "tre enseignant présente un avantage pour"
+  },
+  {
+   "id": 197776,
+   "main": "Être",
+   "second_starts": "tre avec tant de gens que je respecte, e"
+  },
+  {
+   "id": 17235,
+   "main": "Ça",
+   "second_starts": "Cela ressemblait plus à une cour qu'à un"
+  }
+ ],
+ "mean_words": {
+  "fr": 22.08,
+  "main": 21.81,
+  "second": 21.96
+ }
+}

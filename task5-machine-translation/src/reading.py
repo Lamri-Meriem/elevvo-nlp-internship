@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 
 from src.data import CREDIT, RESULTS, ROOT, load_config, read_json, write_json
+from src.errors import sign_test
 from src.metrics import Scorer, same_typography, wilson
 
 TYPES = ("name", "negation", "terminology", "word_order", "meaning", "omission", "grammar", "untranslated")
@@ -88,10 +89,23 @@ def count():
             for p in {e["pattern"] for e in t[m]["errors"]}:
                 groups[p].append(t["id"])
         patterns[m] = {p: ids for p, ids in sorted(groups.items(), key=lambda x: -len(x[1]))}
+    def paired(test):
+        a, b = ([test(t[m]["errors"]) for t in texts] for m in ("main", "second"))
+        only = sum(x and not y for x, y in zip(a, b)), sum(y and not x for x, y in zip(a, b))
+        return {"only_main": only[0], "only_second": only[1], "p_value": round(sign_test(*only), 4)}
+
+    differences = {"any error": paired(bool), "serious error": paired(lambda e: any(x["severity"] == "major" for x in e))}
+    differences |= {k: paired(lambda e, k=k: any(x["type"] == k for x in e)) for k in TYPES}
+    level = lambda e: "serious" if any(x["severity"] == "major" for x in e) else "small" if e else "none"
+    by_level = {m: {name: {"texts": len(v), "chrf_median": round(float(np.median(v)), 1), "chrf_min_max": [min(v), max(v)]}
+                    for name in ("none", "small", "serious")
+                    if (v := [t[m]["chrf"] for t in texts if level(t[m]["errors"]) == name])} for m in ("main", "second")}
     write_json(RESULTS / "reading.json", {
         "credit": CREDIT, "note": "A first reading, made during an unattended run and not checked by hand. "
         "The reader did not know which model wrote which text.", "texts": len(texts), "summary": summary, "patterns": patterns,
+        "differences": differences, "chrf_by_level": by_level,
         "reference_remarks": dict(Counter(t["reference_remark"] for t in texts if t["reference_remark"])), "rows": texts})
+    print(differences, by_level, sep="\n")
     for m in summary:
         print(m, {k: v for k, v in summary[m].items() if k != "by_type"}, {k: v["texts"] for k, v in summary[m]["by_type"].items()})
         print("  ", {p: len(i) for p, i in patterns[m].items()})

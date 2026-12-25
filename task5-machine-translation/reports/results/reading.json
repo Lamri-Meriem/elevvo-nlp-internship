@@ -1,0 +1,2983 @@
+{
+ "credit": "Sentences from Parallel Global Voices (English-French), made by the NLP group of ILSP from Global Voices (https://globalvoices.org), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+ "note": "A first reading, made during an unattended run and not checked by hand. The reader did not know which model wrote which text.",
+ "texts": 100,
+ "summary": {
+  "main": {
+   "texts_with_an_error": 57,
+   "interval": [
+    0.4722,
+    0.6627
+   ],
+   "texts_with_a_major_error": 25,
+   "major_interval": [
+    0.1755,
+    0.343
+   ],
+   "by_type": {
+    "name": {
+     "texts": 7,
+     "interval": [
+      0.0343,
+      0.1375
+     ],
+     "major": 5
+    },
+    "negation": {
+     "texts": 1,
+     "interval": [
+      0.0018,
+      0.0545
+     ],
+     "major": 0
+    },
+    "terminology": {
+     "texts": 8,
+     "interval": [
+      0.0411,
+      0.15
+     ],
+     "major": 1
+    },
+    "word_order": {
+     "texts": 4,
+     "interval": [
+      0.0157,
+      0.0984
+     ],
+     "major": 3
+    },
+    "meaning": {
+     "texts": 27,
+     "interval": [
+      0.1927,
+      0.3643
+     ],
+     "major": 14
+    },
+    "omission": {
+     "texts": 12,
+     "interval": [
+      0.07,
+      0.1981
+     ],
+     "major": 1
+    },
+    "grammar": {
+     "texts": 7,
+     "interval": [
+      0.0343,
+      0.1375
+     ],
+     "major": 1
+    },
+    "untranslated": {
+     "texts": 4,
+     "interval": [
+      0.0157,
+      0.0984
+     ],
+     "major": 2
+    }
+   }
+  },
+  "second": {
+   "texts_with_an_error": 48,
+   "interval": [
+    0.3846,
+    0.5768
+   ],
+   "texts_with_a_major_error": 21,
+   "major_interval": [
+    0.1417,
+    0.2998
+   ],
+   "by_type": {
+    "name": {
+     "texts": 14,
+     "interval": [
+      0.0853,
+      0.2214
+     ],
+     "major": 10
+    },
+    "negation": {
+     "texts": 0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "major": 0
+    },
+    "terminology": {
+     "texts": 7,
+     "interval": [
+      0.0343,
+      0.1375
+     ],
+     "major": 1
+    },
+    "word_order": {
+     "texts": 1,
+     "interval": [
+      0.0018,
+      0.0545
+     ],
+     "major": 0
+    },
+    "meaning": {
+     "texts": 17,
+     "interval": [
+      0.1089,
+      0.2555
+     ],
+     "major": 8
+    },
+    "omission": {
+     "texts": 8,
+     "interval": [
+      0.0411,
+      0.15
+     ],
+     "major": 1
+    },
+    "grammar": {
+     "texts": 6,
+     "interval": [
+      0.0278,
+      0.1248
+     ],
+     "major": 1
+    },
+    "untranslated": {
+     "texts": 3,
+     "interval": [
+      0.0103,
+      0.0845
+     ],
+     "major": 1
+    }
+   }
+  }
+ },
+ "patterns": {
+  "main": {
+   "word for word": [
+    209055,
+    269228,
+    256840,
+    324602,
+    226741,
+    215068,
+    62434,
+    96443,
+    174360,
+    192334,
+    320750,
+    37014
+   ],
+   "wrong sense of a word": [
+    179797,
+    57206,
+    75260,
+    2593,
+    187213,
+    260259,
+    79122,
+    86053,
+    178683
+   ],
+   "quotes or brackets dropped": [
+    279396,
+    247472,
+    291571,
+    219193,
+    236121,
+    169025,
+    70791
+   ],
+   "sentence structure lost": [
+    281521,
+    2593,
+    37367,
+    219193,
+    126944,
+    134167,
+    156051
+   ],
+   "agreement or small grammar": [
+    190085,
+    316124,
+    62434,
+    25310,
+    294596,
+    176947
+   ],
+   "fixed term missed": [
+    216192,
+    281521,
+    175315,
+    61365,
+    174360
+   ],
+   "English word left": [
+    211954,
+    333802,
+    289100,
+    156051
+   ],
+   "title translated": [
+    71330,
+    62434,
+    266831
+   ],
+   "word or phrase dropped": [
+    42479,
+    141369,
+    156051
+   ],
+   "name half translated": [
+    86939,
+    298636
+   ],
+   "same word twice": [
+    30616,
+    324602
+   ],
+   "false friend": [
+    279396,
+    134167
+   ],
+   "wrong word": [
+    279396,
+    324602
+   ],
+   "attached to the wrong noun": [
+    291571,
+    199498
+   ],
+   "name changed": [
+    332138,
+    175117
+   ],
+   "noun group in English order": [
+    300883,
+    260259
+   ],
+   "near-negation lost": [
+    230758
+   ],
+   "clause or sentence dropped": [
+    190085
+   ],
+   "language tag dropped or changed": [
+    287163
+   ]
+  },
+  "second": {
+   "word for word": [
+    209055,
+    269228,
+    281521,
+    215068,
+    96443,
+    192334,
+    156051
+   ],
+   "wrong sense of a word": [
+    179797,
+    2593,
+    187213,
+    25310,
+    260259,
+    86053,
+    178683
+   ],
+   "characters dropped": [
+    71330,
+    75260,
+    332138,
+    187213,
+    198989,
+    70791
+   ],
+   "agreement or small grammar": [
+    249447,
+    316124,
+    291571,
+    294596,
+    176947
+   ],
+   "@ or # dropped": [
+    269228,
+    332138,
+    37367,
+    192334,
+    252252
+   ],
+   "fixed term missed": [
+    96991,
+    216192,
+    175315,
+    174360
+   ],
+   "language tag dropped or changed": [
+    247472,
+    287163,
+    199498,
+    201013
+   ],
+   "sentence structure lost": [
+    37367,
+    126944,
+    236121,
+    252252
+   ],
+   "English word left": [
+    209055,
+    211954,
+    333802
+   ],
+   "word or phrase dropped": [
+    300883,
+    141369,
+    129743
+   ],
+   "name changed": [
+    191887,
+    176947,
+    175117
+   ],
+   "same word twice": [
+    30616,
+    324602
+   ],
+   "wrong word": [
+    324602,
+    156051
+   ],
+   "clause or sentence dropped": [
+    190085
+   ],
+   "noun group in English order": [
+    199498
+   ],
+   "title translated": [
+    62434
+   ],
+   "false friend": [
+    134167
+   ]
+  }
+ },
+ "differences": {
+  "any error": {
+   "only_main": 16,
+   "only_second": 7,
+   "p_value": 0.0931
+  },
+  "serious error": {
+   "only_main": 11,
+   "only_second": 7,
+   "p_value": 0.4807
+  },
+  "name": {
+   "only_main": 3,
+   "only_second": 10,
+   "p_value": 0.0923
+  },
+  "negation": {
+   "only_main": 1,
+   "only_second": 0,
+   "p_value": 1.0
+  },
+  "terminology": {
+   "only_main": 2,
+   "only_second": 1,
+   "p_value": 1.0
+  },
+  "word_order": {
+   "only_main": 3,
+   "only_second": 0,
+   "p_value": 0.25
+  },
+  "meaning": {
+   "only_main": 12,
+   "only_second": 2,
+   "p_value": 0.0129
+  },
+  "omission": {
+   "only_main": 8,
+   "only_second": 4,
+   "p_value": 0.3877
+  },
+  "grammar": {
+   "only_main": 4,
+   "only_second": 3,
+   "p_value": 1.0
+  },
+  "untranslated": {
+   "only_main": 2,
+   "only_second": 1,
+   "p_value": 1.0
+  }
+ },
+ "chrf_by_level": {
+  "main": {
+   "none": {
+    "texts": 43,
+    "chrf_median": 68.1,
+    "chrf_min_max": [
+     42.3,
+     100.0
+    ]
+   },
+   "small": {
+    "texts": 32,
+    "chrf_median": 61.6,
+    "chrf_min_max": [
+     17.6,
+     90.4
+    ]
+   },
+   "serious": {
+    "texts": 25,
+    "chrf_median": 54.9,
+    "chrf_min_max": [
+     38.6,
+     90.7
+    ]
+   }
+  },
+  "second": {
+   "none": {
+    "texts": 52,
+    "chrf_median": 66.3,
+    "chrf_min_max": [
+     19.7,
+     94.1
+    ]
+   },
+   "small": {
+    "texts": 27,
+    "chrf_median": 57.9,
+    "chrf_min_max": [
+     23.1,
+     90.4
+    ]
+   },
+   "serious": {
+    "texts": 21,
+    "chrf_median": 58.3,
+    "chrf_min_max": [
+     41.8,
+     86.1
+    ]
+   }
+  }
+ },
+ "reference_remarks": {
+  "adds or drops content": 8,
+  "other content": 3,
+  "wrong": 1
+ },
+ "rows": [
+  {
+   "id": 230758,
+   "en": "I hardly see any gathering or rally protest in streets for these killing.",
+   "reference": "Je ne vois pratiquement aucun rassemblement ou manifestation dans les rues pour ces tueries.",
+   "reference_remark": "",
+   "main": {
+    "output": "Je ne vois pas de rassemblement ou de manifestation dans les rues pour ces meurtres.",
+    "chrf": 67.4,
+    "errors": [
+     {
+      "type": "negation",
+      "severity": "minor",
+      "pattern": "near-negation lost",
+      "words": "hardly any -> pas de"
+     }
+    ]
+   },
+   "second": {
+    "output": "Je ne vois presque aucun rassemblement ou manifestation dans les rues pour ces meurtres.",
+    "chrf": 78.0,
+    "errors": []
+   }
+  },
+  {
+   "id": 190085,
+   "en": "Marie Colvin and Rémi Olchik were killed last week, when the makeshift media centre they were at in Baba Amr, in Homs, Syria, was attacked.  Both were journalists on a mission.",
+   "reference": "[Liens en français ou en anglais] Marie Colvin et Rémi Olchik ont été tués la semaine dernière, pendant l'attaque du centre médiatique de fortune où ils se trouvaient, dans le quartier Baba Amr, à Homs en Syrie.",
+   "reference_remark": "adds or drops content",
+   "main": {
+    "output": "Marie Colvin et Rémi Olchik ont été tués la semaine dernière, lorsque le centre de presse de fortune qu'ils étaient à Baba Amr, à Homs, en Syrie, a été attaqué.",
+    "chrf": 53.3,
+    "errors": [
+     {
+      "type": "omission",
+      "severity": "major",
+      "pattern": "clause or sentence dropped",
+      "words": "Both were journalists on a mission"
+     },
+     {
+      "type": "grammar",
+      "severity": "minor",
+      "pattern": "agreement or small grammar",
+      "words": "le centre qu'ils étaient"
+     }
+    ]
+   },
+   "second": {
+    "output": "Marie Colvin et Rémi Olchik ont été tués la semaine dernière, alors qu’ils se trouvaient dans le centre de presse de fortune de Baba Amr, à Homs, en Syrie, où ils étaient tous deux journalistes en mission.",
+    "chrf": 59.5,
+    "errors": [
+     {
+      "type": "omission",
+      "severity": "major",
+      "pattern": "clause or sentence dropped",
+      "words": "the centre was attacked is gone"
+     }
+    ]
+   }
+  },
+  {
+   "id": 86939,
+   "en": "The ruling party “United Russia” has won in most of those elections.",
+   "reference": "Le parti au pouvoir “Russie Unie” a remporté la plupart de ces élections.",
+   "reference_remark": "",
+   "main": {
+    "output": "Le parti au pouvoir \"Russia Unie\" a remporté la plupart de ces élections.",
+    "chrf": 82.1,
+    "errors": [
+     {
+      "type": "name",
+      "severity": "minor",
+      "pattern": "name half translated",
+      "words": "Russia Unie"
+     }
+    ]
+   },
+   "second": {
+    "output": "Le parti au pouvoir « Russie unie » a remporté la plupart de ces élections.",
+    "chrf": 82.7,
+    "errors": []
+   }
+  },
+  {
+   "id": 249447,
+   "en": "A great Iroko has fallen",
+   "reference": "Un grand Iroko est tombé",
+   "reference_remark": "",
+   "main": {
+    "output": "Un grand Iroko est tombé",
+    "chrf": 100.0,
+    "errors": []
+   },
+   "second": {
+    "output": "Une grande Iroko est tombée",
+    "chrf": 73.1,
+    "errors": [
+     {
+      "type": "grammar",
+      "severity": "minor",
+      "pattern": "agreement or small grammar",
+      "words": "Une grande Iroko est tombée"
+     }
+    ]
+   }
+  },
+  {
+   "id": 151059,
+   "en": "Today, Egyptians are remembering the anniversary of one of the main reasons for their revolution. On Twitter, Egyptians shared their feelings on the occasion.",
+   "reference": "En ce jour, les Égyptiens se sont souvenus de l'anniversaire de la mort d'un de ceux par qui la révolution est arrivée.",
+   "reference_remark": "other content",
+   "main": {
+    "output": "Aujourd'hui, les Egyptiens se souviennent de l'anniversaire de l'une des principales raisons de leur révolution. Sur Twitter, les Egyptiens ont partagé leurs sentiments à l'occasion.",
+    "chrf": 47.0,
+    "errors": []
+   },
+   "second": {
+    "output": "Aujourd’hui, les Egyptiens se souviennent de l’anniversaire de l’une des principales raisons de leur révolution. Sur Twitter, les Egyptiens ont partagé leurs sentiments à cette occasion.",
+    "chrf": 43.5,
+    "errors": []
+   }
+  },
+  {
+   "id": 30616,
+   "en": "If anything, they only remind Gazans of the callous and ruthless nature of the Israeli regime and the utter and complete disregard it has had for the fate of the Palestinians.",
+   "reference": "Mais dans les faits, ils rappellent seulement aux habitants de Gaza la nature dure et impitoyable du régime israélien et l'indifférence absolue qu'il a pour le destin des Palestiniens.",
+   "reference_remark": "",
+   "main": {
+    "output": "Ils ne font que rappeler aux Gazaouis le caractère impitoyable et impitoyable du régime israélien et le mépris total qu'il a eu pour le sort des Palestiniens.",
+    "chrf": 46.1,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "same word twice",
+      "words": "impitoyable et impitoyable"
+     }
+    ]
+   },
+   "second": {
+    "output": "Au contraire, ils ne font que rappeler aux Gazaouis la nature impitoyable et impitoyable du régime israélien et le mépris total et total qu’il a eu pour le sort des Palestiniens.",
+    "chrf": 48.5,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "same word twice",
+      "words": "impitoyable et impitoyable, total et total"
+     }
+    ]
+   }
+  },
+  {
+   "id": 128170,
+   "en": "However, it is unlikely that the statement can restore Edelman's credibility among Chinese netiznes as the result is so far away from ordinary Chinese people's common sense.",
+   "reference": "Pourtant, il paraît improbable que cette déclaration puisse redorer le blason d'Edelman auprès des internautes chinois tant le résultat est à des années lumières du bon sens du peuple chinois.",
+   "reference_remark": "",
+   "main": {
+    "output": "Cependant, il est peu probable que la déclaration puisse restaurer la crédibilité d'Edelman parmi les internautes chinois, car le résultat est si loin du bon sens du peuple chinois ordinaire.",
+    "chrf": 60.2,
+    "errors": []
+   },
+   "second": {
+    "output": "Cependant, il est peu probable que la déclaration puisse restaurer la crédibilité d'Edelman parmi les internautes chinois, car le résultat est si éloigné du bon sens du peuple chinois ordinaire.",
+    "chrf": 60.1,
+    "errors": []
+   }
+  },
+  {
+   "id": 325154,
+   "en": "Her intention was not to smuggle heroin into Indonesia.",
+   "reference": "Son intention n'était pas de faire passer de l'héroïne en Indonésie.",
+   "reference_remark": "",
+   "main": {
+    "output": "Son intention n'était pas de faire entrer de l'héroïne en Indonésie.",
+    "chrf": 88.2,
+    "errors": []
+   },
+   "second": {
+    "output": "Son intention n’était pas de faire passer de l’héroïne en contrebande en Indonésie.",
+    "chrf": 82.4,
+    "errors": []
+   }
+  },
+  {
+   "id": 209055,
+   "en": "A common ex-pat would be thrown in jail for years for that kind of public behavior.",
+   "reference": "Un expatrié normal serait jeté en prison pour plusieurs années pour avoir tenu ce genre de comportement en public.",
+   "reference_remark": "",
+   "main": {
+    "output": "Un expatrié commun serait jeté en prison pendant des années pour ce genre de comportement public.",
+    "chrf": 63.0,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "word for word",
+      "words": "common -> commun"
+     }
+    ]
+   },
+   "second": {
+    "output": "Un ex-pat commun serait jeté en prison pendant des années pour ce genre de comportement public.",
+    "chrf": 57.9,
+    "errors": [
+     {
+      "type": "untranslated",
+      "severity": "minor",
+      "pattern": "English word left",
+      "words": "ex-pat"
+     },
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "word for word",
+      "words": "common -> commun"
+     }
+    ]
+   }
+  },
+  {
+   "id": 340995,
+   "en": "On top of this, there is a danger that the most developed western nations will take in the most educated migrants, while the rest of the member states will have to take in masses of unskilled people.”",
+   "reference": "Pour couronner le tout, il y a un risque que les pays occidentaux les plus développés accueillent les migrants les plus éduqués, tandis que les autres Etats membres devront accueillir une masse de personnes sans qualifications”.",
+   "reference_remark": "",
+   "main": {
+    "output": "En outre, les pays occidentaux les plus développés risquent d'accueillir les migrants les plus instruits, tandis que les autres États membres devront accueillir des masses de personnes non qualifiées.",
+    "chrf": 65.5,
+    "errors": []
+   },
+   "second": {
+    "output": "En plus de cela, il y a un danger que les pays occidentaux les plus développés accueillent les migrants les plus instruits, tandis que le reste des États membres devra accueillir des masses de personnes non qualifiées.",
+    "chrf": 65.2,
+    "errors": []
+   }
+  },
+  {
+   "id": 185397,
+   "en": "Tsholo describes what people see when looking at the poster:",
+   "reference": "Tsholo décrit ce que voient les gens en regardant l'affiche :",
+   "reference_remark": "",
+   "main": {
+    "output": "Tsholo décrit ce que les gens voient en regardant l'affiche :",
+    "chrf": 84.1,
+    "errors": []
+   },
+   "second": {
+    "output": "Tsholo décrit ce que les gens voient en regardant l'affiche :",
+    "chrf": 84.1,
+    "errors": []
+   }
+  },
+  {
+   "id": 179797,
+   "en": "On the Colombian forum of Skyscrapercity where they discuss transportation infrastructure, transmillen3mundista already transcribed the lyrics, which describe the experience of getting into a full Transmilenio.",
+   "reference": "Sur le forum colombien Skyscrapercity où les gens discutent de l'infrastructure du transport, le blogueur transmillen3mundista a transcrit les paroles de la chanson, ces dernières décrivent parfaitementl'expérience de monter dans le Transmilenio.",
+   "reference_remark": "",
+   "main": {
+    "output": "Sur le forum colombien de Skyscrapercity où ils discutent des infrastructures de transport, transmillen3mundista a déjà transcrit les paroles, qui décrivent l'expérience d'entrer dans un Transmilenio complet.",
+    "chrf": 64.3,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "wrong sense of a word",
+      "words": "full -> complet"
+     }
+    ]
+   },
+   "second": {
+    "output": "Sur le forum colombien de Skyscrapercity où ils discutent des infrastructures de transport, transmillen3mundista a déjà transcrit les paroles, qui décrivent l'expérience d'entrer dans un Transmilenio complet.",
+    "chrf": 64.3,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "wrong sense of a word",
+      "words": "full -> complet"
+     }
+    ]
+   }
+  },
+  {
+   "id": 96991,
+   "en": "These armed police were all just 17-18 year old boys, far younger than these K-fans.",
+   "reference": "Les policiers militaires devaient avoir 17 ou 18 ans, ils étaient beaucoup plus jeunes que les K-fans.",
+   "reference_remark": "",
+   "main": {
+    "output": "Ces policiers armés n'étaient que des garçons de 17-18 ans, bien plus jeunes que ces K-fans.",
+    "chrf": 46.4,
+    "errors": []
+   },
+   "second": {
+    "output": "Ces policiers armés n’étaient tous que des garçons de 17 à 18 ans, beaucoup plus jeunes que ces fans de K.",
+    "chrf": 49.4,
+    "errors": [
+     {
+      "type": "terminology",
+      "severity": "minor",
+      "pattern": "fixed term missed",
+      "words": "K-fans -> fans de K"
+     }
+    ]
+   }
+  },
+  {
+   "id": 277307,
+   "en": "There were strong reactions on Twitter to the Supreme Court decision.",
+   "reference": "Les réactions sur Twitter face à la décision de la cour suprême sont très virulentes.",
+   "reference_remark": "",
+   "main": {
+    "output": "La décision de la Cour suprême a suscité de vives réactions sur Twitter.",
+    "chrf": 57.8,
+    "errors": []
+   },
+   "second": {
+    "output": "Il y a eu de vives réactions sur Twitter à la décision de la Cour suprême.",
+    "chrf": 60.3,
+    "errors": []
+   }
+  },
+  {
+   "id": 71330,
+   "en": "Yoaní has written (es) about the incident on Generación Y, her blog, and English-language blogs like Babalú Blog, Repeating Islands and Uncommon Sense are following the story.",
+   "reference": "Yoaní a raconté (en espagnol) l'incident sur son blog Generación Y.  Des blogs en anglais comme Babalú Blog, Repeating Islands et Uncommon Sense suivent les derniers développements.",
+   "reference_remark": "",
+   "main": {
+    "output": "Yoaní a écrit (es) sur l'incident sur Generación Y, son blog, et des blogs de langue anglaise comme Babalú Blog, les îles répétitives et le sens peu commun suivent l'histoire.",
+    "chrf": 46.4,
+    "errors": [
+     {
+      "type": "name",
+      "severity": "major",
+      "pattern": "title translated",
+      "words": "Repeating Islands -> les îles répétitives, Uncommon Sense -> le sens peu commun"
+     }
+    ]
+   },
+   "second": {
+    "output": "Yoan a écrit (es) sur l’incident sur Generacin Y, son blog, et des blogs de langue anglaise comme Babal Blog, Repeating Islands et Uncommon Sense suivent l’histoire.",
+    "chrf": 57.0,
+    "errors": [
+     {
+      "type": "name",
+      "severity": "major",
+      "pattern": "characters dropped",
+      "words": "Yoan, Generacin, Babal"
+     }
+    ]
+   }
+  },
+  {
+   "id": 118115,
+   "en": "Witnesses and party leaders said advanced votes would come in whenever a USDP candidate seemed in danger of losing.",
+   "reference": "Des témoins et des dirigeants des partis pour la démocratie disent que des résultats anticipés ont été donnés chaque fois qu'un candidat de l'USDP était exposé à une défaite.",
+   "reference_remark": "",
+   "main": {
+    "output": "Des témoins et des dirigeants du parti ont dit que les votes par anticipation arriveraient chaque fois qu'un candidat de l'USDP semblait en danger de perdre.",
+    "chrf": 52.4,
+    "errors": []
+   },
+   "second": {
+    "output": "Des témoins et des chefs de parti ont déclaré que des votes anticipés interviendraient chaque fois qu'un candidat de l'USDP semblait en danger de perdre.",
+    "chrf": 48.2,
+    "errors": []
+   }
+  },
+  {
+   "id": 279396,
+   "en": "Even the report's authors confess that the subject is quite “heterogeneous,” making it difficult to determine “unambiguous criteria” for identifying offending material.",
+   "reference": "Même les auteurs du rapport admettent que le sujet est plutôt “hétérogène”, rendant difficile la détermination de “critères sans ambiguïté” pour identifier le contenu ‘offensant'.",
+   "reference_remark": "",
+   "main": {
+    "output": "Même les auteurs du rapport avouent que le sujet est assez hétérogène, ce qui rend difficile de déterminer des critères non ambitieux pour identifier le matériel offensif.",
+    "chrf": 56.9,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "wrong word",
+      "words": "unambiguous -> non ambitieux"
+     },
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "false friend",
+      "words": "offending -> offensif"
+     },
+     {
+      "type": "omission",
+      "severity": "minor",
+      "pattern": "quotes or brackets dropped",
+      "words": "quotes"
+     }
+    ]
+   },
+   "second": {
+    "output": "Même les auteurs du rapport admettent que le sujet est assez « hétérogène », ce qui rend difficile la détermination de « critères non ambigus » pour identifier le matériel incriminé.",
+    "chrf": 66.6,
+    "errors": []
+   }
+  },
+  {
+   "id": 325861,
+   "en": "Lamine Fall says he enjoyed some aspects of the film, but remains critical of others:",
+   "reference": "Lamine Fall avoue avoir apprécié certains aspects du film, mais reste critique sur d'autres:",
+   "reference_remark": "",
+   "main": {
+    "output": "Lamine Fall dit qu'il a apprécié certains aspects du film, mais reste critique envers d'autres :",
+    "chrf": 77.6,
+    "errors": []
+   },
+   "second": {
+    "output": "Lamine Fall dit qu'il a apprécié certains aspects du film, mais reste critique envers d'autres:",
+    "chrf": 77.6,
+    "errors": []
+   }
+  },
+  {
+   "id": 216192,
+   "en": "To support this hypothesis, citing a source in Cameroon, the Associated Press recalled that, according to the IMF (International Monetary Fund), Cameroon is a country where many people live on less than 700 Central African Francs per day.",
+   "reference": "Citant une source camerounaise, l'agence Associated Press (AP) pour appuyer cette hypothèse a rappelé que le Cameroun selon les données du FMI (Fonds Monétaire International), est un pays où de nombreuses personnes vivent avec moins de 700 FCFA par jour.",
+   "reference_remark": "",
+   "main": {
+    "output": "Pour étayer cette hypothèse, citant une source au Cameroun, l'Associated Press a rappelé que, selon le FMI (Fonds monétaire international), le Cameroun est un pays où de nombreuses personnes vivent avec moins de 700 francs centrafricains par jour.",
+    "chrf": 70.0,
+    "errors": [
+     {
+      "type": "terminology",
+      "severity": "minor",
+      "pattern": "fixed term missed",
+      "words": "Central African Francs -> francs centrafricains"
+     }
+    ]
+   },
+   "second": {
+    "output": "Pour étayer cette hypothèse, citant une source au Cameroun, l’Associated Press a rappelé que, selon le FMI (Fonds monétaire international), le Cameroun est un pays où beaucoup de gens vivent avec moins de 700 francs centrafricains par jour.",
+    "chrf": 61.2,
+    "errors": [
+     {
+      "type": "terminology",
+      "severity": "minor",
+      "pattern": "fixed term missed",
+      "words": "Central African Francs -> francs centrafricains"
+     }
+    ]
+   }
+  },
+  {
+   "id": 269228,
+   "en": "@Mavric_xia Pak army can't fight with Blocuch nationalists how they fights against islamist.",
+   "reference": "Moin Warraich (@moinwarraich) a écrit sur la page de Xia que l'armée pakistanaise est impuissante à combattre les talibans :",
+   "reference_remark": "other content",
+   "main": {
+    "output": "@Mavric_xia L'armée Pak ne peut pas combattre avec les nationalistes Blocuch comment ils combattent contre les islamistes.",
+    "chrf": 25.3,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "word for word",
+      "words": "how they fights -> comment ils combattent"
+     }
+    ]
+   },
+   "second": {
+    "output": "Mavric_xia L'armée Pak ne peut pas se battre avec les nationalistes Blocuch comment ils se battent contre l'islamiste.",
+    "chrf": 23.1,
+    "errors": [
+     {
+      "type": "name",
+      "severity": "minor",
+      "pattern": "@ or # dropped",
+      "words": "@Mavric_xia"
+     },
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "word for word",
+      "words": "how they fights -> comment ils se battent"
+     }
+    ]
+   }
+  },
+  {
+   "id": 57722,
+   "en": "Events since the election have really started to eliminate the walls between Iranians inside and outside the country.",
+   "reference": "Les événements qui ont suivi l'élection ont réellement commencé à faire tomber les murs séparant les Iraniens à l'intérieur et à l'extérieur du pays.",
+   "reference_remark": "",
+   "main": {
+    "output": "Les événements survenus depuis les élections ont vraiment commencé à éliminer les murs entre les Iraniens à l'intérieur et à l'extérieur du pays.",
+    "chrf": 66.1,
+    "errors": []
+   },
+   "second": {
+    "output": "Les événements depuis les élections ont vraiment commencé à éliminer les murs entre les Iraniens à l’intérieur et à l’extérieur du pays.",
+    "chrf": 60.7,
+    "errors": []
+   }
+  },
+  {
+   "id": 321192,
+   "en": "Fanja Aina, a Weselfie2015 selfie participant, shows her support on Instagram:",
+   "reference": "Fanja Aina sur Instagram #Weselfie2015 Andry sur Facebook:",
+   "reference_remark": "other content",
+   "main": {
+    "output": "Fanja Aina, une participante de Weselfie2015, montre son soutien sur Instagram :",
+    "chrf": 52.3,
+    "errors": []
+   },
+   "second": {
+    "output": "Fanja Aina, une participante au selfie de Weselfie2015, montre son soutien sur Instagram:",
+    "chrf": 50.8,
+    "errors": []
+   }
+  },
+  {
+   "id": 99332,
+   "en": "This has intensified with the deaths of five soldiers in the last couple of weeks.",
+   "reference": "La mort de cinq soldats ces deux dernières semaines n'a fait qu'amplifier la tendance [les liens sont en anglais].",
+   "reference_remark": "",
+   "main": {
+    "output": "Cela s'est intensifié avec la mort de cinq soldats au cours des deux dernières semaines.",
+    "chrf": 48.2,
+    "errors": []
+   },
+   "second": {
+    "output": "Cela s’est intensifié avec la mort de cinq soldats au cours des deux dernières semaines.",
+    "chrf": 48.0,
+    "errors": []
+   }
+  },
+  {
+   "id": 256840,
+   "en": "However, between two lightning raid operations, counterfeit medicines have started to proliferate again on the net.",
+   "reference": "Pourtant, entre deux opérations coup de poing, les médicaments contrefaits se remettent à pulluler sur le net.",
+   "reference_remark": "",
+   "main": {
+    "output": "Cependant, entre deux opérations de foudre, les médicaments contrefaits ont commencé à proliférer à nouveau sur le net.",
+    "chrf": 60.6,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "word for word",
+      "words": "lightning raid -> opérations de foudre"
+     }
+    ]
+   },
+   "second": {
+    "output": "Cependant, entre deux opérations éclair, les médicaments contrefaits ont recommencé à proliférer sur le net.",
+    "chrf": 62.3,
+    "errors": []
+   }
+  },
+  {
+   "id": 38518,
+   "en": "For many, this amount is exorbitant especially for a country like Costa Rica where there are many limitations on the funds available for public investment.",
+   "reference": "Pour beaucoup, cette somme est énorme, particulièrement pour un pays tel que le Costa Rica, où les limitations des fonds disponibles pour l'investissement du secteur public sont nombreuses.",
+   "reference_remark": "",
+   "main": {
+    "output": "Pour beaucoup, ce montant est exorbitant surtout pour un pays comme le Costa Rica où les fonds disponibles pour l'investissement public sont très limités.",
+    "chrf": 58.2,
+    "errors": []
+   },
+   "second": {
+    "output": "Pour beaucoup, ce montant est exorbitant surtout pour un pays comme le Costa Rica où il y a beaucoup de limitations sur les fonds disponibles pour l’investissement public.",
+    "chrf": 55.5,
+    "errors": []
+   }
+  },
+  {
+   "id": 247472,
+   "en": "According to Caritas [es], “once again we confirm that it is not only the circumstances brought about by the economic crisis, but the structures by which the system of social protection is being reconfigured and fortified, which leaves out those groups who are most impoverished and excluded from society”:",
+   "reference": "Selon Caritas, “une fois de plus nous confirmons que ce ne sont pas seulement les circonstances créées par la crise économique, mais aussi les structures avec lesquelles le systèmes de protection sociale est reconfiguré et consolidé, qui laissent dehors les catégories les plus paupérisées et les plus exclues de la société” :",
+   "reference_remark": "",
+   "main": {
+    "output": "Selon Caritas [es], une fois de plus nous confirmons que ce ne sont pas seulement les circonstances provoquées par la crise économique, mais les structures par lesquelles le système de protection sociale est reconfiguré et fortifié, ce qui laisse de côté les groupes les plus pauvres et les plus exclus de la société.",
+    "chrf": 75.5,
+    "errors": [
+     {
+      "type": "omission",
+      "severity": "minor",
+      "pattern": "quotes or brackets dropped",
+      "words": "quotes"
+     }
+    ]
+   },
+   "second": {
+    "output": "Selon Caritas, « une fois de plus, nous confirmons que ce ne sont pas seulement les circonstances provoquées par la crise économique, mais les structures par lesquelles le système de protection sociale est reconfiguré et fortifié, ce qui laisse de côté les groupes les plus pauvres et les plus exclus de la société » :",
+    "chrf": 74.9,
+    "errors": [
+     {
+      "type": "omission",
+      "severity": "minor",
+      "pattern": "language tag dropped or changed",
+      "words": "[es]"
+     }
+    ]
+   }
+  },
+  {
+   "id": 316124,
+   "en": "COP20: Responsibilities of Capitalism On Climate Change",
+   "reference": "COP20 : Les responsabilités du capitalisme devant le changement climatique",
+   "reference_remark": "",
+   "main": {
+    "output": "COP20: Responsabilités du capitalisme sur les changements climatiques",
+    "chrf": 70.8,
+    "errors": [
+     {
+      "type": "grammar",
+      "severity": "minor",
+      "pattern": "agreement or small grammar",
+      "words": "Responsabilités du capitalisme sur"
+     }
+    ]
+   },
+   "second": {
+    "output": "COP20 : Responsabilités du capitalisme sur le changement climatique",
+    "chrf": 78.1,
+    "errors": [
+     {
+      "type": "grammar",
+      "severity": "minor",
+      "pattern": "agreement or small grammar",
+      "words": "Responsabilités du capitalisme sur"
+     }
+    ]
+   }
+  },
+  {
+   "id": 281521,
+   "en": "Kungurov's post made somewhat of a stir on the RuNet, making it to many of the top lists of popular posts, and gathering 2,281 comments, many of which agreed with his arguments.",
+   "reference": "Le billet de Koungourov a fait grand bruit sur RuNet, et s'est propulsé au sommet de nombreux hit-parades d'articles les plus lus.  Il a recueilli 2.281 commentaires, dont beaucoup approuvaient ses arguments.",
+   "reference_remark": "",
+   "main": {
+    "output": "Le billet de Kungurov a quelque peu ébranlé le RuNet, ce qui en fait un grand nombre des premières listes de postes populaires, et a recueilli 2 281 commentaires, dont beaucoup étaient d'accord avec ses arguments.",
+    "chrf": 49.1,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "sentence structure lost",
+      "words": "ce qui en fait un grand nombre des premières listes"
+     },
+     {
+      "type": "terminology",
+      "severity": "minor",
+      "pattern": "fixed term missed",
+      "words": "post -> poste"
+     }
+    ]
+   },
+   "second": {
+    "output": "Le post de Kungurov a fait un peu de bruit sur le RuNet, faisant partie des meilleures listes de messages populaires, et rassemblant 2 281 commentaires, dont beaucoup étaient d'accord avec ses arguments.",
+    "chrf": 45.9,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "word for word",
+      "words": "making it to many of the top lists -> meilleures listes"
+     }
+    ]
+   }
+  },
+  {
+   "id": 291571,
+   "en": "Asaram stated that the unfortunate rape victim of Delhi bus should have called those monsters “Bhaipisoyaa” (brother) who raped her or she should have recited the “guru-mantra” to save herself from that disaster.",
+   "reference": "Asaram a affirmé que la malheureuse victime du viol dans le bus de Delhi aurait dû appeler ces monstres “Bhaipisoyaa” (frères) qui l'ont violée ou elle aurait dû réciter le “mantra du gourou” pour échapper à cette catastrophe.",
+   "reference_remark": "",
+   "main": {
+    "output": "Asaram a déclaré que la victime de viol malheureux du bus de Delhi aurait dû appeler ces monstres Bhaipisoyaa (frère) qui l'ont violée ou elle aurait dû réciter le \"guru-mantra\" pour se sauver de cette catastrophe.",
+    "chrf": 69.0,
+    "errors": [
+     {
+      "type": "word_order",
+      "severity": "major",
+      "pattern": "attached to the wrong noun",
+      "words": "unfortunate rape victim -> victime de viol malheureux"
+     },
+     {
+      "type": "omission",
+      "severity": "minor",
+      "pattern": "quotes or brackets dropped",
+      "words": "quotes"
+     }
+    ]
+   },
+   "second": {
+    "output": "Asaram a déclaré que la malheureuse victime de viol du bus de Delhi aurait dû appeler ces monstres \"Bhaipisoyaa\" (frère) qui l'a violée ou elle aurait dû réciter le \"gourou-mantra\" pour se sauver de cette catastrophe.",
+    "chrf": 71.1,
+    "errors": [
+     {
+      "type": "grammar",
+      "severity": "minor",
+      "pattern": "agreement or small grammar",
+      "words": "ces monstres qui l'a violée"
+     }
+    ]
+   }
+  },
+  {
+   "id": 57206,
+   "en": "And there even were high-spirited kids imitating the pose in the picture.",
+   "reference": "Il y avait même des enfants malicieux qui imitaient la pose du chat dans la photo.",
+   "reference_remark": "",
+   "main": {
+    "output": "Et il y avait même des gamins de haut niveau qui imitaient la pose dans l'image.",
+    "chrf": 52.4,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "wrong sense of a word",
+      "words": "high-spirited -> de haut niveau"
+     }
+    ]
+   },
+   "second": {
+    "output": "Et il y avait même des enfants pleins d'entrain qui imitaient la pose sur la photo.",
+    "chrf": 63.6,
+    "errors": []
+   }
+  },
+  {
+   "id": 75260,
+   "en": "A pool of photos dedicated to Christmas lighting in Medellín, Colombia can be found on Flickr.",
+   "reference": "Une galerie de photos consacrée aux illuminations de Noël à Medellín, en Colombie, peut être trouvée sur le site Flickr.",
+   "reference_remark": "",
+   "main": {
+    "output": "Une piscine de photos dédiée à l'éclairage de Noël à Medellín, en Colombie, est disponible sur Flickr.",
+    "chrf": 45.8,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "wrong sense of a word",
+      "words": "pool of photos -> piscine de photos"
+     }
+    ]
+   },
+   "second": {
+    "output": "Une collection de photos dédiées à l’éclairage de Noël à Medelln, en Colombie, est disponible sur Flickr.",
+    "chrf": 43.4,
+    "errors": [
+     {
+      "type": "name",
+      "severity": "major",
+      "pattern": "characters dropped",
+      "words": "Medelln"
+     }
+    ]
+   }
+  },
+  {
+   "id": 42479,
+   "en": "Sulim Yamadayev shot, wounded in Dubai.",
+   "reference": "Sulim Iamadaev abattu, blessé à Dubaï.",
+   "reference_remark": "",
+   "main": {
+    "output": "Sulim Yamadayev a été blessé à Dubaï.",
+    "chrf": 54.3,
+    "errors": [
+     {
+      "type": "omission",
+      "severity": "minor",
+      "pattern": "word or phrase dropped",
+      "words": "shot"
+     }
+    ]
+   },
+   "second": {
+    "output": "Sulim Yamadayev abattu, blessé à Dubaï.",
+    "chrf": 79.1,
+    "errors": []
+   }
+  },
+  {
+   "id": 205993,
+   "en": "The final video in Russian and Kyrgyz, posted by Chalkan TV on its website on May 17, 2012, is not connected with the workshop.",
+   "reference": "La dernière vidéo en russe et en kirghize, postée par Chalkan TV sur son site le 17 mai 2012, n'est pas liée à cet atelier.",
+   "reference_remark": "",
+   "main": {
+    "output": "La vidéo finale en russe et kirghize, postée par Chalkan TV sur son site web le 17 mai 2012, n'est pas liée à l'atelier.",
+    "chrf": 75.5,
+    "errors": []
+   },
+   "second": {
+    "output": "La vidéo finale en russe et en kirghize, postée par Chalkan TV sur son site web le 17 mai 2012, n’est pas liée à l’atelier.",
+    "chrf": 76.2,
+    "errors": []
+   }
+  },
+  {
+   "id": 210473,
+   "en": "Mali: Timeline and Video of the War between MLNA and Ansar Dine in Gao",
+   "reference": "Mali: Chronologie et vidéo de la guerre entre le MLNA et Ansar Dine à Gao",
+   "reference_remark": "",
+   "main": {
+    "output": "Mali: Chronologie et vidéo de la guerre entre le MLNA et Ansar Dine à Gao",
+    "chrf": 100.0,
+    "errors": []
+   },
+   "second": {
+    "output": "Mali: Chronologie et vidéo de la guerre entre MLNA et Ansar Dine à Gao",
+    "chrf": 94.1,
+    "errors": []
+   }
+  },
+  {
+   "id": 332138,
+   "en": "I just got blocked by @LebarmyOfficial after trying to get their opinion about this matter #IsHackingTeamAwakeYet pic.twitter.com/ohfxypKqHp - محمود غزيّل (@ghazayel) July 6, 2015",
+   "reference": "Je viens d'être bloqué par @LebarmyOfficial après avoir essayé de recueillir leur opinion sur l'affaire #IsHackingTeamAwakeYet pic.twitter.com/ohfxypKqHp - محمود غزيّل (@ghazayel) 6 juillet 2015",
+   "reference_remark": "",
+   "main": {
+    "output": "Je viens d'être bloqué par @LebarmyOfficial après avoir essayé d'obtenir leur avis sur cette question #IsHackingTeamAwakeYet pic.twitter.com/ohfxypKqHp - محمود шزيшل (@ghazayel) 6 juillet 2015",
+    "chrf": 79.4,
+    "errors": [
+     {
+      "type": "name",
+      "severity": "major",
+      "pattern": "name changed",
+      "words": "Arabic name with two Cyrillic letters"
+     }
+    ]
+   },
+   "second": {
+    "output": "Je viens d'être bloqué par LebarmyOfficial après avoir essayé d'obtenir leur avis à ce sujet IsHackingTeamAwakeYet pic.twitter.com/ohfxypKqHp -   (ghazayel) 6 juillet 2015",
+    "chrf": 72.4,
+    "errors": [
+     {
+      "type": "name",
+      "severity": "major",
+      "pattern": "characters dropped",
+      "words": "Arabic name gone"
+     },
+     {
+      "type": "name",
+      "severity": "minor",
+      "pattern": "@ or # dropped",
+      "words": "@LebarmyOfficial, #IsHackingTeamAwakeYet"
+     }
+    ]
+   }
+  },
+  {
+   "id": 287163,
+   "en": "Follow cooking instructions [fr] from Cuisine Au Kamer to make your own delicious plate of palm tree larvae:",
+   "reference": "Suivez les conseils culinaires [fr] de Cuisine Au Kamer pour concocter votre succulente assiette de larves de palmier :",
+   "reference_remark": "",
+   "main": {
+    "output": "Suivez les instructions de cuisson [en] de Cuisine Au Kamer pour faire votre propre assiette délicieuse de larves de palmier:",
+    "chrf": 59.3,
+    "errors": [
+     {
+      "type": "omission",
+      "severity": "minor",
+      "pattern": "language tag dropped or changed",
+      "words": "[fr] -> [en]"
+     }
+    ]
+   },
+   "second": {
+    "output": "Suivez les instructions de cuisson de Cuisine Au Kamer pour préparer votre propre assiette délicieuse de larves de palmiers:",
+    "chrf": 57.7,
+    "errors": [
+     {
+      "type": "omission",
+      "severity": "minor",
+      "pattern": "language tag dropped or changed",
+      "words": "[fr]"
+     }
+    ]
+   }
+  },
+  {
+   "id": 300883,
+   "en": "Warriors in Tonga, meanwhile, performed the Tongan Sipi Tau (war dance) and worked with wood carvers to begin their canoe building on the April 12 Day of Action.",
+   "reference": "De leur côté, les Guerriers de l'archipel de Tonga ont exécuté la « Tongan Sipi Tau » (une danse guerrière) et ont travaillé avec des sculpteurs sur bois pour démarrer la construction de leur pirogue au cours de la journée d'action du 12 avril.",
+   "reference_remark": "",
+   "main": {
+    "output": "Les guerriers de Tonga, quant à eux, ont exécuté les Tongan Sipi Tau (danse de guerre) et travaillé avec des sculpteurs de bois pour commencer leur construction de canots le 12 avril Jour d'Action.",
+    "chrf": 52.7,
+    "errors": [
+     {
+      "type": "word_order",
+      "severity": "minor",
+      "pattern": "noun group in English order",
+      "words": "le 12 avril Jour d'Action"
+     }
+    ]
+   },
+   "second": {
+    "output": "Les guerriers des Tonga, quant à eux, ont interprété le Tongan Sipi Tau (danse de guerre) et ont travaillé avec des sculpteurs sur bois pour commencer la construction de leur canoë le 12 avril.",
+    "chrf": 55.5,
+    "errors": [
+     {
+      "type": "omission",
+      "severity": "minor",
+      "pattern": "word or phrase dropped",
+      "words": "Day of Action"
+     }
+    ]
+   }
+  },
+  {
+   "id": 191887,
+   "en": "In the video [pt], some of Nilcene declarations are:",
+   "reference": "Dans cette vidéo [en portugais], Nilcene fait certaines déclarations :",
+   "reference_remark": "",
+   "main": {
+    "output": "Dans la vidéo [pt], certaines déclarations de Nilcene sont:",
+    "chrf": 52.9,
+    "errors": []
+   },
+   "second": {
+    "output": "Dans la vidéo [pt], certaines des déclarations du Nilcène sont :",
+    "chrf": 47.6,
+    "errors": [
+     {
+      "type": "name",
+      "severity": "major",
+      "pattern": "name changed",
+      "words": "Nilcene -> du Nilcène"
+     }
+    ]
+   }
+  },
+  {
+   "id": 292706,
+   "en": "Suzanne Lehn (SL): I have had a passion for media since my childhood.",
+   "reference": "Suzanne Lehn (SL): Je suis passionnée de médias depuis l'enfance.",
+   "reference_remark": "",
+   "main": {
+    "output": "Suzanne Lehn (SL) : J'ai une passion pour les médias depuis mon enfance.",
+    "chrf": 64.9,
+    "errors": []
+   },
+   "second": {
+    "output": "Suzanne Lehn (SL) : J’ai une passion pour les médias depuis mon enfance.",
+    "chrf": 64.6,
+    "errors": []
+   }
+  },
+  {
+   "id": 2593,
+   "en": "Nikahang, a leading cartoonist and blogger focuses on this broken promise in a cartoon in which Ahmadinejad is looking at his promises and says “it was not me”.",
+   "reference": "Nikahang, un dessinateur de presse célèbre , par ailleurs blogueur, insiste sur cette promesse trahie dans un de ses dessins, dans lequel Ahmadinejad relit ses promesses et affirme:« Ce n'était pas moi ».",
+   "reference_remark": "",
+   "main": {
+    "output": "Nikahang, un caricaturiste et blogueur de premier plan se concentre sur cette promesse brisée dans un dessin animé dans lequel Ahmadinejad regarde ses promesses et dit qu'il n'était pas moi.",
+    "chrf": 59.1,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "sentence structure lost",
+      "words": "\"it was not me\" -> dit qu'il n'était pas moi"
+     },
+     {
+      "type": "terminology",
+      "severity": "minor",
+      "pattern": "wrong sense of a word",
+      "words": "cartoon -> dessin animé"
+     }
+    ]
+   },
+   "second": {
+    "output": "Nikahang, un caricaturiste et blogueur de premier plan, se concentre sur cette promesse non tenue dans un dessin animé dans lequel Ahmadinejad regarde ses promesses et dit \"ce n'était pas moi\".",
+    "chrf": 58.9,
+    "errors": [
+     {
+      "type": "terminology",
+      "severity": "minor",
+      "pattern": "wrong sense of a word",
+      "words": "cartoon -> dessin animé"
+     }
+    ]
+   }
+  },
+  {
+   "id": 7081,
+   "en": "It is very important that Belgrade is chosen, and I am sending this invitation to you to continue the campaign for the next few days.  […]",
+   "reference": "Il est très important que Belgrade soit choisie, et je vous envoie cette invitation à relayer notre campagne durant les prochains jours.  […]",
+   "reference_remark": "",
+   "main": {
+    "output": "Il est très important que Belgrade soit choisi, et je vous envoie cette invitation à poursuivre la campagne pour les prochains jours. [...]",
+    "chrf": 77.7,
+    "errors": []
+   },
+   "second": {
+    "output": "Il est très important que Belgrade soit choisie, et je vous envoie cette invitation à poursuivre la campagne pour les prochains jours. [...]",
+    "chrf": 80.6,
+    "errors": []
+   }
+  },
+  {
+   "id": 187213,
+   "en": "Brazilians all over the world, as well as citizens from different countries, have mobilized online and organized protests in various cities like Paris, Madrid, Berlin, Buenos Aires, among others, in support of the community of Pinheirinho.  The settlement was recently evicted with extreme violence by the Military Police of São Paulo and the Civil Guard in the city of Sao Jose dos Campos, in what became known as the “Massacre of Pinheirinho.”",
+   "reference": "Brésiliens du monde entier, ainsi que citoyens des pays les plus divers, se sont mobilisés sur internet et ont manifesté dans différentes villes de par le monde telles que Paris, Madrid, Buenos Aires, entre autres, en soutien à la population du Pinheirinho qui a récemment été expulsée de chez elle avec une extrême violence par la Police Militaire de l'état de São Paulo et par la Garde Civile dans la ville de São José dos Campos, et dont le buzz s'est rapidement répandu sous le nom de “Massacre du Pinheirinho“.",
+   "reference_remark": "adds or drops content",
+   "main": {
+    "output": "Des Brésiliens du monde entier, ainsi que des citoyens de différents pays, se sont mobilisés en ligne et ont organisé des manifestations dans diverses villes comme Paris, Madrid, Berlin, Buenos Aires, entre autres, en soutien à la communauté de Pinheirinho. L'établissement a été récemment expulsé avec une violence extrême par la police militaire de São Paulo et la Garde civile dans la ville de Sao José dos Campos, dans ce qui est devenu connu sous le nom de \"Massacre de Pinheirinho\".",
+    "chrf": 63.9,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "wrong sense of a word",
+      "words": "settlement -> établissement"
+     }
+    ]
+   },
+   "second": {
+    "output": "Des Brésiliens du monde entier, ainsi que des citoyens de différents pays, se sont mobilisés en ligne et ont organisé des manifestations dans diverses villes comme Paris, Madrid, Berlin, Buenos Aires, entre autres, en soutien à la communauté de Pinheirinho. Le règlement a récemment été expulsé avec une extrême violence par la police militaire de So Paulo et la garde civile de la ville de Sao Jose dos Campos, dans ce qui est devenu connu comme le «massacre de Pinheirinho».",
+    "chrf": 61.4,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "wrong sense of a word",
+      "words": "settlement -> règlement"
+     },
+     {
+      "type": "name",
+      "severity": "major",
+      "pattern": "characters dropped",
+      "words": "So Paulo"
+     }
+    ]
+   }
+  },
+  {
+   "id": 198989,
+   "en": "Considering the government's lack of transparency in mobilizing 250 million reais to build the Acquario Ceará, many have questioned the arguments used by Governor Cid Gomes during recent strikes by military police officers and teachers, occasions in which he refused to comply with workers' demands.",
+   "reference": "Devant le manque de transparence du gouvernement quant à l'utilisation de ces 250 millions de réaux, nombreux sont ceux qui critiquent les arguments du gouverneur Cid Gomes dans son refus de répondre aux revendications des personnels de l'éducation et de la sécurité pendant les récentes grèves. Outre Fortaleza, différentes villes du Ceará ont organisé des manifestations, comme le rapporte le professeur Tiago Coutinho :",
+   "reference_remark": "adds or drops content",
+   "main": {
+    "output": "Compte tenu du manque de transparence du gouvernement dans la mobilisation de 250 millions de réais pour la construction de l'Acquario Ceará, beaucoup ont remis en question les arguments avancés par le gouverneur Cid Gomes lors des récentes grèves de policiers militaires et d'enseignants, occasions où il a refusé de se conformer aux demandes des travailleurs.",
+    "chrf": 43.9,
+    "errors": []
+   },
+   "second": {
+    "output": "Compte tenu du manque de transparence du gouvernement dans la mobilisation de 250 millions de reais pour construire l'Acquario Cear, beaucoup ont remis en question les arguments utilisés par le gouverneur Cid Gomes lors des récentes grèves de policiers militaires et d'enseignants, occasions dans lesquelles il a refusé de se conformer aux demandes des travailleurs.",
+    "chrf": 44.3,
+    "errors": [
+     {
+      "type": "name",
+      "severity": "major",
+      "pattern": "characters dropped",
+      "words": "Cear"
+     }
+    ]
+   }
+  },
+  {
+   "id": 145010,
+   "en": "A condom on the obelisk of Buenos Aires, Argentina to commemorate World Aids Day.",
+   "reference": "Un préservatif géant sur l'obélisque de Buenos Aires, en Argentine, lors de la Journée mondiale contre le SIDA .",
+   "reference_remark": "",
+   "main": {
+    "output": "Un préservatif sur l'obélisque de Buenos Aires, en Argentine, pour commémorer la Journée mondiale du sida.",
+    "chrf": 71.2,
+    "errors": []
+   },
+   "second": {
+    "output": "Un préservatif sur l'obélisque de Buenos Aires, en Argentine, pour commémorer la Journée mondiale de lutte contre le sida.",
+    "chrf": 76.0,
+    "errors": []
+   }
+  },
+  {
+   "id": 324602,
+   "en": "While most Gambians continue to approve the dictatorship through complete silence and nonengagement to savage the country , those who sacrifice their lives and families to the cause of freedom and liberty will always be remembered as true and patriotic sons of The Gambia .",
+   "reference": "Alors que la plupart des Gambiens continuent à approuver la dictature par le silence complet et le non-engagement dans le sauvetage du pays, ceux qui sacrifient leurs vies et leurs familles à la cause de la liberté seront toujours dans nos mémoires comme de véritables fils et patriotes de la Gambie.",
+   "reference_remark": "",
+   "main": {
+    "output": "Alors que la plupart des Gambiens continuent d'approuver la dictature par le silence total et le non engagement à sauvager le pays, ceux qui sacrifient leur vie et leur famille à la cause de la liberté et de la liberté seront toujours rappelés comme des fils authentiques et patriotiques de la Gambie.",
+    "chrf": 71.3,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "wrong word",
+      "words": "savage -> sauvager (not a French word)"
+     },
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "same word twice",
+      "words": "la liberté et de la liberté"
+     },
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "word for word",
+      "words": "remembered as -> rappelés comme"
+     }
+    ]
+   },
+   "second": {
+    "output": "Alors que la plupart des Gambiens continuent d’approuver la dictature par le silence complet et le non-engagement à sauvager le pays, ceux qui sacrifient leur vie et leur famille à la cause de la liberté et de la liberté resteront toujours dans les mémoires comme de véritables fils patriotiques de la Gambie.",
+    "chrf": 82.0,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "wrong word",
+      "words": "savage -> sauvager (not a French word)"
+     },
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "same word twice",
+      "words": "la liberté et de la liberté"
+     }
+    ]
+   }
+  },
+  {
+   "id": 238647,
+   "en": "The guests and the author didn't have a chance to speak.",
+   "reference": "Ni les invités ni l'auteur n'ont eu la possibilité de s'exprimer.",
+   "reference_remark": "",
+   "main": {
+    "output": "Les invités et l'auteur n'ont pas eu l'occasion de parler.",
+    "chrf": 42.3,
+    "errors": []
+   },
+   "second": {
+    "output": "Les invités et l'auteur n'ont pas eu l'occasion de s'exprimer.",
+    "chrf": 57.1,
+    "errors": []
+   }
+  },
+  {
+   "id": 138677,
+   "en": "How to ensure their social status and livelihood?",
+   "reference": "Comment assurer leur statut social et leur niveau de vie ?",
+   "reference_remark": "",
+   "main": {
+    "output": "Comment assurer leur statut social et leurs moyens de subsistance?",
+    "chrf": 74.5,
+    "errors": []
+   },
+   "second": {
+    "output": "Comment assurer leur statut social et leurs moyens de subsistance ?",
+    "chrf": 74.5,
+    "errors": []
+   }
+  },
+  {
+   "id": 38674,
+   "en": "(2) that involves import to a computer system of false computer data in a manner that is likely to damage the country's security or cause a public panic;",
+   "reference": "(2) l'importation dans un système informatique de données fausses d'une manière susceptible de nuire à la sécurité du pays ou de provoquer la panique.",
+   "reference_remark": "",
+   "main": {
+    "output": "2) qui implique l'importation dans un système informatique de fausses données informatiques d'une manière susceptible de nuire à la sécurité du pays ou de provoquer une panique publique;",
+    "chrf": 85.0,
+    "errors": []
+   },
+   "second": {
+    "output": "(2) qui implique l'importation dans un système informatique de fausses données informatiques d'une manière susceptible de nuire à la sécurité du pays ou de provoquer une panique publique;",
+    "chrf": 85.2,
+    "errors": []
+   }
+  },
+  {
+   "id": 271534,
+   "en": "He states in the promotional video:",
+   "reference": "Dans la vidéo promotionnelle il dit :",
+   "reference_remark": "",
+   "main": {
+    "output": "Il déclare dans la vidéo promotionnelle :",
+    "chrf": 75.4,
+    "errors": []
+   },
+   "second": {
+    "output": "Il déclare dans la vidéo promotionnelle :",
+    "chrf": 75.4,
+    "errors": []
+   }
+  },
+  {
+   "id": 175315,
+   "en": "Today, on Black Awareness Day, I also really want to forget that of the 16 million Brazilians who are living in extreme poverty, on less than 70 reais a month, 4.2 million are white, while 11.5 million are mixed race or black.",
+   "reference": "J'en ai tellement honte que je voudrais parfois si je le pouvais, possible me rendre invisible En ce jour de la conscience noire, je voudrais vraiment oublier que parmi les 16 millions de brésiliens qui vivent en situation d'extrême pauvreté (ou avec, au plus 70 reales par mois), 4,2 millions sont blancs et 11,5 millions sont noirs ou métis.",
+   "reference_remark": "adds or drops content",
+   "main": {
+    "output": "Aujourd'hui, à l'occasion de la Journée de la sensibilisation des Noirs, je veux aussi vraiment oublier que sur les 16 millions de Brésiliens qui vivent dans l'extrême pauvreté, avec moins de 70 reais par mois, 4,2 millions sont blancs, tandis que 11,5 millions sont métis ou noirs.",
+    "chrf": 49.2,
+    "errors": [
+     {
+      "type": "terminology",
+      "severity": "minor",
+      "pattern": "fixed term missed",
+      "words": "Black Awareness Day -> sensibilisation des Noirs"
+     }
+    ]
+   },
+   "second": {
+    "output": "Aujourd’hui, à l’occasion de la Journée de sensibilisation des Noirs, je veux aussi vraiment oublier que sur les 16 millions de Brésiliens qui vivent dans l’extrême pauvreté, avec moins de 70 reais par mois, 4,2 millions sont blancs, tandis que 11,5 millions sont métis ou noirs.",
+    "chrf": 48.6,
+    "errors": [
+     {
+      "type": "terminology",
+      "severity": "minor",
+      "pattern": "fixed term missed",
+      "words": "Black Awareness Day -> sensibilisation des Noirs"
+     }
+    ]
+   }
+  },
+  {
+   "id": 226741,
+   "en": "First, Tatler's Eduard Dorozhkin insulted GQ's Michael Idov in a Facebook post that had anti-Semitic overtones [ru].",
+   "reference": "C'est Edouard Dorojkine de Tatler qui en premier lieu a insulté Michaël Idov de GQ, par une note sur Facebook à connotations anti-sémites [en russe].",
+   "reference_remark": "",
+   "main": {
+    "output": "D'abord, Eduard Dorozhkin de Tatler a insulté Michael Idov de GQ dans un post Facebook qui avait des tons antisémites [ru].",
+    "chrf": 43.2,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "word for word",
+      "words": "overtones -> tons"
+     }
+    ]
+   },
+   "second": {
+    "output": "Tout d’abord, Eduard Dorozhkin de Tatler a insulté Michael Idov de GQ dans un post Facebook qui avait des connotations antisémites [en russe].",
+    "chrf": 55.6,
+    "errors": []
+   }
+  },
+  {
+   "id": 323259,
+   "en": "One can therefore easily understand the outrage that erupted when barely three days after the Yaounde ceremony, the website of the Presidency of the Republic published a photoshopped image of the president bowing before the coffins of the dead soldiers.",
+   "reference": "On ne s'étonnera donc pas du débordement d'indignation quand trois jours à peine après la cérémonie de Yaounde, le site internet de la Présidence de la République a publié une image photoshoppée du président s'inclinant devant les cercueils des soldats tués.",
+   "reference_remark": "",
+   "main": {
+    "output": "On peut donc facilement comprendre l'indignation qui a éclaté quand à peine trois jours après la cérémonie de Yaoundé, le site Web de la Présidence de la République a publié une image photoshoppée du président s'inclinant devant les cercueils des soldats morts.",
+    "chrf": 75.4,
+    "errors": []
+   },
+   "second": {
+    "output": "On comprend donc aisément l’indignation qui a éclaté lorsqu’à peine trois jours après la cérémonie de Yaoundé, le site de la Présidence de la République a publié une image photoshoppée du président s’inclinant devant les cercueils des soldats morts.",
+    "chrf": 72.4,
+    "errors": []
+   }
+  },
+  {
+   "id": 199498,
+   "en": "Journalist Nuno Ramos de Almeida reported [pt] on April 20, that there are more than 25,000 housing buildings in the city left abandoned (about one in every five, which can be seen in this illustrative photo report) - many of them under the responsibility of the City Hall.",
+   "reference": "Le journaliste Nuno Ramos de Almeida indiquait [en portugais] le 20 avril qu'il y a plus de 25.000 immeubles d'habitation vacants dans la ville (près d'un sur cinq, comme on peut le voir sur ce reportage photographique) - dont beaucoup relèvent de la Mairie.",
+   "reference_remark": "",
+   "main": {
+    "output": "Le 20 avril, le journaliste Nuno Ramos de Almeida a rapporté [pt] qu'il y avait plus de 25 000 immeubles d'habitation dans la ville abandonnée (environ un sur cinq, que l'on peut voir dans ce reportage photo illustré) - beaucoup d'entre eux sous la responsabilité de l'hôtel de ville.",
+    "chrf": 56.8,
+    "errors": [
+     {
+      "type": "word_order",
+      "severity": "major",
+      "pattern": "attached to the wrong noun",
+      "words": "buildings left abandoned -> la ville abandonnée"
+     }
+    ]
+   },
+   "second": {
+    "output": "Le journaliste Nuno Ramos de Almeida a rapporté le 20 avril, qu’il y a plus de 25 000 bâtiments de logement dans la ville laissés à l’abandon (environ un sur cinq, ce qui peut être vu dans ce rapport de photo illustrative) – beaucoup d’entre eux sous la responsabilité de l’Hôtel de Ville.",
+    "chrf": 47.0,
+    "errors": [
+     {
+      "type": "word_order",
+      "severity": "minor",
+      "pattern": "noun group in English order",
+      "words": "rapport de photo illustrative"
+     },
+     {
+      "type": "omission",
+      "severity": "minor",
+      "pattern": "language tag dropped or changed",
+      "words": "[pt]"
+     }
+    ]
+   }
+  },
+  {
+   "id": 260853,
+   "en": "While some activists directly accused the Muslim Brotherhood of sending thugs to harass women to limit their political participation, others disagreed, arguing that the problem goes deeper.",
+   "reference": "Alors que certains activistes accusent directement les Frères Musulmans d'envoyer des voyous harceler les femmes et limiter leur participation politique, d'autres rétorquent que le problème est plus profond.",
+   "reference_remark": "",
+   "main": {
+    "output": "Alors que certains militants accusaient directement les Frères musulmans d'envoyer des voyous pour harceler les femmes afin de limiter leur participation politique, d'autres étaient en désaccord, soutenant que le problème va plus loin.",
+    "chrf": 74.5,
+    "errors": []
+   },
+   "second": {
+    "output": "Alors que certains militants accusaient directement les Frères musulmans d’envoyer des voyous harceler les femmes pour limiter leur participation politique, d’autres étaient en désaccord, arguant que le problème allait plus loin.",
+    "chrf": 72.1,
+    "errors": []
+   }
+  },
+  {
+   "id": 215068,
+   "en": "In this way the hunter tiger is being hunted instead.",
+   "reference": "C'est de cette façon que le tigre chasseur est devenu le tigre chassé.",
+   "reference_remark": "",
+   "main": {
+    "output": "De cette façon, le tigre chasseur est chassé à la place.",
+    "chrf": 52.4,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "word for word",
+      "words": "instead -> à la place"
+     }
+    ]
+   },
+   "second": {
+    "output": "De cette façon, le tigre chasseur est chassé à la place.",
+    "chrf": 52.4,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "word for word",
+      "words": "instead -> à la place"
+     }
+    ]
+   }
+  },
+  {
+   "id": 298636,
+   "en": "He has also provided interviews for EurasiaNet.org on more than one occasion and was the main author of the Tajikistan Monitor blog.",
+   "reference": "Il a aussi fourni plus d'une fois des entretiens à EurasiaNet.org et était l'auteur principal du blog Tajikistan Monitor.",
+   "reference_remark": "",
+   "main": {
+    "output": "Il a également fourni des interviews à EurasieNet.org à plus d'une occasion et a été le principal auteur du blog Tadjikistan Monitor.",
+    "chrf": 54.4,
+    "errors": [
+     {
+      "type": "name",
+      "severity": "major",
+      "pattern": "name half translated",
+      "words": "EurasiaNet.org -> EurasieNet.org, Tadjikistan Monitor"
+     }
+    ]
+   },
+   "second": {
+    "output": "Il a également fourni des interviews pour EurasiaNet.org à plus d’une occasion et a été l’auteur principal du blog Tajikistan Monitor.",
+    "chrf": 60.4,
+    "errors": []
+   }
+  },
+  {
+   "id": 61365,
+   "en": "In short, it causes radiation sickness.",
+   "reference": "Pour faire court, elle est responsable du mal des rayons.",
+   "reference_remark": "",
+   "main": {
+    "output": "En bref, il provoque des maladies radiologiques.",
+    "chrf": 17.6,
+    "errors": [
+     {
+      "type": "terminology",
+      "severity": "minor",
+      "pattern": "fixed term missed",
+      "words": "radiation sickness -> maladies radiologiques"
+     }
+    ]
+   },
+   "second": {
+    "output": "En bref, il provoque la maladie des radiations.",
+    "chrf": 19.7,
+    "errors": []
+   }
+  },
+  {
+   "id": 37367,
+   "en": "seoexpertbd: The #BDR panic is still live and leaving office early now.",
+   "reference": "seoexpertbd On est encore en plein affolement à cause des #BDR et je quitte mon travail plus tôt maintenant.",
+   "reference_remark": "",
+   "main": {
+    "output": "seoexpertbd: La panique #BDR est toujours en vie et quitte son bureau tôt maintenant.",
+    "chrf": 38.6,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "sentence structure lost",
+      "words": "the panic leaves the office"
+     }
+    ]
+   },
+   "second": {
+    "output": "seoexpertbd: La panique BDR est toujours vivante et quitte le bureau plus tôt maintenant.",
+    "chrf": 41.8,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "sentence structure lost",
+      "words": "the panic leaves the office"
+     },
+     {
+      "type": "name",
+      "severity": "minor",
+      "pattern": "@ or # dropped",
+      "words": "#BDR"
+     }
+    ]
+   }
+  },
+  {
+   "id": 100635,
+   "en": "But the problem is that the Palestinian Authority stopped paying on the pretext that the other Palestinian Authority which is in Gaza did not want to contribute to paying for the fuel for the power station…OK?!",
+   "reference": "Mais le problème est que l'Autorité Palestinienne a arrêté de payer, au prétexte que l'autre autorité qui est à Gaza ne voulait pas contribuer à l'achat de fioul pour la centrale…OK?!",
+   "reference_remark": "",
+   "main": {
+    "output": "Mais le problème est que l'Autorité palestinienne a cessé de payer sous prétexte que l'autre Autorité palestinienne qui se trouve à Gaza ne voulait pas contribuer à payer le carburant pour la centrale électrique... OK ?!",
+    "chrf": 68.4,
+    "errors": []
+   },
+   "second": {
+    "output": "Mais le problème, c’est que l’Autorité palestinienne a cessé de payer sous prétexte que l’autre Autorité palestinienne qui est à Gaza ne voulait pas contribuer à payer le carburant pour la centrale... OK ?!",
+    "chrf": 65.9,
+    "errors": []
+   }
+  },
+  {
+   "id": 219193,
+   "en": "August 31, 2012: Today the [Ministry of Public Administration and Justice], complying with the demand of Azerbaijan, transferred the convicted murderer to Baku, since “the Azeri ministry informed the [Ministry of Public Administration and Justice] that they woulnd't alter Safarov's conviction, but directly countinue carrying out the conviction based upon the Hungarian sentence.",
+   "reference": "31 août 2012: Aujourd'hui le [ministère de l'Administration publique et de la Justice], accédant à la demande de l'Azerbaïdjan, a transféré le meurtrier condamné à Bakou, puisque “le ministère azéri a informé le [ministère de l'Administration publique et de la Justice] qu'ils ne modifieraient pas la condamnation de Safarov, et continueraient directement à appliquer la condamnation fondée sur le verdict hongrois.",
+   "reference_remark": "",
+   "main": {
+    "output": "31 août 2012: Aujourd'hui, le Ministère de l'administration publique et de la justice, répondant à la demande de l'Azerbaïdjan, a transféré le meurtrier condamné à Bakou, puisque le ministère azéri a informé le Ministère de l'administration publique et de la justice qu'il n'avait pas modifié la condamnation de Safarov, mais qu'il avait directement tenu compte de l'exécution de la condamnation fondée sur la condamnation hongroise.",
+    "chrf": 74.3,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "sentence structure lost",
+      "words": "wouldn't alter -> n'avait pas modifié, continue -> tenu compte"
+     },
+     {
+      "type": "omission",
+      "severity": "minor",
+      "pattern": "quotes or brackets dropped",
+      "words": "quotes and brackets"
+     }
+    ]
+   },
+   "second": {
+    "output": "31 août 2012: Aujourd'hui, le [Ministère de l'administration publique et de la justice], répondant à la demande de l'Azerbaïdjan, a transféré le meurtrier condamné à Bakou, puisque «le ministère azéri a informé le [Ministère de l'administration publique et de la justice] qu'ils ne modifieront pas la condamnation de Safarov, mais qu'ils comptent directement exécuter la condamnation sur la base de la sentence hongroise.",
+    "chrf": 78.1,
+    "errors": []
+   }
+  },
+  {
+   "id": 62434,
+   "en": "A growing wave of netcitizens against the release of Martenus Bere immediately started to spread the word on the case, many discussions have taken place and Facebook groups been created (such as Don't let Martenus Bere Escape Justice and Justice NOW for East Timor).",
+   "reference": "Une vague grandissante d'internautes qui militent contre la libération de Martenus Bere a aussitôt répandu la nouvelle, déclenchant de nombreuses discussions et donnant lieu à la création de plusieurs groupes sur Facebook (comme par exemple Don't let Martenus Bere Escape Justice et Justice NOW for East Timor )[en anglais].",
+   "reference_remark": "",
+   "main": {
+    "output": "Une vague croissante de internautes contre la libération de Martenus Bere a immédiatement commencé à répandre le mot sur l'affaire, de nombreuses discussions ont eu lieu et des groupes Facebook ont été créés (comme Ne laissez pas Martenus Bere échapper Justice et Justice MAINTENANT pour le Timor oriental).",
+    "chrf": 51.9,
+    "errors": [
+     {
+      "type": "name",
+      "severity": "major",
+      "pattern": "title translated",
+      "words": "names of two Facebook groups"
+     },
+     {
+      "type": "grammar",
+      "severity": "minor",
+      "pattern": "agreement or small grammar",
+      "words": "de internautes"
+     },
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "word for word",
+      "words": "spread the word -> répandre le mot"
+     }
+    ]
+   },
+   "second": {
+    "output": "Une vague croissante de citoyens du net contre la libération de Martenus Bere a immédiatement commencé à faire connaître l'affaire, de nombreuses discussions ont eu lieu et des groupes Facebook ont été créés (tels que Ne laissez pas Martenus Bere échapper à la justice et à la justice maintenant pour le Timor oriental).",
+    "chrf": 49.0,
+    "errors": [
+     {
+      "type": "name",
+      "severity": "major",
+      "pattern": "title translated",
+      "words": "names of two Facebook groups, merged into one sentence"
+     }
+    ]
+   }
+  },
+  {
+   "id": 110426,
+   "en": "There are still plenty of people who are unable to think beyond what they're being told and (those) taking things for granted.",
+   "reference": "Il y a encore beaucoup de gens qui sont incapables de penser au-delà de ce qu'on leur dit, et qui considèrent ces choses pour acquises.",
+   "reference_remark": "",
+   "main": {
+    "output": "Il y a encore beaucoup de gens qui sont incapables de penser au-delà de ce qu'on leur dit et (ceux) qui prennent les choses pour acquises.",
+    "chrf": 83.9,
+    "errors": []
+   },
+   "second": {
+    "output": "Il y a encore beaucoup de gens qui sont incapables de penser au-delà de ce qu'on leur dit et (ceux) qui prennent les choses pour acquises.",
+    "chrf": 83.9,
+    "errors": []
+   }
+  },
+  {
+   "id": 141369,
+   "en": "Bahrain: Prominent Blogger Mahmood Al-Yousif Arrested",
+   "reference": "Bahreïn : le blogueur Mahmood Al-Yousif arrêté",
+   "reference_remark": "adds or drops content",
+   "main": {
+    "output": "Bahreïn: Le blogueur Mahmood Al-Yousif arrêté",
+    "chrf": 90.4,
+    "errors": [
+     {
+      "type": "omission",
+      "severity": "minor",
+      "pattern": "word or phrase dropped",
+      "words": "Prominent"
+     }
+    ]
+   },
+   "second": {
+    "output": "Bahreïn: Le blogueur Mahmood Al-Yousif arrêté",
+    "chrf": 90.4,
+    "errors": [
+     {
+      "type": "omission",
+      "severity": "minor",
+      "pattern": "word or phrase dropped",
+      "words": "Prominent"
+     }
+    ]
+   }
+  },
+  {
+   "id": 25310,
+   "en": "After travelling for 30 minutes by tempo we came to a village.",
+   "reference": "Après un voyage de 30 minutes en tempo, nous sommes arrivés dans un village.",
+   "reference_remark": "",
+   "main": {
+    "output": "Après avoir voyagé pendant 30 minutes par tempo, nous sommes arrivés dans un village.",
+    "chrf": 75.1,
+    "errors": [
+     {
+      "type": "grammar",
+      "severity": "minor",
+      "pattern": "agreement or small grammar",
+      "words": "par tempo"
+     }
+    ]
+   },
+   "second": {
+    "output": "Après avoir voyagé pendant 30 minutes par le tempo, nous sommes arrivés à un village.",
+    "chrf": 66.1,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "wrong sense of a word",
+      "words": "by tempo (a vehicle) -> par le tempo"
+     }
+    ]
+   }
+  },
+  {
+   "id": 280078,
+   "en": "Act Like Man, Dress Like a Woman",
+   "reference": "Agis comme un homme, habille-toi en femme",
+   "reference_remark": "",
+   "main": {
+    "output": "Agissez comme l'homme, habillez-vous comme une femme",
+    "chrf": 58.2,
+    "errors": []
+   },
+   "second": {
+    "output": "Agissez comme un homme, habillez-vous comme une femme",
+    "chrf": 66.1,
+    "errors": []
+   }
+  },
+  {
+   "id": 211954,
+   "en": "Among the most common slogans were “Yes we can!”, “Yes, yes they do represent us!” and “This is our lineup!”, in reference to Spain's recent victory in the UEFA European Football Championship.",
+   "reference": "«Eux oui, ils nous représentent !»  «C'est ça notre Sélection !», en référence à la récente victoire de l'Espagne à l'Euro, font partie des slogans les plus entendus au cours de la manifestation.",
+   "reference_remark": "adds or drops content",
+   "main": {
+    "output": "Parmi les slogans les plus courants, il y avait : « Oui, nous le pouvons ! », « Oui, ils nous représentent ! » et « C'est notre lineup ! », en référence à la victoire récente de l'Espagne au Championnat d'Europe de football de l'UEFA.",
+    "chrf": 55.0,
+    "errors": [
+     {
+      "type": "untranslated",
+      "severity": "minor",
+      "pattern": "English word left",
+      "words": "line-up"
+     }
+    ]
+   },
+   "second": {
+    "output": "Parmi les slogans les plus courants figuraient « Oui, nous pouvons ! », « Oui, ils nous représentent ! » et « C’est notre line-up ! », en référence à la récente victoire de l’Espagne au Championnat d’Europe de football de l’UEFA.",
+    "chrf": 55.7,
+    "errors": [
+     {
+      "type": "untranslated",
+      "severity": "minor",
+      "pattern": "English word left",
+      "words": "line-up"
+     }
+    ]
+   }
+  },
+  {
+   "id": 53091,
+   "en": "Iran: Videos of protests and vigils",
+   "reference": "Iran : Manifestations et veillées en vidéos",
+   "reference_remark": "",
+   "main": {
+    "output": "Iran: Vidéos de manifestations et de veillées",
+    "chrf": 65.5,
+    "errors": []
+   },
+   "second": {
+    "output": "Iran : vidéos de manifestations et de veillées",
+    "chrf": 68.4,
+    "errors": []
+   }
+  },
+  {
+   "id": 126944,
+   "en": "Though is it possible that an additional goal could be to promote a domestic Skype-like service?",
+   "reference": "Est-il possible, cependant, que l'un des objectifs secondaires soit de promouvoir un service de type Skype mais russe ?",
+   "reference_remark": "adds or drops content",
+   "main": {
+    "output": "Bien qu'il soit possible qu'un objectif supplémentaire puisse être de promouvoir un service de type Skype domestique ?",
+    "chrf": 53.0,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "sentence structure lost",
+      "words": "the question is gone, no main clause"
+     }
+    ]
+   },
+   "second": {
+    "output": "Bien qu'il soit possible qu'un objectif supplémentaire pourrait être de promouvoir un service de type Skype domestique?",
+    "chrf": 52.0,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "sentence structure lost",
+      "words": "the question is gone, no main clause"
+     }
+    ]
+   }
+  },
+  {
+   "id": 129743,
+   "en": "Human Rights Watch researcher Dan Williams among those arrested at Hisham Mubarak Law Centre, at least 24 journalists so far, equipment conf",
+   "reference": "Le chercheur de Human Rights Watch Dan Williams parmi ceux arrêtés au Centre Juridique Hisham Mubarak, déjà au moins 24 journalistes, équipement conf(isqué)",
+   "reference_remark": "",
+   "main": {
+    "output": "Dan Williams, chercheur de Human Rights Watch, parmi les personnes arrêtées au Hisham Moubarak Law Centre, au moins 24 journalistes jusqu'à présent, équipement conf",
+    "chrf": 64.3,
+    "errors": []
+   },
+   "second": {
+    "output": "Dan Williams, chercheur à Human Rights Watch, parmi les personnes arrêtées au Hisham Mubarak Law Centre, au moins 24 journalistes à ce jour, conf",
+    "chrf": 56.5,
+    "errors": [
+     {
+      "type": "omission",
+      "severity": "minor",
+      "pattern": "word or phrase dropped",
+      "words": "equipment"
+     }
+    ]
+   }
+  },
+  {
+   "id": 27771,
+   "en": "The question is one of Thai democracy.",
+   "reference": "C'est une question de démocratie pour la Thaïlande.",
+   "reference_remark": "",
+   "main": {
+    "output": "La question est celle de la démocratie thaïlandaise.",
+    "chrf": 48.4,
+    "errors": []
+   },
+   "second": {
+    "output": "La question est celle de la démocratie thaïlandaise.",
+    "chrf": 48.4,
+    "errors": []
+   }
+  },
+  {
+   "id": 103494,
+   "en": "Radiomargarida [pt] makes a counterpoint to the industry's legal arguments:",
+   "reference": "Radiomargarida [en portugais] va à l'encontre des arguments légaux avancés par les industriels :",
+   "reference_remark": "",
+   "main": {
+    "output": "Radiomargarida [pt] contredit les arguments juridiques de l'industrie :",
+    "chrf": 45.9,
+    "errors": []
+   },
+   "second": {
+    "output": "Radiomargarida [pt] fait un contrepoint aux arguments juridiques de l'industrie:",
+    "chrf": 45.1,
+    "errors": []
+   }
+  },
+  {
+   "id": 304645,
+   "en": "Our team from Bishkek also participated.",
+   "reference": "Notre équipe de Bichkek a aussi participé.",
+   "reference_remark": "",
+   "main": {
+    "output": "Notre équipe de Bichkek a également participé.",
+    "chrf": 75.9,
+    "errors": []
+   },
+   "second": {
+    "output": "Notre équipe de Bichkek a également participé.",
+    "chrf": 75.9,
+    "errors": []
+   }
+  },
+  {
+   "id": 176840,
+   "en": "The creator of the Ustream channel received salutations from other cities, where people also followed the Moscow events with great interest.",
+   "reference": "L'initiateur du canal Ustream a été salué par les autres villes, où les événements de Moscou ont également été suivis avec grand intérêt.",
+   "reference_remark": "",
+   "main": {
+    "output": "Le créateur du canal Ustream a reçu des salutations d'autres villes, où les gens ont également suivi les événements de Moscou avec grand intérêt.",
+    "chrf": 71.5,
+    "errors": []
+   },
+   "second": {
+    "output": "Le créateur de la chaîne Ustream a reçu des salutations d'autres villes, où les gens ont également suivi les événements de Moscou avec beaucoup d'intérêt.",
+    "chrf": 58.9,
+    "errors": []
+   }
+  },
+  {
+   "id": 72538,
+   "en": "Aminatou Haidar is a leading activist for independence of the Western Sahara (from Morocco).",
+   "reference": "Aminatou Haidar est une militante de premier plan de l'indépendance du Sahara Occidental (d'origine marocaine).",
+   "reference_remark": "wrong",
+   "main": {
+    "output": "Aminatou Haidar est une militante de premier plan pour l'indépendance du Sahara Occidental (du Maroc).",
+    "chrf": 79.2,
+    "errors": []
+   },
+   "second": {
+    "output": "Aminatou Haidar est une militante de premier plan pour l'indépendance du Sahara Occidental (du Maroc).",
+    "chrf": 79.2,
+    "errors": []
+   }
+  },
+  {
+   "id": 333802,
+   "en": "They carry cell phones, which are normally are not allowed in court, and occupy the majority of available seats inside the poky courtrooms.",
+   "reference": "Ils sont en possession de téléphones portables, qui ne sont normalement pas autorisés dans les tribunaux, et occupent la majorité des sièges disponibles dans les salles d'audience exiguës.",
+   "reference_remark": "",
+   "main": {
+    "output": "Ils portent des téléphones cellulaires, qui ne sont normalement pas autorisés au tribunal, et occupent la majorité des sièges disponibles dans les salles d'audience poky.",
+    "chrf": 73.1,
+    "errors": [
+     {
+      "type": "untranslated",
+      "severity": "major",
+      "pattern": "English word left",
+      "words": "poky"
+     }
+    ]
+   },
+   "second": {
+    "output": "Ils transportent des téléphones portables, qui ne sont normalement pas autorisés au tribunal, et occupent la majorité des sièges disponibles à l'intérieur des salles d'audience poky.",
+    "chrf": 72.9,
+    "errors": [
+     {
+      "type": "untranslated",
+      "severity": "major",
+      "pattern": "English word left",
+      "words": "poky"
+     }
+    ]
+   }
+  },
+  {
+   "id": 294596,
+   "en": "The rebels belong to faction of the outlawed armed separatists group National Democratic Front of Bodoland, which wants a sovereign Bodoland for the Bodo people, who represent 10 percent of the population in the state of Assam.",
+   "reference": "Les rebelles appartiennent à une faction d'un groupe armé clandestin, le Democratic front of Bodoland (le Front démocratique du Bodoland), qui demande la souveraineté pour le Bodoland et le peuple Bodo, qui représente 10 % de la population de l'État d'Assam [Fr].",
+   "reference_remark": "",
+   "main": {
+    "output": "Les rebelles appartiennent à la faction du groupe séparatiste armé interdit Front démocratique national du Bodoland, qui veut un Bodoland souverain pour le peuple Bodo, qui représente 10% de la population dans l'État d'Assam.",
+    "chrf": 61.9,
+    "errors": [
+     {
+      "type": "grammar",
+      "severity": "minor",
+      "pattern": "agreement or small grammar",
+      "words": "à la faction du groupe"
+     }
+    ]
+   },
+   "second": {
+    "output": "Les rebelles appartiennent à la faction du groupe séparatiste armé interdit Front démocratique national de Bodoland, qui veut un Bodoland souverain pour le peuple de Bodo, qui représente 10% de la population dans l'État d'Assam.",
+    "chrf": 61.1,
+    "errors": [
+     {
+      "type": "grammar",
+      "severity": "minor",
+      "pattern": "agreement or small grammar",
+      "words": "à la faction du groupe, le peuple de Bodo"
+     }
+    ]
+   }
+  },
+  {
+   "id": 96443,
+   "en": "I would have to recall from four years of writing a blog, what's the most memorable about that.",
+   "reference": "Il faudrait que je me rappelle, en quatre ans de blogging, le moment le plus inoubliable.",
+   "reference_remark": "",
+   "main": {
+    "output": "Je devrais me rappeler de quatre années d'écriture d'un blog, ce qui est le plus mémorable à ce sujet.",
+    "chrf": 34.0,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "word for word",
+      "words": "what's the most memorable about that"
+     }
+    ]
+   },
+   "second": {
+    "output": "Je dois me rappeler de quatre ans d'écriture d'un blog, ce qui est le plus mémorable à ce sujet.",
+    "chrf": 35.9,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "word for word",
+      "words": "what's the most memorable about that, would have to -> dois"
+     }
+    ]
+   }
+  },
+  {
+   "id": 260259,
+   "en": "In the south, there is Hardamout dance and music, as seen in this YouTube video uploaded by Yemen Reform:",
+   "reference": "Quant au sud, on y chante et danse dans le style Hardamout, comme on peut le voir dans cette vidéo mise en ligne par Yemen Reform:",
+   "reference_remark": "",
+   "main": {
+    "output": "Dans le sud, il y a Hardamout danse et musique, comme le montre cette vidéo YouTube téléchargée par Yemen Reform:",
+    "chrf": 45.4,
+    "errors": [
+     {
+      "type": "word_order",
+      "severity": "major",
+      "pattern": "noun group in English order",
+      "words": "Hardamout danse et musique"
+     },
+     {
+      "type": "terminology",
+      "severity": "minor",
+      "pattern": "wrong sense of a word",
+      "words": "uploaded -> téléchargée"
+     }
+    ]
+   },
+   "second": {
+    "output": "Dans le sud, il y a la danse et la musique Hardamout, comme on le voit dans cette vidéo YouTube téléchargée par Yemen Reform:",
+    "chrf": 55.3,
+    "errors": [
+     {
+      "type": "terminology",
+      "severity": "minor",
+      "pattern": "wrong sense of a word",
+      "words": "uploaded -> téléchargée"
+     }
+    ]
+   }
+  },
+  {
+   "id": 176947,
+   "en": "It symbolises what Guyanese are being forced to accept and live with even as the rest of the world opens up.",
+   "reference": "Elle symbolise ce que les Guyaniens sont obligés d'accepter et de vivre avec même si le reste du monde s'ouvre.",
+   "reference_remark": "",
+   "main": {
+    "output": "Il symbolise ce que les Guyaniens sont forcés d'accepter et de vivre avec, même si le reste du monde s'ouvre.",
+    "chrf": 85.0,
+    "errors": [
+     {
+      "type": "grammar",
+      "severity": "minor",
+      "pattern": "agreement or small grammar",
+      "words": "accepter et de vivre avec"
+     }
+    ]
+   },
+   "second": {
+    "output": "Il symbolise ce que les Guyanais sont forcés d'accepter et de vivre avec alors même que le reste du monde s'ouvre.",
+    "chrf": 74.0,
+    "errors": [
+     {
+      "type": "name",
+      "severity": "major",
+      "pattern": "name changed",
+      "words": "Guyanese -> Guyanais (people of French Guiana)"
+     },
+     {
+      "type": "grammar",
+      "severity": "minor",
+      "pattern": "agreement or small grammar",
+      "words": "accepter et de vivre avec"
+     }
+    ]
+   }
+  },
+  {
+   "id": 79122,
+   "en": "He suggested that his readers contribute to a YMCA relief drive.",
+   "reference": "Il a proposé que ses lecteurs apportent leur contribution à une opération de collecte du YMCA.",
+   "reference_remark": "",
+   "main": {
+    "output": "Il a suggéré que ses lecteurs contribuent à un entraînement de soulagement du YMCA.",
+    "chrf": 39.5,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "wrong sense of a word",
+      "words": "relief drive -> entraînement de soulagement"
+     }
+    ]
+   },
+   "second": {
+    "output": "Il a suggéré que ses lecteurs contribuent à une campagne de secours du YMCA.",
+    "chrf": 40.7,
+    "errors": []
+   }
+  },
+  {
+   "id": 134167,
+   "en": "WARNING: This link shows a very graphic photo of a youth protester, witnesses say was killed by a sniper.",
+   "reference": "Photo de @amtphoto. Attention : Ce lien mène à une photo crue et pouvant choquer d'un jeune manifestant abattu, selon des témoins, par un tireur embusqué.",
+   "reference_remark": "adds or drops content",
+   "main": {
+    "output": "AVERTISSEMENT: Ce lien montre une photo très graphique d'un jeune manifestant, des témoins disent avoir été tué par un tireur d'élite.",
+    "chrf": 43.0,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "false friend",
+      "words": "graphic -> graphique"
+     },
+     {
+      "type": "grammar",
+      "severity": "major",
+      "pattern": "sentence structure lost",
+      "words": "des témoins disent avoir été tué"
+     }
+    ]
+   },
+   "second": {
+    "output": "AVERTISSEMENT: Ce lien montre une photo très graphique d'un jeune manifestant, selon des témoins, tué par un tireur d'élite.",
+    "chrf": 47.1,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "false friend",
+      "words": "graphic -> graphique"
+     }
+    ]
+   }
+  },
+  {
+   "id": 33945,
+   "en": "This decision, if made, would possible add a geopolitical component to the whole controversy.",
+   "reference": "Si cette décision se concrétisait, cela ajouterait probablement une composante géopolitique à toutes ces affaires controversées.",
+   "reference_remark": "",
+   "main": {
+    "output": "Cette décision, si elle était prise, pourrait ajouter une composante géopolitique à toute la controverse.",
+    "chrf": 54.6,
+    "errors": []
+   },
+   "second": {
+    "output": "Cette décision, si elle était prise, ajouterait une composante géopolitique à toute la controverse.",
+    "chrf": 56.9,
+    "errors": []
+   }
+  },
+  {
+   "id": 156247,
+   "en": "Something happened that prevented Nemtsov and Milov from following the court's decision properly.",
+   "reference": "Il s'est passé quelque chose qui a empêché Nemtsov et Milov de respecter la décision du tribunal.",
+   "reference_remark": "",
+   "main": {
+    "output": "Il s'est passé quelque chose qui a empêché Nemtsov et Milov de suivre correctement la décision du tribunal.",
+    "chrf": 86.6,
+    "errors": []
+   },
+   "second": {
+    "output": "Quelque chose s'est produit qui a empêché Nemtsov et Milov de suivre correctement la décision du tribunal.",
+    "chrf": 71.6,
+    "errors": []
+   }
+  },
+  {
+   "id": 174360,
+   "en": "Trade is abundant while those lucky people who still own livestock sell milk and cheese, tailors with a few bits of extra fabric make garments, basket weavers once again take to their craft, and whoever has the means to buy seeds, grows a garden and sells the vegetables, etc.",
+   "reference": "Le commerce y est florissant, ceux qui ont encore la chance de posséder des bêtes vendent du lait et du fromage, les tailleurs à qui il reste quelques bouts de tissu fabriquent des vêtements, les vanniers reprennent leurs activités et quiconque a les moyens de s'acheter des graines cultive un jardin et vend des légumes etc.",
+   "reference_remark": "",
+   "main": {
+    "output": "Le commerce est abondant tandis que les chanceux qui possèdent encore du bétail vendent du lait et du fromage, les tailleurs avec quelques morceaux de tissu supplémentaire font des vêtements, les tisserands de paniers prennent à nouveau à leur artisanat, et quiconque a les moyens d'acheter des semences, cultive un jardin et vend les légumes, etc.",
+    "chrf": 61.4,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "word for word",
+      "words": "take to their craft -> prennent à leur artisanat"
+     },
+     {
+      "type": "terminology",
+      "severity": "minor",
+      "pattern": "fixed term missed",
+      "words": "basket weavers -> tisserands de paniers"
+     }
+    ]
+   },
+   "second": {
+    "output": "Le commerce est abondant tandis que les chanceux qui possèdent encore du bétail vendent du lait et du fromage, les tailleurs avec quelques morceaux de tissu supplémentaire fabriquent des vêtements, les tisserands de paniers reprennent leur métier, et quiconque a les moyens d'acheter des semences, cultive un jardin et vend les légumes, etc.",
+    "chrf": 65.9,
+    "errors": [
+     {
+      "type": "terminology",
+      "severity": "minor",
+      "pattern": "fixed term missed",
+      "words": "basket weavers -> tisserands de paniers"
+     }
+    ]
+   }
+  },
+  {
+   "id": 289100,
+   "en": "In addition to Grani.ru, EJ.ru, Kasparov.ru, and Alexey Navalny's LiveJournal blog [Global Voices report], today some ISPs also blocked the website of the liberal radio station Echo Moskvy (Moscow's Echo).",
+   "reference": "S'ajoutant à Grani.ru, EJ.ru, Kasparov.ru, et au blog d'Alexeï Navalny sur LiveJournal [article de Global Voices], certains FAI ont aussi bloqué aujourd'hui le site de la station de radio libérale Echo Moskvy (Echo de Moscou).",
+   "reference_remark": "",
+   "main": {
+    "output": "Outre Grani.ru, EJ.ru, Kasparov.ru et le blog LiveJournal d'Alexey Navalny [Global Voices report], certains FAI ont également bloqué aujourd'hui le site de la station de radio libérale Echo Moskvy (Echo de Moscou).",
+    "chrf": 74.9,
+    "errors": [
+     {
+      "type": "untranslated",
+      "severity": "minor",
+      "pattern": "English word left",
+      "words": "Global Voices report"
+     }
+    ]
+   },
+   "second": {
+    "output": "En plus de Grani.ru, EJ.ru, Kasparov.ru et le blog LiveJournal d'Alexey Navalny [rapport Global Voices], aujourd'hui certains FAI ont également bloqué le site Web de la station de radio libérale Echo Moskvy (Écho de Moscou).",
+    "chrf": 69.0,
+    "errors": []
+   }
+  },
+  {
+   "id": 192334,
+   "en": "Before you support IC, get the facts straight. http://bit.ly/Anf4Sd #StopIC #StopKony",
+   "reference": "Avant de soutenir IC, vérifiez les faits. http://bit.ly/Anf4Sd #StopIC #StopKony",
+   "reference_remark": "",
+   "main": {
+    "output": "Avant de soutenir IC, obtenez les faits directement. http://bit.ly/Anf4Sd #StopIC #StopKony",
+    "chrf": 81.9,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "word for word",
+      "words": "get the facts straight -> obtenez les faits directement"
+     }
+    ]
+   },
+   "second": {
+    "output": "Avant de soutenir IC, obtenez les faits directement. http://bit.ly/Anf4Sd StopIC StopKony",
+    "chrf": 72.2,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "word for word",
+      "words": "get the facts straight -> obtenez les faits directement"
+     },
+     {
+      "type": "name",
+      "severity": "minor",
+      "pattern": "@ or # dropped",
+      "words": "#StopIC #StopKony"
+     }
+    ]
+   }
+  },
+  {
+   "id": 320750,
+   "en": "See how they don't identify with the people at all.  They're an anti-people, hating what most Russians value and hold dear.",
+   "reference": "Lisez comment ils ne s'identifient pas au peuple - ils sont anti-peuple, et haïssent ce que l'écrasante majorité des Russes estime et honore.",
+   "reference_remark": "",
+   "main": {
+    "output": "Voyez comment ils ne s'identifient pas au peuple du tout. Ils sont un anti-peuple, haïssant ce que la plupart des Russes valorisent et tiennent cher.",
+    "chrf": 60.1,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "word for word",
+      "words": "hold dear -> tiennent cher"
+     }
+    ]
+   },
+   "second": {
+    "output": "Voyez comment ils ne s'identifient pas du tout aux gens. C'est un anti-peuple, qui déteste ce que la plupart des Russes apprécient et chérissent.",
+    "chrf": 50.1,
+    "errors": []
+   }
+  },
+  {
+   "id": 236121,
+   "en": "He walked in order to “show that we do care and we need a change to happen.”",
+   "reference": "Il a marché pour “montrer que nous sommes préoccupés par la situation et parce que nous avons besoin d'un changement.”",
+   "reference_remark": "",
+   "main": {
+    "output": "Il a marché pour montrer qu'on s'en soucie et qu'on a besoin d'un changement.",
+    "chrf": 44.5,
+    "errors": [
+     {
+      "type": "omission",
+      "severity": "minor",
+      "pattern": "quotes or brackets dropped",
+      "words": "quotes"
+     }
+    ]
+   },
+   "second": {
+    "output": "Il a marché afin de « montrer que nous nous soucions et que nous avons besoin d’un changement pour arriver. »",
+    "chrf": 54.6,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "sentence structure lost",
+      "words": "a change to happen -> un changement pour arriver"
+     }
+    ]
+   }
+  },
+  {
+   "id": 169025,
+   "en": "“We don't have the same opportunities as heterosexuals or even gays.",
+   "reference": "« Nous n'avons pas les mêmes possibilités que les hétérosexuels ou même les gays.",
+   "reference_remark": "",
+   "main": {
+    "output": "Nous n'avons pas les mêmes opportunités que les hétérosexuels ou même les gays.",
+    "chrf": 83.4,
+    "errors": [
+     {
+      "type": "omission",
+      "severity": "minor",
+      "pattern": "quotes or brackets dropped",
+      "words": "opening quote"
+     }
+    ]
+   },
+   "second": {
+    "output": "\"Nous n'avons pas les mêmes opportunités que les hétérosexuels ou même les homosexuels.",
+    "chrf": 75.3,
+    "errors": []
+   }
+  },
+  {
+   "id": 37014,
+   "en": "This Student Association disapproves the authorities' decision to bury the anonymous martyrs in the grounds of the university, and claims it is an excuse for security forces to maintain their presence in this university, repressing more than ever the student movements.",
+   "reference": "Cette association estudiantine s'insurge contre la décision des autorités iraniennes d'inhumer les “martyrs” inconnus sur le périmètre de l'université et déclare qu'il s'agit d'une excuse pour que les forces de sécurité assurent leur présence dans l'université, afin de réprimer plus que jamais les manifestations des étudiants.",
+   "reference_remark": "",
+   "main": {
+    "output": "Cette Association étudiante désapprouve la décision des autorités d'enterrer les martyrs anonymes dans les terrains de l'université, et prétend que c'est une excuse pour les forces de sécurité de maintenir leur présence dans cette université, réprimant plus que jamais les mouvements étudiants.",
+    "chrf": 55.2,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "word for word",
+      "words": "in the grounds -> dans les terrains"
+     }
+    ]
+   },
+   "second": {
+    "output": "Cette association étudiante désapprouve la décision des autorités d'enterrer les martyrs anonymes dans l'enceinte de l'université, et affirme que c'est une excuse pour les forces de sécurité de maintenir leur présence dans cette université, réprimant plus que jamais les mouvements étudiants.",
+    "chrf": 56.7,
+    "errors": []
+   }
+  },
+  {
+   "id": 266831,
+   "en": "The radio segment was produced at the Free Radios Camp, and broadcast live from the shores of Lake Constance on May 9, 2013.",
+   "reference": "L'enregistrement audio a été produit au Free Radios Camp et retransmis en direct du bord du lac Constance le 9 mai 2013.",
+   "reference_remark": "",
+   "main": {
+    "output": "Le segment radio a été produit au camp des radios libres et diffusé en direct depuis les rives du lac de Constance le 9 mai 2013.",
+    "chrf": 51.5,
+    "errors": [
+     {
+      "type": "name",
+      "severity": "minor",
+      "pattern": "title translated",
+      "words": "Free Radios Camp -> camp des radios libres"
+     }
+    ]
+   },
+   "second": {
+    "output": "Le segment radio a été produit au Free Radios Camp, et diffusé en direct des rives du lac de Constance le 9 mai 2013.",
+    "chrf": 62.2,
+    "errors": []
+   }
+  },
+  {
+   "id": 86053,
+   "en": "Reservations are not a panacea and mere reservation is not going to solve everything… Another risk is that this reservation may extend to perpetuity.",
+   "reference": "Les quotas ne sont pas une panacée et à eux seuls ils ne résoudront pas tout… Un autre risque c'est que ces quotas soient là à perpétuité.",
+   "reference_remark": "",
+   "main": {
+    "output": "Les réserves ne sont pas une panacée et la simple réserve ne résoudra pas tout... Un autre risque est que cette réserve s'étende à perpétuité.",
+    "chrf": 54.9,
+    "errors": [
+     {
+      "type": "terminology",
+      "severity": "major",
+      "pattern": "wrong sense of a word",
+      "words": "reservation (quota) -> réserves"
+     }
+    ]
+   },
+   "second": {
+    "output": "Les réservations ne sont pas une panacée et une simple réservation ne résoudra pas tout... Un autre risque est que cette réservation puisse s’étendre à perpétuité.",
+    "chrf": 54.0,
+    "errors": [
+     {
+      "type": "terminology",
+      "severity": "major",
+      "pattern": "wrong sense of a word",
+      "words": "reservation (quota) -> réservations"
+     }
+    ]
+   }
+  },
+  {
+   "id": 252252,
+   "en": "@kapsology: What use is an anti-rape law if the behavior of police is untrustworthy",
+   "reference": "@kapsology: A quoi sert une loi contre le viol si le comportement de la police n'est pas digne de confiance.",
+   "reference_remark": "",
+   "main": {
+    "output": "@kapsology: À quoi bon une loi anti-viol si le comportement de la police n'est pas digne de confiance",
+    "chrf": 77.0,
+    "errors": []
+   },
+   "second": {
+    "output": "kapsology: Quelle utilisation est une loi anti-viol si le comportement de la police est indigne de confiance",
+    "chrf": 65.2,
+    "errors": [
+     {
+      "type": "grammar",
+      "severity": "major",
+      "pattern": "sentence structure lost",
+      "words": "Quelle utilisation est une loi"
+     },
+     {
+      "type": "name",
+      "severity": "minor",
+      "pattern": "@ or # dropped",
+      "words": "@kapsology"
+     }
+    ]
+   }
+  },
+  {
+   "id": 70791,
+   "en": "In his blog ICTlogy, Ismael Peña-López wonders whether public internet kiosks like telecentres and cybercafés will evolve into enhanced e-centers, “where communities will gather and benefit from several community resources, computers and Internet access among others?",
+   "reference": "Dans son blog ICTlogy, Ismael Peña-López se demande [en anglais] si les points d'accès publics à Internet, comme les télécentres et les cybercafés évolueront en e-centres de seconde génération, “où les communautés se rassembleront et bénéficieront de nombreuses ressources partagées, comme PC et accès Internet, entres autres?",
+   "reference_remark": "",
+   "main": {
+    "output": "Dans son blog ICTlogy, Ismael Peña-López se demande si des kiosques Internet publics tels que les télécentres et les cybercafés évolueront en cybercentres améliorés, où les communautés se rassembleront et bénéficieront de plusieurs ressources communautaires, ordinateurs et accès à Internet, entre autres ?",
+    "chrf": 67.9,
+    "errors": [
+     {
+      "type": "omission",
+      "severity": "minor",
+      "pattern": "quotes or brackets dropped",
+      "words": "opening quote"
+     }
+    ]
+   },
+   "second": {
+    "output": "Dans son blog ICTlogy, Ismael Pea-Lpez se demande si les kiosques Internet publics comme les télécentres et les cybercafés évolueront vers des cybercentres améliorés, « où les communautés se rassembleront et bénéficieront de plusieurs ressources communautaires, d’ordinateurs et d’un accès Internet, entre autres?",
+    "chrf": 66.2,
+    "errors": [
+     {
+      "type": "name",
+      "severity": "major",
+      "pattern": "characters dropped",
+      "words": "Pea-Lpez"
+     }
+    ]
+   }
+  },
+  {
+   "id": 178683,
+   "en": "We find it strange that they are all now in Quelimane and that they have left their alien perks, protocols and privileges, just to step into the filthy and smelly market where we sell and spend most of our lives, imploring us for our vote and promising a paradisaical future that they were never able to provide after so many years in charge of the city.",
+   "reference": "Nous trouvons étrange qu'ils soient tous venus aujourd'hui à Quelimane, abandonnant leurs avantages, leurs privilèges et leur protocole pour entrer dans le marché sale et nauséabond, où nous vendons et passons la plus grande partie de notre vie, pour implorer notre voix et nous promettre un avenir paradisiaque qu'ils n'ont jamais été capables de nous offrir, alors qu'ils dirigent la ville depuis tant d'années.",
+   "reference_remark": "",
+   "main": {
+    "output": "Nous trouvons étrange qu'ils soient tous maintenant à Quelimane et qu'ils aient laissé leurs avantages extraterrestres, protocoles et privilèges, juste pour entrer dans le marché sale et puant où nous vendons et passons la plupart de nos vies, nous implorant pour notre vote et promettant un avenir paradisiaque qu'ils n'ont jamais pu fournir après tant d'années en charge de la ville.",
+    "chrf": 62.1,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "wrong sense of a word",
+      "words": "alien perks -> avantages extraterrestres"
+     }
+    ]
+   },
+   "second": {
+    "output": "Nous trouvons étrange qu'ils soient tous maintenant à Quelimane et qu'ils aient laissé leurs avantages, protocoles et privilèges extraterrestres, juste pour entrer dans le marché sale et malodorant où nous vendons et passons la majeure partie de notre vie, nous implorant de voter et promettant un avenir paradisiaque qu'ils n'ont jamais été en mesure de fournir après tant d'années à la tête de la ville.",
+    "chrf": 63.7,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "wrong sense of a word",
+      "words": "alien perks -> avantages extraterrestres"
+     }
+    ]
+   }
+  },
+  {
+   "id": 175117,
+   "en": "Facebook has also been used for communicating in Timorese languages, as for instance this group in Naueti.",
+   "reference": "Facebook a également été utilisé pour communiquer en langues timoraises, comme par exemple sur le groupe Naueti.",
+   "reference_remark": "",
+   "main": {
+    "output": "Facebook a également été utilisé pour communiquer en langues timoraises, comme par exemple ce groupe à Naueti.",
+    "chrf": 90.7,
+    "errors": [
+     {
+      "type": "name",
+      "severity": "major",
+      "pattern": "name changed",
+      "words": "Naueti, a language, becomes a place"
+     }
+    ]
+   },
+   "second": {
+    "output": "Facebook a également été utilisé pour communiquer dans les langues timoraises, comme par exemple ce groupe à Naueti.",
+    "chrf": 86.1,
+    "errors": [
+     {
+      "type": "name",
+      "severity": "major",
+      "pattern": "name changed",
+      "words": "Naueti, a language, becomes a place"
+     }
+    ]
+   }
+  },
+  {
+   "id": 156051,
+   "en": "It's not like the Republican Wonderland of Texas… where Kenneth Lay of Enron fame (pal of GWB and loudmouthed Born-again “Christian”) didn't serve a day in prison.",
+   "reference": "On est pas au pays des merveilles républicain du Texas… où Kenneth Lay, la célébrité d'Enron (pote de GWB et “chrétien” Born-again tapageur”) n'a pas passé une journée en prison.",
+   "reference_remark": "",
+   "main": {
+    "output": "Ce n'est pas comme le pays des merveilles républicain du Texas... où Kenneth Lay d'Enron (pal de GWB et de Born-en-Chrétien) n'a pas servi un jour en prison.",
+    "chrf": 55.7,
+    "errors": [
+     {
+      "type": "untranslated",
+      "severity": "major",
+      "pattern": "English word left",
+      "words": "pal"
+     },
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "sentence structure lost",
+      "words": "de GWB et de Born-en-Chrétien"
+     },
+     {
+      "type": "omission",
+      "severity": "minor",
+      "pattern": "word or phrase dropped",
+      "words": "loudmouthed, fame"
+     }
+    ]
+   },
+   "second": {
+    "output": "Ce n'est pas comme le pays des merveilles républicain du Texas ... où Kenneth Lay de la renommée Enron (patron de GWB et bruyant Born-again «chrétien») n'a pas servi un jour en prison.",
+    "chrf": 58.3,
+    "errors": [
+     {
+      "type": "meaning",
+      "severity": "major",
+      "pattern": "wrong word",
+      "words": "pal -> patron"
+     },
+     {
+      "type": "meaning",
+      "severity": "minor",
+      "pattern": "word for word",
+      "words": "of Enron fame, serve a day in prison"
+     }
+    ]
+   }
+  },
+  {
+   "id": 184183,
+   "en": "Cartoon shared by Crazy Crab on CartoonMovement.com",
+   "reference": "Un dessin partagé par Crazy Crab surCartoonMovement.com",
+   "reference_remark": "",
+   "main": {
+    "output": "Caricature partagée par Crazy Crab sur CartoonMovement.com",
+    "chrf": 76.9,
+    "errors": []
+   },
+   "second": {
+    "output": "Caricature partagée par Crazy Crab sur CartoonMovement.com",
+    "chrf": 76.9,
+    "errors": []
+   }
+  },
+  {
+   "id": 289504,
+   "en": "While it's true that Twitter is public, over 400 million tweets are sent into the ether every day, with most users never expecting theirs could end up on the front page of the newspaper.",
+   "reference": "S'il est vrai que Twitter est public, avec plus de 400 millions de tweets envoyés tous les jours, la plupart des utilisateurs ne s'attendent pas à ce que leurs tweets se retrouvent sur la première page d'un journal.",
+   "reference_remark": "",
+   "main": {
+    "output": "Alors qu'il est vrai que Twitter est public, plus de 400 millions de tweets sont envoyés chaque jour dans l'éther, la plupart des utilisateurs ne s'attendant jamais à ce que le leur finisse en première page du journal.",
+    "chrf": 68.1,
+    "errors": []
+   },
+   "second": {
+    "output": "S'il est vrai que Twitter est public, plus de 400 millions de tweets sont envoyés dans l'éther chaque jour, la plupart des utilisateurs ne s'attendant jamais à ce que le leur se retrouve sur la première page du journal.",
+    "chrf": 74.8,
+    "errors": []
+   }
+  },
+  {
+   "id": 201013,
+   "en": "The blog Maestroviejo [es] points out that the Occupy movement was also launched in Minneapolis towards the end of 2011 and the beginning of 2012:",
+   "reference": "Le blog Maestroviejo indique que le mouvement Occupy a aussi démarré à Minneapolis fin 2011, début 2012.",
+   "reference_remark": "",
+   "main": {
+    "output": "Le blog Maestroviejo [es] souligne que le mouvement Occupy a également été lancé à Minneapolis vers la fin de 2011 et le début de 2012:",
+    "chrf": 60.4,
+    "errors": []
+   },
+   "second": {
+    "output": "Le blog Maestroviejo souligne que le mouvement Occupy a également été lancé à Minneapolis vers la fin de 2011 et le début de 2012:",
+    "chrf": 60.9,
+    "errors": [
+     {
+      "type": "omission",
+      "severity": "minor",
+      "pattern": "language tag dropped or changed",
+      "words": "[es]"
+     }
+    ]
+   }
+  }
+ ]
+}

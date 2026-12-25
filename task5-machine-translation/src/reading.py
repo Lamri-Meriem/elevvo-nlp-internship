@@ -104,6 +104,9 @@ def count():
         "credit": CREDIT, "note": "A first reading, made during an unattended run and not checked by hand. "
         "The reader did not know which model wrote which text.", "texts": len(texts), "summary": summary, "patterns": patterns,
         "differences": differences, "chrf_by_level": by_level,
+        "serious_without_dropped_letters": {        # a name such as "Medelln" is labelled serious: how much does this rule count?
+            m: sum(any(e["severity"] == "major" and e["pattern"] != "characters dropped" for e in t[m]["errors"]) for t in texts)
+            for m in ("main", "second")},
         "reference_remarks": dict(Counter(t["reference_remark"] for t in texts if t["reference_remark"])), "rows": texts})
     print(differences, by_level, sep="\n")
     for m in summary:

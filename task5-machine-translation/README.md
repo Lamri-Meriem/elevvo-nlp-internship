@@ -4,7 +4,7 @@
 
 This task is a Python project, not a notebook: the code is in `src/`, the tests in `tests/` and the results in `reports/`. The translations were made on a free Kaggle GPU.
 
-**In short:** on 2,887 English sentences from Global Voices, opus-mt-en-fr reaches a BLEU of **34.3** and a chrF of **60.9**. A newer and bigger model looks equal with the default BLEU (+0.4), but it is 2.4 points better once both sides use the same quotes and apostrophes. Neither number shows the most regular error of the second model: it cannot write `@`, `#`, or letters such as `ã` and `ñ`.
+**In short:** on 2,887 English sentences from Global Voices, opus-mt-en-fr reaches a BLEU of **34.3** and a chrF of **60.9**. A newer and bigger model looks equal with the default BLEU (+0.4), but it is 2.4 points better once both sides use the same quotes and apostrophes. Neither number shows the most regular error of the second model: it cannot write `@`, `#`, letters such as `ã` and `ñ`, or some French capitals such as `Ç`.
 
 The short error report is in [reports/error-report.md](reports/error-report.md).
 
@@ -68,7 +68,7 @@ Both have 6 layers on each side. Both use their default beam size (4). Nothing w
 
 ## 6. Results
 
-Corpus scores, with 95% intervals from 1,000 resamples of the sentences.
+Corpus scores, with 95% intervals from 1,000 resamples of the sentences (500 in the explanations below).
 
 | | Sentences | Main model | Second model | Difference |
 |---|---|---|---|---|
@@ -81,20 +81,20 @@ Corpus scores, with 95% intervals from 1,000 resamples of the sentences.
 
 ![Scores](reports/figures/scores.png)
 
-*The second model is clearly better only when both sides use the same quotes, apostrophes and dashes.*
+*With default BLEU the two models look equal. chrF already prefers the second one, and one style of quotes makes the gap clear.*
 
 **SacreBLEU signatures**
 - BLEU: `nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0`
 - chrF: `nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0` (beta 2, so it is chrF2)
 
-**Reference points.** The model cards give a BLEU between 27.5 and 40.0 for the main model on older news tests, and 40.3 for the second one on newsdiscusstest2015. These are other texts, so they cannot be compared directly with my scores.
+**Reference points.** On the same news test (newsdiscusstest2015), the model cards give a BLEU of 40.0 for the main model and 40.3 for the second one. These are other texts, so they cannot be compared directly with my scores.
 
 ### Why the scores change so little, or so much (bonus)
 
 This part was made after the scores were seen. All numbers use one style of quotes and dashes on both sides, except the first point.
 
 **What changes**
-- **BLEU by default: almost nothing (+0.4).** The second model writes the curly apostrophe `’` in 769 sentences, and the references almost never do. BLEU counts these words as wrong. With one style, the difference is +2.4.
+- **BLEU by default: almost nothing (+0.4).** The second model writes the curly apostrophe `’` in 769 sentences, and the references almost never do. BLEU counts these words as wrong. With one apostrophe, the difference is +1.8. With one style for all quotes, dashes and spaces, it is +2.4.
 - **chrF: +0.9 by default, and +1.8 with one style.** An apostrophe is only one character, so chrF hides less of the difference.
 
 **Where the difference comes from**
@@ -105,7 +105,7 @@ This part was made after the scores were seen. All numbers use one style of quot
 | All other sentences | 2,713 | **+2.9** [+2.5, +3.3] | +2.0 [+1.6, +2.4] |
 | Without the 4 runaway outputs of the main model | 2,883 | +2.3 [+2.0, +2.7] | +1.6 [+1.4, +1.8] |
 
-**About a third of the gain comes from the input.** The source text has curly quotes `“ ”`, which the main model does not know. Its model card lists a normalization step, but the Hugging Face version does not do it by default. I translated the same sentences again with simple quotes:
+**About a third of the BLEU gain comes from the input** (a bit less for chrF)**.** The source text has curly quotes `“ ”`, which the main model does not know. Its model card lists a normalization step, but the Hugging Face version does not do it by default. I translated the same sentences again with simple punctuation, mainly simple quotes:
 
 | Simple quotes in the source | Main model | Second model | Difference |
 |---|---|---|---|
@@ -115,17 +115,30 @@ This part was made after the scores were seen. All numbers use one style of quot
 
 **Which errors get better or worse with the second model**
 
-| Better | About the same | Worse |
-|---|---|---|
-| Meaning, in the 100 sentences read (27 → 17) | Terminology (8 → 7) | `@` and `#` (always lost) |
-| Quotation marks lost (195 → 8 of 252) | Grammar (7 → 6) | Foreign letters in names |
-| Runaway outputs (4 → 0) | Negation (rare in both) | Language tags such as `[es]` lost (33 → 74 of 120) |
+| Error type | Main → second | Counted on | Sure? |
+|---|---|---|---|
+| **Better** | | | |
+| Quotation marks lost | 195 → 8 | 252 sentences with a quotation | Yes |
+| Meaning | 27 → 17 | 100 sentences read | A hint (p = 0.013) |
+| Runaway output | 4 → 0 | 2,887 sentences | Too few to be sure |
+| Omission | 12 → 8 | 100 sentences read | No |
+| Word order | 4 → 1 | 100 sentences read | No |
+| **About the same** | | | |
+| Terminology | 8 → 7 | 100 sentences read | No |
+| Grammar | 7 → 6 | 100 sentences read | No |
+| Negation | 1 → 0 | 100 sentences read | Too few to be sure |
+| **Worse** | | | |
+| `@`, `#` or a foreign letter lost | 0 → 157 | 203 sentences | Yes |
+| French word broken at the start: "Être" → "tre", "Ça" → "a" | 0 → 5 | 2,887 sentences | Few, but the cause is known |
+| Named entities | 7 → 14 | 100 sentences read | No (p = 0.09) |
+
+**Caution:** a part of the gain could be memory. See the limits.
 
 ## 7. Error analysis
 
 I counted errors in two ways. The full tables and more examples are in the [error report](reports/error-report.md).
 
-**1. Reading 100 random sentences**, both models, without knowing which model wrote which text. This is a first reading, not checked by hand.
+**1. A first reading of 100 random sentences**, both models, with the model names hidden. The labels were made automatically during an unattended run. **No person has checked them yet.**
 
 ![Reading](reports/figures/reading.png)
 
@@ -136,6 +149,8 @@ I counted errors in two ways. The full tables and more examples are in the [erro
 | Sentences with an error | 57 | 48 |
 | Sentences with a serious error | 25 | 21 |
 
+**Serious** means that the meaning is wrong or lost, or that a name is damaged. **Small** means that the reader still understands. If a dropped letter ("Medelln") counts as small, the second model has 16 serious errors instead of 21.
+
 **2. Automatic checks on all 2,887 sentences**, also run on the human reference as a control.
 
 ![Checks](reports/figures/checks.png)
@@ -144,14 +159,16 @@ I counted errors in two ways. The full tables and more examples are in the [erro
 
 **The errors that repeat**
 
-| Pattern | Where it can happen | Main | Second | Example |
-|---|---|---|---|---|
-| All quotation marks lost | 252 sentences | **195** | 8 | The reader no longer sees who is speaking |
-| `@`, `#` or a foreign letter lost | 203 sentences | 0 | **157** | "São Paulo" → "So Paulo" |
-| Language tag not kept | 120 sentences | 33 | **74** | "[fr]" → "[en]" (main) |
-| Word-for-word translation | 100 read | **12** | 7 | "spread the word" → "répandre le mot" |
-| Wrong sense of a word | 100 read | **9** | 7 | "pool of photos" → "piscine de photos" |
-| Whole sentence missing | 146 with two sentences or more | 7 | 10 | "Pple will starve." is gone |
+| Pattern | Where it can happen | Main | Second | Human | Example |
+|---|---|---|---|---|---|
+| All quotation marks lost | 252 sentences | **195** | 8 | 19 | The reader no longer sees who is speaking |
+| `@`, `#` or a foreign letter lost | 203 sentences | 0 | **157** | 2 | "São Paulo" → "So Paulo" |
+| Language tag changed into another language | 120 sentences | **14** | 1 | 0 | "[fr]" → "[en]" (main) |
+| Whole sentence missing | 146 with two sentences or more | 5 | 9 | 15 flags, not read | "She believes little words will do." is gone (second) |
+| Word-for-word translation | 100 read | **12** | 7 | – | "spread the word" → "répandre le mot" (main) |
+| Wrong sense of a word | 100 read | **9** | 7 | – | "pool of photos" → "piscine de photos" (main) |
+
+The 203 sentences have a sign or a name with any special letter. Some of these letters, such as `é`, are fine for the second model, so it does not fail in all of them.
 
 **Negation** errors are rare but dangerous. The main model turned "its never bad to prepare" into "c'est toujours mal de se préparer". The second one turned "Lawyers Back Candidates" into "les avocats ne peuvent pas soutenir les candidats".
 
@@ -165,7 +182,8 @@ I counted errors in two ways. The full tables and more examples are in the [erro
 
 **The scores may be too high**
 - **The models have probably seen many of these sentences.** 1,893 of the 3,000 English sentences are word for word in the OPUS copy of Global Voices, and 1,701 also have the same French. OPUS is the source of the training data of both models. The model cards do not list the exact texts, so I cannot prove it.
-- With one typography, the main model gets a BLEU of 35.0 on the sentences found in OPUS and 34.2 on the others. The gap is small, but this test is weak: the other sentences can be in the training data with different cuts.
+- **The second model may gain more from this.** With one typography, BLEU is higher on the sentences found in OPUS than on the others: by 0.9 points [-0.5, +2.5] for the main model and by 2.0 points [+0.6, +3.3] for the second one. So its gain is +2.8 on the sentences found in OPUS and +1.7 on the others. chrF does not show this. It is a weak sign, not a proof.
+- This test is not perfect: the other sentences can be in the training data too, cut in a different way.
 
 **The metrics**
 - **One reference per sentence.** A good translation with other words loses points.
@@ -174,8 +192,9 @@ I counted errors in two ways. The full tables and more examples are in the [erro
 
 **The error counts**
 - **100 sentences is a small sample.** Between the two models, only the difference in meaning errors has a p-value below 0.05 (12 sentences against 2, p = 0.013). I tested ten differences, so even this one is a hint and not a proof.
-- **The reading was not fully blind.** Quotes were made the same, but a missing `@` can show which model wrote the text.
-- **The automatic checks miss errors.** They only see what they were written for.
+- **The reading was not fully blind.** The style of quotes was made the same, but a missing `@`, a missing letter or missing quotation marks can show which model wrote the text.
+- **The labels are not stable.** The flags were read twice, and a few verdicts changed. An independent review, also automatic, disagreed with a label in 4 of 20 sentences, and with 3 of about 40 flags. The 3 flags were corrected, the labels of the reading were not.
+- **The automatic checks miss errors.** They only see what they were written for. For example, the check for missing sentences does not see most dialogues.
 
 **The set-up**
 - **The analysis in "Why the scores change" came after the scores.** It explains them, but it was not planned.
@@ -183,13 +202,13 @@ I counted errors in two ways. The full tables and more examples are in the [erro
 
 **What was not checked by hand**
 - The work was done during an unattended run. The choices are listed in [docs/decisions.md](docs/decisions.md) to be reviewed.
-- The paper notes, the error labels and the causes were not verified by hand.
+- No person has checked the error labels, the paper notes or the causes. 30 translations are ready to be judged.
 
 ## 9. What I learned
 
-- **A small choice of characters can hide a real difference.** Two kinds of apostrophe were worth about 2 BLEU points.
+- **A small choice of characters can hide a real difference.** The apostrophe hides 1.4 BLEU points of the difference between the models. Apostrophes, quotes and dashes together hide 2.0.
 - **Look at the vocabulary of a model first.** Two of the biggest errors come from characters that a model does not know.
-- **An error check needs a control.** The human translations raised more "negation lost" flags than the models.
+- **An error check needs a control.** The second model drops the language tag in 63 of 120 sentences. This looked like an error, until the same count on the human translations gave 63 too.
 - **My guess was wrong.** Before the run with simple quotes, I expected a gain of 1 to 2 BLEU points for the main model. It was 0.7.
 
 ## 10. Next steps / bonus

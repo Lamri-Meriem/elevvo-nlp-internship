@@ -1,5 +1,5 @@
 {
- "note": "At most 20 flags per check and model were read, drawn at random with seed 42. 'real' gives the rows judged to be a real error of the type that the check looks for, with a reason. A first reading, made during an unattended run, after the scores were seen, and not checked by hand. Rule for names: a translated or damaged name or title is an error; the normal French form of a place, a person or an army is not.",
+ "note": "At most 20 flags per check and model were read, drawn at random with seed 42. 'real' gives the rows judged to be a real error of the type that the check looks for, with a reason. A first reading, made during an unattended run, after the scores were seen, and not checked by hand. Rule for names: a translated or damaged name or title is an error; the normal French form of a place, a person or an army is not. Three verdicts were corrected after an independent review (rows 174095, 49233 and 327944).",
  "real": {
   "negation_lost": {
    "main": {
@@ -142,7 +142,6 @@
    "main": {
     "261917": "She wrote",
     "196481": "the whole second sentence",
-    "174095": "crowd-sourced is gone",
     "324249": "Pple will starve",
     "96110": "our policy is shameful",
     "240738": "the second sentence"
@@ -153,7 +152,6 @@
     "96110": "our policy is shameful",
     "198079": "the sentence on South Koreans",
     "255709": "the last question",
-    "49233": "According to the group's statement",
     "4618": "the first sentence",
     "240738": "the second sentence",
     "331189": "the first sentence",
@@ -168,7 +166,8 @@
     "255663": "bawling about is gone"
    },
    "second": {
-    "121158": "Kuwait is gone, and :( becomes :)"
+    "121158": "Kuwait is gone, and :( becomes :)",
+    "327944": "Because of the prestige? is gone"
    }
   },
   "too_long": {

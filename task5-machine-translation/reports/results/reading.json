@@ -244,13 +244,13 @@
     30616,
     324602
    ],
-   "false friend": [
-    279396,
-    134167
-   ],
    "wrong word": [
     279396,
     324602
+   ],
+   "false friend": [
+    279396,
+    134167
    ],
    "attached to the wrong noun": [
     291571,
@@ -475,6 +475,10 @@
     ]
    }
   }
+ },
+ "serious_without_dropped_letters": {
+  "main": 25,
+  "second": 16
  },
  "reference_remarks": {
   "adds or drops content": 8,

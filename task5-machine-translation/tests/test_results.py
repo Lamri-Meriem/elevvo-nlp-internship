@@ -51,3 +51,38 @@ def test_reading_counts():
     assert len(data["rows"]) == data["texts"] == 100
     for m in ("main", "second"):
         assert sum(bool(t[m]["errors"]) for t in data["rows"]) == data["summary"][m]["texts_with_an_error"]
+
+
+def test_headline_with_one_typography():
+    """The +2.4 BLEU of the second model, computed again with sacrebleu itself."""
+    from sacrebleu.metrics import BLEU
+    from src.metrics import same_typography
+    rows = [r for r in saved("translations.json")["rows"] if r["aligned"]]
+    view = saved("metrics.json")["views"]["same_typography"]
+    refs = [[same_typography(r["fr"]) for r in rows]]
+    score = {m: BLEU().corpus_score([same_typography(r[m]) for r in rows], refs).score for m in ("main", "second")}
+    assert all(abs(score[m] - view[m]["bleu"]["score"]) < 0.02 for m in score)
+
+
+def test_flags_and_checks_agree():
+    checks, flags = saved("checks.json")["checks"], saved("flags_read.json")["checks"]
+    for name, by_model in flags.items():
+        for m, v in by_model.items():
+            assert v["read"] == min(20, checks[name][m]["flagged"]) and v["real"] == len(v["real_errors"]) <= v["read"]
+
+
+def test_checks_match_the_translations():
+    from src.checks import applies, check
+    rows = [r for r in saved("translations.json")["rows"] if r["aligned"]]
+    checks, ok = saved("checks.json")["checks"], [applies(r["en"], r["fr"]) for r in rows]
+    for m in ("main", "second"):
+        found = [check(r["en"], r[m], r["fr"]) for r in rows]
+        for name in ("negation_lost", "name_changed", "characters_dropped", "sentence_missing"):
+            assert sum(bool(f.get(name)) and a.get(name, True) for f, a in zip(found, ok)) == checks[name][m]["flagged"]
+
+
+def test_explanation_matches_the_translations():
+    from src.explain import broken_starts, language_tags, quotes_dropped
+    rows, out = [r for r in saved("translations.json")["rows"] if r["aligned"]], saved("explain.json")
+    assert out["language_tags"] == language_tags(rows) and out["quotes_dropped"] == quotes_dropped(rows)
+    assert out["broken_starts"] == broken_starts(rows)

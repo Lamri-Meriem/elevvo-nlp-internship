@@ -113,16 +113,140 @@
  },
  "language_tags": {
   "sentences": 120,
+  "fr": {
+   "kept": 57,
+   "another_language": 0,
+   "gone": 63
+  },
   "main": {
    "kept": 87,
-   "became_another_language": 14,
-   "gone_or_rewritten": 19
+   "another_language": 14,
+   "gone": 19
   },
   "second": {
-   "kept": 46,
-   "became_another_language": 1,
-   "gone_or_rewritten": 73
+   "kept": 56,
+   "another_language": 1,
+   "gone": 63
   }
+ },
+ "one_change_at_a_time": {
+  "nothing": {
+   "main": 34.28,
+   "second": 34.7,
+   "second_minus_main": 0.42
+  },
+  "only apostrophes": {
+   "main": 34.28,
+   "second": 36.09,
+   "second_minus_main": 1.81
+  },
+  "only double quotes": {
+   "main": 34.33,
+   "second": 35.36,
+   "second_minus_main": 1.03
+  },
+  "everything": {
+   "main": 34.73,
+   "second": 37.13,
+   "second_minus_main": 2.41
+  }
+ },
+ "opus_gap": {
+  "sentences": [
+   1843,
+   1044
+  ],
+  "main": {
+   "bleu": {
+    "gap": 0.87,
+    "interval": [
+     -0.47,
+     2.49
+    ]
+   },
+   "chrf": {
+    "gap": 1.38,
+    "interval": [
+     0.13,
+     2.83
+    ]
+   }
+  },
+  "second": {
+   "bleu": {
+    "gap": 1.98,
+    "interval": [
+     0.56,
+     3.31
+    ]
+   },
+   "chrf": {
+    "gap": 1.11,
+    "interval": [
+     -0.01,
+     2.1
+    ]
+   }
+  },
+  "second_minus_main": {
+   "bleu": {
+    "gap": 1.11,
+    "interval": [
+     0.01,
+     1.84
+    ]
+   },
+   "chrf": {
+    "gap": -0.27,
+    "interval": [
+     -1.35,
+     0.46
+    ]
+   }
+  }
+ },
+ "broken_starts": {
+  "fr": [
+   {
+    "id": 163721,
+    "starts": "tout détenu ayant des enfants a le droit"
+   },
+   {
+    "id": 40383,
+    "starts": "on ne sait pas vraiment ce que veut fair"
+   },
+   {
+    "id": 13651,
+    "starts": "djdrive (Misha Tavkhelidze), un Géorgien"
+   },
+   {
+    "id": 9063,
+    "starts": "mnog, sur Live Journal a passé la nuit à"
+   }
+  ],
+  "main": [],
+  "second": [
+   {
+    "id": 283556,
+    "starts": "a fait partie du processus."
+   },
+   {
+    "id": 54374,
+    "starts": "a semble fonctionner pour d'autres pays."
+   },
+   {
+    "id": 161116,
+    "starts": "tre enseignant présente un avantage pour"
+   },
+   {
+    "id": 197776,
+    "starts": "tre avec tant de gens que je respecte, e"
+   },
+   {
+    "id": 168826,
+    "starts": "a fait tellement longtemps que je n'ai p"
+   }
+  ]
  },
  "french_capital_that_second_cannot_write": {
   "fr": 6,

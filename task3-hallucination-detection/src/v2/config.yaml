@@ -1,0 +1,14 @@
+# Version 2 settings (docs/v2-plan.md). Version 1 settings stay in config.yaml.
+seed: 42
+new_test_main_records: 1500
+read_two_sentence_check: [2960, 6504, 380, 3581, 9707, 1918, 1444, 261, 2747, 547, 8787,
+  4380, 656, 4429, 8877, 1228, 9090, 4619, 6651, 3125, 9588, 5323, 6242, 9367, 6817,
+  2080, 3911, 136, 6353, 1338, 5984, 3683, 540, 273, 6174, 8489, 8133, 4452, 7988, 4590]
+min_precision: {rule70: 0.70, rule90: 0.90}
+miss_cost: 10                  # the only one that decides anything
+miss_cost_for_information: [5, 20]
+nli_min_gain: 0.05             # idea 2 needs at least this AUROC gain
+folds: 5
+bootstrap_samples: 1000
+template: 'The answer to the question "{question}" is "{answer}".'
+tracking_project: hallucination-detection-v2

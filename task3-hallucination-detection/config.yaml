@@ -1,0 +1,37 @@
+# Single source of settings. Values marked "null" are decided in later phases.
+seed: 42
+
+data:
+  dataset: pminervini/HaluEval
+  config: qa
+  revision: 12a856119f03975a94509091e8cada3e6be6ead7
+  file: qa/data-00000-of-00001.parquet
+  sha256: 1b7118e6dcc3881e5fc87b77b48d9334f0a24d51073ea9dc05baf5a74814580f
+  split_by: record      # both answers of a record stay in the same split
+  labels:
+    right_answer: 0
+    hallucinated_answer: 1
+  split_fractions:      # the rest is training
+    validation: 0.20
+    test: 0.20
+  similar_length:       # docs/decisions.md, decision 3
+    max_word_gap: 1
+    secondary_max_word_gap: 0
+  read_records: [6252, 4684, 1731, 4742, 4521, 5011]  # read by hand, never in test
+
+evaluation:
+  min_precision: 0.70   # docs/decisions.md, decision 1
+  bootstrap_samples: 1000
+
+review:                 # docs/decisions.md, decision 14
+  model: tfidf_classifier
+  threshold: 0.0312091619571074  # chosen on validation only
+
+tracking:
+  project: hallucination-detection
+  dir: .trackio         # used as TRACKIO_DIR, local only
+
+nli:
+  model: cross-encoder/nli-deberta-v3-xsmall
+  revision: a150876415327c80daeff35ca6f68f5ed8cf5c24
+  with_question: true   # chosen on validation, docs/experiments.md

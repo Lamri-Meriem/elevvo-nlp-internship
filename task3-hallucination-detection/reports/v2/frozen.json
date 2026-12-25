@@ -1,0 +1,16 @@
+{
+ "main_model": "not_copied_rule",
+ "compared_with": [
+  "tfidf_classifier@rule70",
+  "tfidf_classifier@rule90",
+  "nli_template",
+  "minicheck"
+ ],
+ "thresholds": {
+  "not_copied_rule": 1.0,
+  "tfidf_classifier@rule70": 0.03388286139614702,
+  "tfidf_classifier@rule90": 0.14136154840690032,
+  "nli_template": 0.9992737537249923,
+  "minicheck": 0.9494888596236706
+ }
+}

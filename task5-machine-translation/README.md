@@ -200,6 +200,11 @@ The 203 sentences have a sign or a name with any special letter. Some of these l
 - **The analysis in "Why the scores change" came after the scores.** It explains them, but it was not planned.
 - **I used the models as Hugging Face gives them.** The run with simple quotes shows that the main scores are a little unfair to the main model (0.7 BLEU with one typography). With other software, more errors may disappear.
 
+**What the installation test covers**
+- The steps of "Run it" were tested from a new copy with new packages, on the same computer: the tests, the charts, `src.errors`, `src.explain`, `src.vocabulary` and `src.normalized`. The saved results stayed the same.
+- `src.data` was not confirmed there: it was stopped because the computer had too little free memory. It uses up to 6 processes.
+- The translations on the GPU, and other systems than Windows 11, were not tested again.
+
 **What was not checked by hand**
 - The work was done during an unattended run. The choices are listed in [docs/decisions.md](docs/decisions.md) to be reviewed.
 - No person has checked the error labels, the paper notes or the causes. 30 translations are ready to be judged.
@@ -246,7 +251,7 @@ The tests check that the saved scores match the saved translations. `src.charts`
 ```
 
 - `src.data` downloads the dataset (58 MB), checks it, and confirms that the same sample comes out. It takes about 4 minutes after the download.
-- The others count the errors and make the explanations again, and overwrite their files in `reports/results/`. Each takes 2 minutes or less.
+- The others count the errors and make the explanations again, and overwrite their files in `reports/results/`. Each takes about 2 minutes or less. `src.vocabulary` needs an internet connection.
 - `python -m src.evaluate` refuses to run, because the scores are already saved.
 - The translations need a GPU. `python -m src.kaggle_jobs build translate` writes the notebook that was used. It needs a file `kaggle_work/user.json` with your Kaggle name: `{"user": "..."}`.
 

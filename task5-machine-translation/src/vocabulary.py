@@ -11,12 +11,21 @@ CHARACTERS = {"signs": "@#%&_[]", "quotes and dots": "'’‘\"“”«»…", "
               "letters of other languages": "áãåíñóõúıışğćčđłńřśšýžşțßø"}
 
 
+def download(url, tries=4):
+    for left in reversed(range(tries)):
+        try:
+            with urllib.request.urlopen(url, timeout=120) as r:
+                return r.read()
+        except OSError:          # a slow connection: try again
+            if not left:
+                raise
+
+
 def main():
     out = {}
     for which, m in load_config()["models"].items():
         url = f"https://huggingface.co/{m['name']}/resolve/{m['revision']}/vocab.json"
-        with urllib.request.urlopen(url, timeout=120) as r:
-            known = set("".join(t for t in json.load(r) if not t.startswith("<")))
+        known = set("".join(t for t in json.loads(download(url)) if not t.startswith("<")))
         out[which] = {"model": m["name"], "missing": {k: "".join(c for c in dict.fromkeys(v) if c not in known) for k, v in CHARACTERS.items()}}
         print(which, out[which]["missing"])
     path = RESULTS / "translations.json"

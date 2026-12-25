@@ -12,9 +12,12 @@ This repository contains my work on the Level 3 (advanced) NLP tasks. Each task 
 | 1 | [Question Answering with Transformers](task1-question-answering/) | DistilBERT, BERT-base, RoBERTa-base (SQuAD v1.1) | Best, RoBERTa-base: EM **82.92** / F1 **90.14** | ✅ Done |
 | 2 | [Text Summarization](task2-summarization/) | BART / T5 | ROUGE – _TBD_ | 🚧 Not started |
 | 3 | [Hallucination Detection](task3-hallucination-detection/) | Not-copied rule, TF-IDF, NLI cross-encoder, MiniCheck | Best, not-copied rule: P **0.96** / R **0.995** / F1 **0.97** | ✅ Done |
+| 4 | [Scientific Concept Coreference](task4-concept-coreference/) | all-mpnet-base-v2 trained on SciCo, SPECTER, exact string | Best, trained model: pairwise P **0.70** / R **0.64** / F1 **0.67** | ✅ Done |
 | 5 | [Machine Translation Evaluation](task5-machine-translation/) | opus-mt-en-fr | BLEU / chrF – _TBD_ | 🚧 Not started |
 
 **About the Task 3 result:** the best model is a one-line rule that flags an answer if it is not copied word for word from the evidence. It wins because right answers in this dataset are mostly copied, not because it understands them, and it is clearly worse than TF-IDF on hard cases. On the same test, TF-IDF reaches F1 0.95, MiniCheck 0.65 and the small NLI cross-encoder 0.28. See the [Task 3 README](task3-hallucination-detection/) for the limits.
+
+**About the Task 4 result:** the task is to group different names of the same scientific concept across papers. On the same test, the exact string reaches F1 0.12, shared words 0.53 and the general model without training 0.60. The final model is still weak when two names share no word (F1 0.16). Task 4 is also a Python project, not a notebook. See the [Task 4 README](task4-concept-coreference/) for the limits.
 
 ## Method used on every task
 
@@ -37,9 +40,11 @@ Notebooks are written to run on Google Colab (free GPU).
 
 Task 3 is separate: it has its own pinned `requirements.txt` and runs on a normal laptop with Python 3.12. Only the MiniCheck comparison was run on a free Kaggle GPU. See [how to run it](task3-hallucination-detection/README.md#run-it).
 
+Task 4 is separate too, with its own pinned `requirements.txt`, and runs on a normal laptop without a GPU. See [how to run it](task4-concept-coreference/README.md#run-it).
+
 ## Reproducibility
 
-Random seeds and samples are given in each task's README. Saved results are in `results/` for Task 1, and in `reports/results/` and `reports/v2/` for Task 3.
+Random seeds and samples are given in each task's README. Saved results are in `results/` for Task 1, and in `reports/results/` and `reports/v2/` for Task 3. For Task 4, they are in `reports/results/`.
 
 ## Author
 

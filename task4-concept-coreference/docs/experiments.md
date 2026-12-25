@@ -134,3 +134,17 @@ cost. This is not a result, because those links also define what is relevant. It
 - **Added after the first freeze commit, before the test run:** every score is also given for the pairs whose papers and
   texts are not in the training split. It is one more way to read the same clusters. No choice changed.
   Guess: the gain is still above zero there, but smaller.
+
+## E. Test results (one run, after the freeze)
+
+| Guess | Result |
+|---|---|
+| F1 of about 0.70 | **Too high.** 0.673 [0.634, 0.708] |
+| The gain over the general model stays above zero | **Right.** +0.076 [+0.051, +0.102] |
+| On papers and texts not in training, the gain is above zero but smaller | **Right.** +0.065 [+0.039, +0.090] |
+| Child links do not beat similarity at the same cost | **Right.** +0.000 [-0.009, +0.010] |
+
+- **Not confirmed:** the validation gains on the hardest 20% of topics (+0.028 [-0.027, +0.089] on test) and on pairs with no
+  shared word (-0.025 [-0.058, +0.009] on test).
+- **Idea 4**, the secondary system: +0.004 [-0.007, +0.016] on all pairs, +0.207 [+0.096, +0.315] on pairs with no shared word.
+- Nothing was changed after this run.

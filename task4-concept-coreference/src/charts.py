@@ -90,7 +90,7 @@ def wording(r, split="test"):
             rounded_bar(ax, (x - 0.075, 0, 0.15, v), color, sideways=False)
             ax.text(x, v + 0.015, f"{v:.2f}", ha="center", color=INK, fontsize=9)
         ax.plot([], [], "s", color=color, markersize=9, label=label)
-    ax.set_xticks(range(len(names)), [NAMES[n] for n in names])
+    ax.set_xticks(range(len(names)), [NAMES[n].replace(" trained", "\ntrained") for n in names])
     ax.tick_params(length=0), ax.grid(axis="y", color=GRID, linewidth=0.8)
     ax.set_ylabel(f"Pairwise F1 on {split}")
     ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0, 0.98), ncols=3, handletextpad=0.3)
@@ -134,13 +134,16 @@ def navigation(r):
         if name == "differences":
             continue
         control = name.startswith("similar")
-        ax.plot(a["papers_opened"], a["recall"], "o", markersize=10, color=ORANGE if control else BLUE,
-                markeredgecolor="white", markeredgewidth=1.5, label="No links, closest mentions" if control else "Clusters and links")
+        # the control is a ring around the point it is compared with, because the two almost coincide
+        style = dict(markersize=17, markerfacecolor="none", markeredgecolor=ORANGE, markeredgewidth=2.5) if control \
+            else dict(markersize=9, color=BLUE)
+        ax.plot(a["papers_opened"], a["recall"], "o", linestyle="none", **style,
+                label="No links, closest mentions" if control else "Clusters and links")
         # links are named above their point, the control below, because the two can almost touch
         ax.annotate("same cost, no links" if control else name, (a["papers_opened"], a["recall"]), ha="center",
-                    xytext=(0, -19 if control else 10), textcoords="offset points", color=INK, fontsize=9)
+                    xytext=(0, -23 if control else 13), textcoords="offset points", color=INK, fontsize=9)
     seen = dict(zip(*ax.get_legend_handles_labels()[::-1]))
-    ax.legend(seen.values(), seen.keys(), frameon=False, loc="lower right")
+    ax.legend(seen.values(), seen.keys(), frameon=False, loc="lower right", labelspacing=0.9)
     ax.set_xlim(0, max(a["papers_opened"] for n, a in r.items() if n != "differences") * 1.15), ax.set_ylim(0, 1)
     ax.grid(color=GRID, linewidth=0.8), ax.tick_params(length=0)
     ax.set_xlabel("Papers opened per search (the cost)"), ax.set_ylabel("Share of the relevant papers found")

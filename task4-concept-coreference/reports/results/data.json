@@ -1,0 +1,92 @@
+{
+ "train": {
+  "topics": 221,
+  "mentions": 10922,
+  "papers": 9020,
+  "words_per_mention_median": 3.0,
+  "clusters": 4079,
+  "clusters_with_one_mention": 2525,
+  "links": 2514,
+  "pairs": 284400,
+  "match_share": 0.12473277074542898,
+  "hard_10_topics": 9,
+  "hard_20_topics": 13,
+  "clues": {
+   "same text": {
+    "in_matches": 0.07904380673169081,
+    "in_other_pairs": 0.0009561074375517222,
+    "f1_alone": 0.14560182781181846
+   },
+   "at least one shared word": {
+    "in_matches": 0.9329649884422394,
+    "in_other_pairs": 0.41731277568433994,
+    "f1_alone": 0.3838329950710351
+   },
+   "same last word": {
+    "in_matches": 0.22329029711901674,
+    "in_other_pairs": 0.09430111760121482,
+    "f1_alone": 0.23691097519029744
+   },
+   "same number of words": {
+    "in_matches": 0.4146980887410498,
+    "in_other_pairs": 0.26980307400592946,
+    "f1_alone": 0.25072861452456835
+   },
+   "same paper": {
+    "in_matches": 0.020211986243445904,
+    "in_other_pairs": 0.002542924403236303,
+    "f1_alone": 0.038941994351509884
+   }
+  }
+ },
+ "validation": {
+  "topics": 100,
+  "mentions": 4873,
+  "papers": 4126,
+  "words_per_mention_median": 3.0,
+  "clusters": 1747,
+  "clusters_with_one_mention": 1062,
+  "links": 1088,
+  "pairs": 124579,
+  "match_share": 0.14061760007705953,
+  "hard_10_topics": 4,
+  "hard_20_topics": 10,
+  "clues": {
+   "same text": {
+    "in_matches": 0.06912889599269323,
+    "in_other_pairs": 0.0010554730480753962,
+    "f1_alone": 0.12854261755652266
+   },
+   "at least one shared word": {
+    "in_matches": 0.8858888000913346,
+    "in_other_pairs": 0.4659212972043975,
+    "f1_alone": 0.3743171046442914
+   },
+   "same last word": {
+    "in_matches": 0.20407580774060965,
+    "in_other_pairs": 0.10289461148317315,
+    "f1_alone": 0.22267899965741692
+   },
+   "same number of words": {
+    "in_matches": 0.39376641169083226,
+    "in_other_pairs": 0.2653814180700722,
+    "f1_alone": 0.2611493904747482
+   },
+   "same paper": {
+    "in_matches": 0.017182326749628954,
+    "in_other_pairs": 0.002456543465874595,
+    "f1_alone": 0.03329277734763854
+   }
+  },
+  "mentions_from_a_training_paper": 0.2109583418838498,
+  "mentions_with_a_training_text": 0.0921403652780628
+ },
+ "test": {
+  "topics": 200,
+  "mentions": 10423,
+  "papers": 8250,
+  "words_per_mention_median": 3.0,
+  "mentions_from_a_training_paper": 0.22632639355271994,
+  "mentions_with_a_training_text": 0.08059100067159167
+ }
+}

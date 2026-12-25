@@ -50,6 +50,12 @@ def read_raw(split):
     return pd.read_parquet(RAW / f"{split}.parquet")
 
 
+def paper_id(metadata, doc):
+    """The paper's Semantic Scholar id. One paper in six has it only at the end of the url."""
+    return (metadata["paper_sha"][doc] or metadata["url"][doc].rstrip("/").split("/")[-1]
+            or metadata["title"][doc] or None)
+
+
 def build_mentions(raw):
     """One row per mention, in the order of flatten_mentions.
 
@@ -59,13 +65,12 @@ def build_mentions(raw):
     rows = []
     for t in raw.itertuples():
         starts = np.cumsum([0] + [len(p) for p in t.tokens])
-        sha = list(t.metadata["paper_sha"])
         for i, ((flat_start, _, cluster), (par, a, b, _)) in enumerate(zip(t.flatten_mentions, t.mentions)):
             start, end = int(starts[par] + a), int(starts[par] + b)
             u, v = next((u, v) for u, v in t.sentences[par] if u <= a < v)
             rows.append({"topic": int(t.id), "mention": i, "text": span_text(t.flatten_tokens, start, end),
                          "sentence": " ".join(t.tokens[par][u:v]), "paragraph": int(par),
-                         "paper": sha[int(t.doc_ids[par])], "start": start, "end": end,
+                         "paper": paper_id(t.metadata, int(t.doc_ids[par])) or f"unknown-{t.id}-{t.doc_ids[par]}", "start": start, "end": end,
                          "offset_fixed": bool(flat_start != start),
                          "cluster": int(cluster), "source": t.source,
                          "hard_10": bool(t.hard_10), "hard_20": bool(t.hard_20)})

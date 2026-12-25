@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from src.data import RAW, SPLITS, load_relations, load_split, normalize, read_raw, span_text
+from src.data import RAW, SPLITS, load_relations, load_split, normalize, paper_id, read_raw, span_text
 
 pytestmark = pytest.mark.skipif(not (RAW / "test.parquet").exists(), reason="run python -m src.data first")
 
@@ -56,3 +56,17 @@ def test_test_answers_are_hidden_before_the_final_run(splits):
 
 def test_normalize():
     assert normalize("Sub - Pixel  CNN's") == "sub pixel cnn s"
+
+
+def test_every_mention_has_a_paper(splits):
+    # An empty id would make different papers look like one paper in the search task.
+    for m in splits.values():
+        assert (m.paper.str.len() > 0).all()
+        assert m.paper.str.startswith("unknown").mean() < 0.001
+
+
+def test_one_paper_id_means_one_title_inside_a_topic():
+    for s in SPLITS:
+        for t in read_raw(s).itertuples():
+            ids = [paper_id(t.metadata, d) or f"unknown-{d}" for d in range(len(t.metadata["title"]))]
+            assert len(set(zip(ids, t.metadata["title"]))) == len(set(ids))

@@ -10,10 +10,11 @@ This repository contains my work on the Level 3 (advanced) NLP tasks. Each task 
 | # | Task | Model(s) | Key metric(s) | Status |
 |---|------|----------|---------------|--------|
 | 1 | [Question Answering with Transformers](task1-question-answering/) | DistilBERT, BERT-base, RoBERTa-base (SQuAD v1.1) | Best, RoBERTa-base: EM **82.92** / F1 **90.14** | ✅ Done |
-| 2 | [Text Summarization](task2-summarization/) | BART / T5 | ROUGE – _TBD_ | 🚧 Not started |
 | 3 | [Hallucination Detection](task3-hallucination-detection/) | Not-copied rule, TF-IDF, NLI cross-encoder, MiniCheck | Best, not-copied rule: P **0.96** / R **0.995** / F1 **0.97** | ✅ Done |
 | 4 | [Scientific Concept Coreference](task4-concept-coreference/) | all-mpnet-base-v2 trained on SciCo, SPECTER, exact string | Best, trained model: pairwise P **0.70** / R **0.64** / F1 **0.67** | ✅ Done |
 | 5 | [Machine Translation Evaluation](task5-machine-translation/) | opus-mt-en-fr, opus-mt-tc-big-en-fr | Main model: BLEU **34.3**, chrF **60.9** (maybe too high: 63% of the sentences are in OPUS, the source of the training data) | ✅ Done |
+
+I chose tasks 1, 3, 4 and 5 of the Level 3 list.
 
 **About the Task 3 result:** the best model is a one-line rule that flags an answer if it is not copied word for word from the evidence. It wins because right answers in this dataset are mostly copied, not because it understands them, and it is clearly worse than TF-IDF on hard cases. On the same test, TF-IDF reaches F1 0.95, MiniCheck 0.65 and the small NLI cross-encoder 0.28. See the [Task 3 README](task3-hallucination-detection/) for the limits.
 

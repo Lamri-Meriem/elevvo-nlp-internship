@@ -1,0 +1,456 @@
+{
+ "system": "general_mention_average",
+ "threshold": 0.71,
+ "counts": {
+  "missed_by_wording": {
+   "some shared words": 2960,
+   "one contains the other": 851,
+   "no shared word": 1698
+  },
+  "false_by_wording": {
+   "one contains the other": 1798,
+   "some shared words": 6119,
+   "no shared word": 157,
+   "same text": 111
+  },
+  "false_by_relation": {
+   "parent and child": 4599,
+   "same parent": 1643,
+   "not linked": 1943
+  }
+ },
+ "examples": [
+  {
+   "error": "missed",
+   "topic": 790,
+   "wording": "some shared words",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "matrix factorization scheme",
+    "sentence": "We then enrich the item and user representations in order to perform rating prediction using a classical matrix factorization scheme .",
+    "paper": "0fdc6989b726c87e38db606740bfd0fce340ae2c",
+    "mention": 4
+   },
+   "b": {
+    "text": "matrix decompose",
+    "sentence": "To verify the ability of matrix decompose , our method is used for image restoration .",
+    "paper": "6c6dd0765a1bf09657be3668e048d6a1a02f82f7",
+    "mention": 24
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 768,
+   "wording": "some shared words",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "autonomous on-road driving",
+    "sentence": "We have chosen autonomous on-road driving , a problem that has already been solved by \" systems \" that are known to be both complex and specified , namely , humans .",
+    "paper": "96aee765e2e17686e0f2e398d194255da64d1c45",
+    "mention": 6
+   },
+   "b": {
+    "text": "autonomous/ automated driving",
+    "sentence": "Current trends in the automotive industry are increasingly focusing on the concept of autonomous/ automated driving .",
+    "paper": "1ee7882a1c276a9dbcd72182f133e7eab304c751",
+    "mention": 13
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 788,
+   "wording": "some shared words",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "optimization problems",
+    "sentence": "However , in practice , due to unpredictable factors , future plans tend to deviate from the solutions obtained in optimization problems .",
+    "paper": "7d40082da45d7f5d2aa9738698db340d3f5a97f0",
+    "mention": 2
+   },
+   "b": {
+    "text": "Foroptimization problems",
+    "sentence": "Foroptimization problems , a very suitable concept is that of approximation algorithms , whereonetriestoobtainprovablygoodsolutionsfortheproblem , inthesensethatthecost of the computed solution is at most a fraction apart from the cost of the optimalone .",
+    "paper": "d814475fc1d6a083977d01c566b64de746b6910e",
+    "mention": 7
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 803,
+   "wording": "some shared words",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "VQA ) models",
+    "sentence": "The motivation for Pythia comes from the following observation – a majority of today ’s Visual Question Answering ( VQA ) models fit a particular design paradigm , with modules for question encoding , image feature extraction , fusion of the two ( typically with attention ) , and classification over the space of answers .",
+    "paper": "",
+    "mention": 16
+   },
+   "b": {
+    "text": "VQA DATASET ANALYSIS",
+    "sentence": "Abstract Scenes section : VQA DATASET ANALYSIS In this section , we provide an analysis of the questions and answers in the VQA train dataset .",
+    "paper": "",
+    "mention": 18
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 770,
+   "wording": "one contains the other",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "visual tracking problem",
+    "sentence": "Although the existing correlation filter based on trackers has appeared to be more excellent in the visual tracking problem , there is still tremendous space for the improvement of the tracking performance , especially in the occlusion situation which is often ignored due to the difficulty in detection and processing .",
+    "paper": "1867ce7bf62e7213fb7065ccaa672c55f2735dce",
+    "mention": 2
+   },
+   "b": {
+    "text": "visual based tracking",
+    "sentence": "Target tracking is one of the most widely used applications of UAVs and visual based tracking is the main method for non-cooperative tracking .",
+    "paper": "c4b634f5274b9ed2d49d00a5bec44f86ad532cd6",
+    "mention": 8
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 808,
+   "wording": "one contains the other",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "dialog system",
+    "sentence": "The augmented corpus is used for building improved models and self-evolution of the dialog system is possible by replacing the old models .",
+    "paper": "b3697506aa2c378e5409239cda9b67c9c334d255",
+    "mention": 0
+   },
+   "b": {
+    "text": "dialog",
+    "sentence": "Output Module for dialog .",
+    "paper": "",
+    "mention": 12
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 826,
+   "wording": "one contains the other",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "Type-I error",
+    "sentence": "Focusing on the binomial model , we demonstrate that the proposed imputed Girshick test achieves Type-I error and power control with both a fixed allocation ratio and an adaptive allocation such as Thompson Sampling through extensive experiments .",
+    "paper": "7f83d2056ebc85eede3ab146229461780d9f012e",
+    "mention": 37
+   },
+   "b": {
+    "text": "type I error rates",
+    "sentence": "When the sample sizes are unbalanced , the peaks of the type I error rates occur at the extremes of the nuisance parameter . But , the type I error rates of the three tests are close to the nominal level in most values of the nuisance parameter except the extremes .",
+    "paper": "d3ff29525f1a010364be12cb7fc92f15d0aaa7c8",
+    "mention": 43
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 824,
+   "wording": "one contains the other",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "Long Term Term Memory",
+    "sentence": "LSTM ( Long Term Term Memory ) and similar RNN ( Recurrent Neural Network ) models make it possible to evaluate a single network packet with previous and subsequent network packets , providing significant advantages over other machine learning algorithms .",
+    "paper": "58049e2fb696f324c18deb20a28396453d8a3c7f",
+    "mention": 41
+   },
+   "b": {
+    "text": "Long Short - Term Memory ( LSTM )",
+    "sentence": "Long Short - Term Memory ( LSTM ) is one of the most frequently used variants of recurrent neural networks .",
+    "paper": "",
+    "mention": 44
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 787,
+   "wording": "no shared word",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "question answering",
+    "sentence": "We argue that turning points and the segmentation they provide can facilitate processing long , complex narratives , such as screenplays , for summarization and question answering .",
+    "paper": "329dd1f97576416b60a19074c94726fc0faf8041",
+    "mention": 0
+   },
+   "b": {
+    "text": "questioning-answer system",
+    "sentence": "Technology of name disambiguation can be applied in web searching , information extraction , translation system , questioning-answer system , and so on .",
+    "paper": "03cbf5ea112cd2ed55c69beea33c60dcf6421be8",
+    "mention": 11
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 745,
+   "wording": "no shared word",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "NLI methods",
+    "sentence": "Our evaluation metrics leads to some interesting understandings of recent published NLI methods .",
+    "paper": "ae61187c6603eef740e221a439a0c51b03989607",
+    "mention": 16
+   },
+   "b": {
+    "text": "Natural Language Inference recognition",
+    "sentence": "Recognizing Textual Entailment , also known as Natural Language Inference recognition , aims to identify if it is possible to infer the meaning of a text from another fragment of text .",
+    "paper": "4e753b97b26ce719ed1685d41da9edf3f54a88af",
+    "mention": 39
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 826,
+   "wording": "no shared word",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "false-negative approach",
+    "sentence": "In this paper , we suggest a method for a false-negative approach based on the Chernoff bound for efficient analysis of the data stream .",
+    "paper": "820ece59a2d3f8551023badbb54d2da0b007b331",
+    "mention": 31
+   },
+   "b": {
+    "text": "type II error assessment",
+    "sentence": "This method provides a means to quantitatively express alternative hypotheses for fMRI , thus allowing type II error assessment prior to the collection of fMRI data .",
+    "paper": "570fb55a8146377e926d769ec2d04af6f41ba6fe",
+    "mention": 58
+   }
+  },
+  {
+   "error": "missed",
+   "topic": 746,
+   "wording": "no shared word",
+   "gold_relation": "same concept",
+   "a": {
+    "text": "nonparametric classification scheme",
+    "sentence": "Kohonen ’s Learning Vector Quantization is a nonparametric classification scheme which classifies observations by comparing them to k templates called Voronoi vectors .",
+    "paper": "65f5683c83c1571a3d2c7ee8a91bd3a05ec9a4b5",
+    "mention": 70
+   },
+   "b": {
+    "text": "non - parametric discriminator",
+    "sentence": "However , it in turn requires a non - parametric discriminator to prove the distributional consistency between generated and real samples by assuming the model has infinite capacity ( see Section 4 of ) .",
+    "paper": "",
+    "mention": 75
+   }
+  },
+  {
+   "error": "false",
+   "topic": 827,
+   "wording": "some shared words",
+   "gold_relation": "parent and child",
+   "a": {
+    "text": "multi-person pose-tracking problem",
+    "sentence": "KeyTrack is a top-down approach that learns spatio-temporal pose relationships by modeling the multi-person pose-tracking problem as a novel Pose Entailment task using a Transformer based architecture .",
+    "paper": "0fdd9be2330e69c27bcecbd6371468a473bf5c35",
+    "mention": 13
+   },
+   "b": {
+    "text": "single- and multi-person pose estimation",
+    "sentence": "Comprehensive experiments on benchmarks LIP and extended PASCAL-Person-Part show that the proposed Parsing Induced Learner can improve performance of both single- and multi-person pose estimation to new state-of-the-art .",
+    "paper": "dce84034bf4a8139ec8676fda4d5eb43cbeb6a2d",
+    "mention": 16
+   }
+  },
+  {
+   "error": "false",
+   "topic": 822,
+   "wording": "some shared words",
+   "gold_relation": "parent and child",
+   "a": {
+    "text": "Object Detection problem",
+    "sentence": "As these objects consist only of small structures that are spread across large parts of the image , this gives rise to a challenging Object Detection problem .",
+    "paper": "9988dc600334cd203f4b5f0235235e835866ed4e",
+    "mention": 1
+   },
+   "b": {
+    "text": "object detection in photographs",
+    "sentence": "CNNs have massively improved performance in object detection in photographs .",
+    "paper": "e908701577d6ea64bba52f32a8cd0bf2e1319178",
+    "mention": 46
+   }
+  },
+  {
+   "error": "false",
+   "topic": 801,
+   "wording": "one contains the other",
+   "gold_relation": "parent and child",
+   "a": {
+    "text": "few-shot regression",
+    "sentence": "We demonstrate that this approach leads to state-of-the-art performance on two few-shot image classification benchmarks , produces good results on few-shot regression , and accelerates fine-tuning for policy gradient reinforcement learning with neural network policies .",
+    "paper": "c889d6f98e6d79b89c3a6adf8a921f88fa6ba518",
+    "mention": 36
+   },
+   "b": {
+    "text": "homogeneous few-shot regression tasks",
+    "sentence": "We present a general approach that utilizes the concept of color temperature to frame color constancy as a set of distinct , homogeneous few-shot regression tasks , each associated with an intuitive physical meaning .",
+    "paper": "479bb9c4a3e6d5a28a2778333b2017527d1fb3df",
+    "mention": 41
+   }
+  },
+  {
+   "error": "false",
+   "topic": 748,
+   "wording": "one contains the other",
+   "gold_relation": "parent and child",
+   "a": {
+    "text": "SoftMax",
+    "sentence": "Two learning strategies ( e -greedy and SoftMax ) are adapted to the problem domain and used for tests and comparisons .",
+    "paper": "bf424a99aa35941e58e315f0050024fbc77906d1",
+    "mention": 1
+   },
+   "b": {
+    "text": "AM-Softmax",
+    "sentence": "For distance-based problems , one new Softmax based loss function called Additive Margin Softmax ( AM-Softmax ) is proving to be a better choice than the traditional Softmax .",
+    "paper": "ac98e77fe4b17f848f32549b9dd7a02a35c78fbb",
+    "mention": 6
+   }
+  },
+  {
+   "error": "false",
+   "topic": 804,
+   "wording": "one contains the other",
+   "gold_relation": "same parent",
+   "a": {
+    "text": "3D facial recognition",
+    "sentence": "Then we propose in this paper a new method of 3D facial recognition based on information fusion .",
+    "paper": "7e6e4ccc1d9dc8ff4f60d25e6561c4c395c27671",
+    "mention": 25
+   },
+   "b": {
+    "text": "3D facial shape recognition",
+    "sentence": "The paper presents a novel method for 3D facial shape recognition .",
+    "paper": "dc26e09025457d15fe4f42e6de18cbf56b62d9ea",
+    "mention": 32
+   }
+  },
+  {
+   "error": "false",
+   "topic": 751,
+   "wording": "some shared words",
+   "gold_relation": "same parent",
+   "a": {
+    "text": "subgraph homomorphism",
+    "sentence": "Additionally , from a more formal point of view , polynomial-time algorithms for performing complex graph-based operations ( e.g. , comparing workflows , which is directly related to the problem of subgraph homomorphism ) can be designed when workflows have SP-structures while such operations are related to an NP-hard problem for DAG structures without any restriction on their structures .",
+    "paper": "efac2dad6e61f8204c7d3ce77d60472e218ba18f",
+    "mention": 28
+   },
+   "b": {
+    "text": "subgraph isomorphism finding",
+    "sentence": "For a given query graph , the aim of subgraph isomorphism finding in a data graph is to identify all its subgraphs that are isomorphic to the query graph , and it has become the central problem for querying large graphs .",
+    "paper": "f93c76d6090cd17fde336a87ffaab9819be90082",
+    "mention": 34
+   }
+  },
+  {
+   "error": "false",
+   "topic": 816,
+   "wording": "some shared words",
+   "gold_relation": "same parent",
+   "a": {
+    "text": "Acute stroke lesion segmentation",
+    "sentence": "BACKGROUND AND OBJECTIVES Acute stroke lesion segmentation is of paramount importance as it can aid medical personnel to render a quicker diagnosis and administer consequent treatment .",
+    "paper": "61afd3537045697d1ca80ef93244f055345880dd",
+    "mention": 28
+   },
+   "b": {
+    "text": "acute stroke lesion detection",
+    "sentence": "Purpose The aim of this study was to investigate if 3D convolutional deep neural network implementation DeepMedic [ 1 ] could be applied to computed tomography angiography ( CTA ) images in acute stroke lesion detection .",
+    "paper": "323fc1d3fb8783e6e9e7619fa60619ebf477c15b",
+    "mention": 32
+   }
+  },
+  {
+   "error": "false",
+   "topic": 833,
+   "wording": "some shared words",
+   "gold_relation": "same parent",
+   "a": {
+    "text": "L2 norm regularization",
+    "sentence": "subsection : Regularization We use L2 norm regularization on the convolutional kernel parameters with a weight of .",
+    "paper": "",
+    "mention": 32
+   },
+   "b": {
+    "text": "block-L1 regularization",
+    "sentence": "We consider block-L1 regularization for each set of features associated with an edge , and formalize an efficient projection method to find the globally optimal penalized maximum likelihood solution .",
+    "paper": "72d37fe8fa4b453bded018ca2b7ee6e21f80d723",
+    "mention": 36
+   }
+  },
+  {
+   "error": "false",
+   "topic": 749,
+   "wording": "some shared words",
+   "gold_relation": "not linked",
+   "a": {
+    "text": "sigmoid-based models",
+    "sentence": "However , differences of 74.5 % ( in Rectangle1 ) , 34.8 % ( in PTV ) and 52.1 % ( in Triangle ) for the critical element , critical volume and the sigmoid-based models were found respectively .",
+    "paper": "dba12c0e887a724b5e21bbdaa5eb60d873f97846",
+    "mention": 8
+   },
+   "b": {
+    "text": "sigmoid activation",
+    "sentence": "In parallel to spectrogram frame prediction , the concatenation of decoder LSTM output and the attention context is projected down to a scalar and passed through a sigmoid activation to predict the probability that the output sequence has completed .",
+    "paper": "",
+    "mention": 22
+   }
+  },
+  {
+   "error": "false",
+   "topic": 806,
+   "wording": "some shared words",
+   "gold_relation": "not linked",
+   "a": {
+    "text": "one - stage object detector",
+    "sentence": "RetinaNet is the state of the art one - stage object detector that achieve comparable performance to two - stage detectors .",
+    "paper": "",
+    "mention": 24
+   },
+   "b": {
+    "text": "two - stage object detector",
+    "sentence": "In addition , the Cascade R - CNN can be built with any two - stage object detector based on the R - CNN framework .",
+    "paper": "",
+    "mention": 28
+   }
+  },
+  {
+   "error": "false",
+   "topic": 819,
+   "wording": "some shared words",
+   "gold_relation": "not linked",
+   "a": {
+    "text": "MNMF framework",
+    "sentence": "This concept is also employed in Independent Low-Rank Matrix Analysis ( ILRMA ) , a special class of the MNMF framework formulated under determined conditions .",
+    "paper": "d9e2f54ec1fb23a51734849ca71f368953370d0e",
+    "mention": 19
+   },
+   "b": {
+    "text": "MNMF model",
+    "sentence": "The experimental results show that the proposed MNMF model has better performance compared with the other methods in many evaluation indicators .",
+    "paper": "04b0f280314581c8e8c558a98a59902794d2a155",
+    "mention": 26
+   }
+  },
+  {
+   "error": "false",
+   "topic": 821,
+   "wording": "some shared words",
+   "gold_relation": "not linked",
+   "a": {
+    "text": "pooling schemes",
+    "sentence": "We seek to establish the relative importance of each step of mid-level feature extraction through a comprehensive cross evaluation of several types of coding modules ( hard and soft vector quantization , sparse coding ) and pooling schemes ( by taking the average , or the maximum ) , which obtains state-of-the-art performance or better on several recognition benchmarks .",
+    "paper": "498efaa51f5eda731dc6199c3547b9465717fa68",
+    "mention": 4
+   },
+   "b": {
+    "text": "Classical Pooling",
+    "sentence": "We used the Mote Carlo simulation for making comparisons between the behavior of several estimation methods , such as Random Coefficient Regression ( RCR ) , Classical Pooling ( CP ) , and Mean Group ( MG ) estimators , in the three cases for regression coefficients .",
+    "paper": "da8abbab8f6611004ba0b6a173f7e4bf7a0c439b",
+    "mention": 61
+   }
+  }
+ ]
+}

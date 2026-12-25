@@ -1,4 +1,8 @@
-"""Sentence embeddings of the mentions, saved so a restart loses nothing."""
+"""Sentence embeddings of the mentions, saved so a restart loses nothing.
+
+    python -m src.embed validation    # four files, finished ones are skipped
+"""
+import os
 import time
 
 import numpy as np
@@ -17,7 +21,9 @@ def texts_for(mentions, model, with_sentence):
 
 
 def load_model(model):
+    import torch
     from sentence_transformers import SentenceTransformer
+    torch.set_num_threads(os.cpu_count())
     cfg = load_config()["models"][model]
     return SentenceTransformer(cfg["name"], revision=cfg.get("revision"), device="cpu")
 
@@ -25,7 +31,7 @@ def load_model(model):
 def encode(net, texts):
     """Vectors of length 1, so a dot product is the cosine similarity."""
     unique = list(dict.fromkeys(texts))
-    vectors = net.encode(unique, batch_size=32, normalize_embeddings=True, show_progress_bar=False)
+    vectors = net.encode(unique, batch_size=8, normalize_embeddings=True, show_progress_bar=False)
     place = {t: i for i, t in enumerate(unique)}
     return np.asarray(vectors, dtype=np.float32)[[place[t] for t in texts]]
 
@@ -53,7 +59,6 @@ if __name__ == "__main__":
     from src.data import load_split
     for split in sys.argv[1:] or ["validation"]:
         rows = load_split(split)
-        for model in ("general", "scientific"):
-            net = load_model(model)
-            for with_sentence in (False, True):
-                vectors(rows, split, model, with_sentence, net)
+        for with_sentence in (False, True):
+            for model in ("general", "scientific"):
+                vectors(rows, split, model, with_sentence)

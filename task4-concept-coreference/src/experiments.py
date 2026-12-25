@@ -1,13 +1,14 @@
 """Compare all systems on validation and choose each threshold there.
 
     python -m src.experiments         # validation, saved in reports/results/validation.json
+    python -m src.experiments NAME .. # only these systems, added to the saved results
     python -m src.experiments mini    # 20 training topics, only to find bugs
 """
 import sys
 import time
 
 from src.cluster import best_threshold, cut
-from src.data import ROOT, load_config, load_split, write_json
+from src.data import ROOT, load_config, load_split, read_json, write_json
 from src.metrics import VIEWS, Pairs, conll, summary
 from src.systems import RULES, SIMILARITIES, rule_labels, trees_for
 
@@ -20,9 +21,9 @@ def scores(mentions, pairs, labels):
     return {**out, "conll": conll(mentions, labels), "clusters": len(set(labels))}
 
 
-def compare(mentions, split, track=False):
+def compare(mentions, split, names=None, track=False):
     cfg, pairs, results = load_config(), Pairs(mentions), {}
-    for name in [*RULES, *SIMILARITIES]:
+    for name in names or [*RULES, *SIMILARITIES]:
         start, extra = time.time(), {}
         if name in RULES:
             labels = rule_labels(name, mentions, cfg["seed"])
@@ -44,7 +45,7 @@ def show(name, r):
     a = r["all"]
     print(f"{name:32s} t={r.get('threshold', '-')!s:5s} P {pct(a['precision'])} R {pct(a['recall'])} F1 {pct(a['f1'])} "
           f"topic F1 {a['topic_f1']:.3f} | different wording {pct(r['different_wording']['f1'])} "
-          f"no shared word {pct(r['no_shared_word']['f1'])} hard_20 {pct(r.get('hard_20', a)['f1'])} "
+          f"no shared word {pct(r['no_shared_word']['f1'])} hard_20 {pct(r['hard_20']['f1'] if 'hard_20' in r else None)} "
           f"CoNLL {r['conll']['conll']:.3f}", flush=True)
 
 
@@ -54,4 +55,6 @@ if __name__ == "__main__":
         rows = rows[rows.topic.isin(rows.topic.drop_duplicates()[:20])].reset_index(drop=True)
         write_json(ROOT / "data" / "mini" / "validation.json", compare(rows, "mini"))
     else:
-        write_json(RESULTS / "validation.json", compare(load_split("validation"), "validation", track=True))
+        path = RESULTS / "validation.json"
+        saved = read_json(path) if path.exists() else {}
+        write_json(path, {**saved, **compare(load_split("validation"), "validation", sys.argv[1:], track=True)})

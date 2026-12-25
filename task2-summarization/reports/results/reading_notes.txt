@@ -1,0 +1,43 @@
+# An automatic reading of 40 random BART summaries against their full articles, made during an unattended run and before any test score was computed. No person has checked it.
+# error = the summary says something that its article does not say, or a sentence that a reader would understand wrongly.
+# first 8 characters of the article id | verdict | type | note
+b8e56b3c | ok | |
+924f75cb | ok | |
+e0b8ff2e | error | wrong_meaning | The contact with bin Laden is given as "police say". In the article it comes from wiretaps reported by a news agency. A small error.
+5793cd16 | ok | |
+ea13039a | ok | |
+f99d1068 | ok | |
+bee55dde | ok | | Clumsy: "The 83-year-old has died at the age of 83".
+db44657d | ok | |
+8bc8c498 | ok | |
+c7a6d44f | ok | |
+18fcd781 | ok | |
+403f2d09 | error | invented | Hamilton is put on pole and also "fourth" on the grid. The article gives no driver for fourth place.
+15934a13 | error | unclear | "last year" is lost, so the final against Hull looks like a match of this season.
+5a5233f2 | ok | |
+c793a520 | ok | |
+87657880 | ok | |
+b8c619d1 | ok | |
+92661d8c | ok | |
+2f985e5b | ok | |
+fe2e41bf | ok | |
+73d15ca3 | error | invented | "Chelsea beat Arsenal 1-0". The article gives 1-0 for an older match against Manchester United, and no score for this one.
+34ef1a8f | ok | |
+750a6da5 | ok | |
+e5a84224 | ok | |
+f78250ca | ok | |
+dffb812a | ok | | The first sentence starts in the middle, without a capital letter.
+3769c795 | error | wrong_name | "honoured" is said by the singer Foxes in the article, not by Abbey Clancy.
+a3e975a8 | error | unclear | A broken sentence is copied from the article, and the summary never says Botox or that the daughter died.
+38849389 | ok | |
+f39721a4 | ok | |
+7e6a2f1d | ok | |
+42365049 | ok | |
+14e5b2f2 | ok | |
+63d37be7 | ok | | Speaks of "the video" without saying what it shows.
+82b47b87 | ok | | "slave ancestor" is copied from the article. The man owned slaves, he was not a slave.
+3d9c0b6d | ok | |
+03dc949f | ok | | Leaves out that the 36 per cent is for children with three doses and a booster.
+0f76ee4f | ok | |
+b1ebb25f | ok | |
+29e88f00 | ok | |

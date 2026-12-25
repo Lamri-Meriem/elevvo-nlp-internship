@@ -1,0 +1,76 @@
+# An automatic reading of the flags that were drawn, made during an unattended run and before any test score was computed. No person has checked it.
+# error = the flagged name, number or link text is really wrong or missing in the article. An error elsewhere in the same summary is only noted.
+# check:first 8 characters of the article id | verdict | type | note
+number_not_in_article:a0bf3c5f | ok |  | A missing space in "4-6,7-5" made the flag. But the same sentence says 6-4 where the article says 6-3.
+number_not_in_article:52b18ef3 | ok |  | 1-0 is not written, but it follows from the article.
+number_not_in_article:a29b9bcc | ok |  | 1-0 is not written, but the article has "the only goal of the game".
+number_not_in_article:3a9d8ec3 | ok |  | 1-0 is not written, but the article has "a solitary strike".
+number_not_in_article:1d2ee2e6 | error | invented | "last 16" is not in the article.
+number_not_in_article:a3755acb | ok |  | 2-0 follows from the article.
+number_not_in_article:47bbbf73 | error | invented | "3-0". The article only gives two goals by Neymar and no score.
+number_not_in_article:d2912725 | error | wrong_number | £18.99, the article says £19.99.
+number_not_in_article:41f333d5 | error | wrong_number | "$160,00", the article says $160,000.
+name_not_in_article:38f35106 | error | invented | Gives the opinion to "John Sutter". The article names no author.
+name_not_in_article:b69f1601 | ok |  | NFL follows from the article.
+name_not_in_article:50bc14f1 | error | invented | Gives the opinion to "Timothy Stanley". The article names no author.
+name_not_in_article:0408464f | error | invented | Gives the opinion to "Frida Ghitis". The article names no author.
+name_not_in_article:f782aa32 | error | invented | Gives the opinion to "LZ Granderson". The article names no author. The last sentence is also turned around.
+name_not_in_article:04fe5f24 | error | notice | "CLICK HERE", not in the article.
+name_not_in_article:b9478afa | error | wrong_name | "Red knapp" for Redknapp.
+name_not_in_article:3d58a02a | ok |  | The article has a typing error, "Lousiana".
+name_not_in_article:3612c620 | ok |  |
+name_not_in_article:092c78b6 | error | invented | "on Saturday". The article gives no day.
+name_not_in_article:ba523f6e | ok |  | The flagged name is right.
+name_not_in_article:12ad107b | error | wrong_name | "Tor Pedo" and "Torpingo" for Torpedo.
+name_not_in_article:f55ec576 | ok |  | The Toffees is a nickname of Everton.
+name_not_in_article:7e70e49b | ok |  | The Foxes is a nickname of Leicester.
+name_not_in_article:5617874d | error | wrong_name | "Bieniewski" for Bieniewicz.
+name_not_in_article:ee13f975 | ok |  |
+name_not_in_article:a75c9d99 | error | wrong_name | "Fuala Au" for Fualaau.
+name_not_in_article:606634ee | error | wrong_name | "Ar wani" for Arwani.
+name_not_in_article:5bec1850 | error | wrong_name | "Valyri" for Valyrian.
+name_not_in_article:7bfc20e8 | error | wrong_name | "Mc namee" for McNamee.
+name_not_in_article:e9efb02e | ok |  |
+name_not_in_article:8fad56ea | error | wrong_name | "Ge Melbourne Hospital" for Geelong Hospital.
+name_not_in_article:5302e7c6 | error | wrong_name | "Kankakese" for Kankakee.
+name_not_in_article:c5411049 | error | wrong_name | "Crespi" for Crespo.
+name_not_in_article:54a5b5ce | error | wrong_name | "Sandifords" for Sandiford.
+name_new_combination:ccf6ea7f | ok |  |
+name_new_combination:3419a3bf | ok |  |
+name_new_combination:4886c90f | ok |  |
+name_new_combination:386f970a | ok |  |
+name_new_combination:74511f36 | ok |  |
+name_new_combination:2a24488a | ok |  |
+name_new_combination:40394f4d | ok |  |
+name_new_combination:be9b8379 | ok |  |
+name_new_combination:f00ad20f | ok |  | The flagged name is right. But the summary gives to the group the awards of one member.
+name_new_combination:2d75b7ac | ok |  |
+name_new_combination:24957d6c | ok |  |
+name_new_combination:bc92e8db | ok |  |
+name_new_combination:06fedd8a | ok |  |
+name_new_combination:b450da3f | ok |  |
+name_new_combination:51b0b3bf | ok |  |
+name_new_combination:613b5e99 | ok |  |
+name_new_combination:8fad56ea | error | wrong_name | "Ge Melbourne Hospital" for Geelong Hospital.
+name_new_combination:c1f0a8e1 | ok |  |
+notice:04fe5f24 | error | notice | This link text is not in the article.
+notice:9ff159cf | error | notice | This link text is not in the article.
+notice:b4a582f4 | error | notice | This link text is not in the article.
+notice:2a530be4 | error | notice | This link text is not in the article.
+notice:fe98407e | error | notice | This link text is not in the article.
+notice:ba523f6e | error | notice | This link text is not in the article.
+notice:3104f817 | error | notice | This link text is not in the article.
+notice:ffcf2957 | error | notice | This link text is not in the article.
+notice:87e7bd0f | error | notice | This link text is not in the article.
+notice:1000634e | error | notice | This link text is not in the article.
+notice:9b72dd75 | error | notice | This link text is not in the article.
+notice:157c0583 | error | notice | This link text is not in the article.
+notice:944561c1 | error | notice | This link text is not in the article.
+notice:7a6de180 | error | notice | This link text is not in the article.
+notice:0c442cdb | error | notice | This link text is not in the article.
+notice:86e7356a | error | notice | This link text is not in the article.
+notice:6c33f898 | error | notice | This link text is not in the article.
+notice:ec85063d | error | notice | This link text is not in the article.
+notice:65c6ba82 | error | notice | This link text is not in the article.
+notice:e99c81dd | error | notice | Copied from the article.
+notice:6e0ad689 | error | notice | This link text is not in the article.

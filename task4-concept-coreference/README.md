@@ -64,7 +64,7 @@ The exact string is almost always right, but it finds only 6% of the matches. Th
 |---|---|
 | General | `all-mpnet-base-v2`, as downloaded |
 | Scientific | `allenai-specter`, as downloaded |
-| **Final** | The general model, trained by me on the SciCo training topics: 3 epochs, 92 minutes on a laptop CPU |
+| **Final** | The general model, trained for this task on the SciCo training topics: 3 epochs, 92 minutes on a laptop CPU |
 
 **How matches become clusters**
 1. Each mention becomes a vector. The similarity of two mentions is the cosine of their vectors.
@@ -197,7 +197,7 @@ More examples, with their sentences, are in [errors_test.json](reports/results/e
 - **In the bonus, a relevant paper is defined by the dataset's links,** and not by real users. The starting concepts are also chosen with these links.
 
 **What was not checked by hand**
-- The work was done by Claude during an unattended run. The choices are listed in [docs/decisions.md](docs/decisions.md) to be reviewed.
+- The work was done during an unattended run. The choices are listed in [docs/decisions.md](docs/decisions.md) to be reviewed.
 - The paper notes, the causes of the errors and the examples were not verified by hand.
 
 **The install**

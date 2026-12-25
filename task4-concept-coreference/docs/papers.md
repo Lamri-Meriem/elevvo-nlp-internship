@@ -1,7 +1,7 @@
 # Papers
 
 Opened on 2026-12-25. The "Covered" line says which parts these notes are based on. The notes were
-written by Claude during an unattended run and were not checked by hand.
+written during an unattended run and were not checked by hand.
 
 ## 1. SciCo (Cattan et al., AKBC 2021)
 - **Link:** https://arxiv.org/abs/2104.08809 (version 3)

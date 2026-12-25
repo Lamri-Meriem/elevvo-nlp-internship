@@ -1,6 +1,6 @@
 # Decisions
 
-All of these were **chosen by Claude during an unattended run, to review**, except where the brief is named. The last column shows which ones were accepted since.
+All of these were **chosen during an unattended run, to review**, except where the brief is named. The last column shows which ones were accepted since.
 
 | # | Decision | Alternatives | Reason | Status |
 |---|---|---|---|---|

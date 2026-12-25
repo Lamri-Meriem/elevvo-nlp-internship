@@ -1,6 +1,6 @@
 # Experiments
 
-The guesses were written before the scores they are about. All are Claude's, made during an unattended run. Two notes: guess 1 of
+The guesses were written before the scores they are about. All were made during an unattended run. Two notes: guess 1 of
 part A already used the 7% of identical texts counted on validation, and part C had no guess before its validation run.
 
 ## A. Which embedding, which input, which clustering (validation)
@@ -38,7 +38,7 @@ Without a model: exact string 0.129, edit distance 0.509, word overlap 0.561, al
 ## B. Improvement loop (validation)
 
 **Errors read first.** 24 random examples of `general_mention_average`, spread over every kind of error
-(`reports/results/errors_validation.json`). The causes below are Claude's reading and were not checked by hand.
+(`reports/results/errors_validation.json`). The causes below are a first reading and were not checked by hand.
 
 | Cause | Example | Size on validation |
 |---|---|---|

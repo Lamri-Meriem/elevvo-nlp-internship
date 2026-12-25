@@ -1,0 +1,236 @@
+{
+ "clean": {
+  "fillers": [
+   "abstract",
+   "accurate",
+   "algorithm",
+   "analysis",
+   "application",
+   "applications",
+   "approach",
+   "approaches",
+   "architecture",
+   "architectures",
+   "automatic",
+   "based",
+   "baseline",
+   "benchmarks",
+   "capability",
+   "challenge",
+   "challenges",
+   "communication",
+   "community",
+   "concept",
+   "data",
+   "domain",
+   "environment",
+   "estimation",
+   "evaluation",
+   "field",
+   "filters",
+   "formulation",
+   "function",
+   "functions",
+   "game",
+   "images",
+   "information",
+   "issues",
+   "layers",
+   "literature",
+   "mechanism",
+   "model",
+   "networks",
+   "objective",
+   "of",
+   "operation",
+   "oriented",
+   "package",
+   "paradigm",
+   "perspective",
+   "phase",
+   "principle",
+   "problem",
+   "problems",
+   "procedure",
+   "process",
+   "processes",
+   "processing",
+   "product",
+   "program",
+   "project",
+   "purpose",
+   "purposes",
+   "real",
+   "related",
+   "research",
+   "rule",
+   "scenario",
+   "scheme",
+   "service",
+   "setting",
+   "signal",
+   "situation",
+   "solution",
+   "solutions",
+   "stage",
+   "standard",
+   "step",
+   "steps",
+   "strategy",
+   "structure",
+   "studies",
+   "task",
+   "tasks",
+   "techniques",
+   "the",
+   "tools",
+   "training",
+   "type",
+   "units",
+   "variant",
+   "vector"
+  ],
+  "threshold": 0.74,
+  "seconds": 219.20960760116577,
+  "gain_over_best": {
+   "f1_gain": -0.000988921545151067,
+   "ci": [
+    -0.021568277632143935,
+    0.02008496203723067
+   ]
+  },
+  "kept": false,
+  "all": {
+   "precision": 0.6203376947717031,
+   "recall": 0.6522434067815961,
+   "f1": 0.6358905863038095,
+   "topic_f1": 0.6188637717283008,
+   "precision_ci": [
+    0.5736621603830492,
+    0.6636188383890057
+   ],
+   "recall_ci": [
+    0.5902913075776226,
+    0.7143792457380694
+   ],
+   "f1_ci": [
+    0.5947684017209254,
+    0.6730614031108035
+   ],
+   "topic_f1_ci": [
+    0.5797276429474986,
+    0.654788219378533
+   ],
+   "found": 11426,
+   "false": 6993,
+   "missed": 6092
+  },
+  "different_wording": {
+   "precision": 0.5975203228258963,
+   "recall": 0.6265407493714356,
+   "f1": 0.6116865233790337,
+   "topic_f1": 0.5890883970011591,
+   "precision_ci": [
+    0.5488206625704364,
+    0.6414883876991766
+   ],
+   "recall_ci": [
+    0.5634821053876725,
+    0.6905153079847528
+   ],
+   "f1_ci": [
+    0.5688779394291612,
+    0.6517547537753683
+   ],
+   "topic_f1_ci": [
+    0.5477103358307084,
+    0.6273326688098644
+   ],
+   "found": 10217,
+   "false": 6882,
+   "missed": 6090
+  },
+  "no_shared_word": {
+   "precision": 0.6638418079096046,
+   "recall": 0.11755877938969485,
+   "f1": 0.19974500637484063,
+   "topic_f1": 0.5833784800477885,
+   "precision_ci": [
+    0.44166223404255317,
+    0.7931034482758621
+   ],
+   "recall_ci": [
+    0.03985775958291027,
+    0.23743283885765018
+   ],
+   "f1_ci": [
+    0.0734804818504549,
+    0.363800124403898
+   ],
+   "topic_f1_ci": [
+    0.4879855153533572,
+    0.6856288325774513
+   ],
+   "found": 235,
+   "false": 119,
+   "missed": 1764
+  },
+  "hard_10": {
+   "precision": 0.6175438596491228,
+   "recall": 0.3527054108216433,
+   "f1": 0.4489795918367347,
+   "topic_f1": 0.48546283353040054,
+   "precision_ci": [
+    0.47398843930635837,
+    0.7368421052631579
+   ],
+   "recall_ci": [
+    0.2853982300884956,
+    0.5714285714285714
+   ],
+   "f1_ci": [
+    0.3914081145584726,
+    0.5842696629213483
+   ],
+   "topic_f1_ci": [
+    0.39847098214285714,
+    0.6178699641005186
+   ],
+   "found": 176,
+   "false": 109,
+   "missed": 323
+  },
+  "hard_20": {
+   "precision": 0.5619742007851934,
+   "recall": 0.4431667403803627,
+   "f1": 0.49554896142433236,
+   "topic_f1": 0.4994748282063431,
+   "precision_ci": [
+    0.44510782061004084,
+    0.7187466628332032
+   ],
+   "recall_ci": [
+    0.33943230976226624,
+    0.5647565930099232
+   ],
+   "f1_ci": [
+    0.4279906053429226,
+    0.565800144093294
+   ],
+   "topic_f1_ci": [
+    0.4225502724221575,
+    0.5755750758352102
+   ],
+   "found": 1002,
+   "false": 781,
+   "missed": 1259
+  },
+  "conll": {
+   "muc": 0.824656264483238,
+   "b3": 0.7771867099453197,
+   "ceafe": 0.6536115273959696,
+   "conll": 0.7518181672748425
+  },
+  "clusters": 1526
+ }
+}

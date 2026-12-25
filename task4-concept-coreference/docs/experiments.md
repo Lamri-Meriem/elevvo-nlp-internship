@@ -32,3 +32,14 @@ Every guess was written before its run. All guesses are Claude's, made during an
 | 2 | Train the general model on the SciCo training topics, so that a parent and its child are pushed apart. | +0.08 | It is the only idea that targets the biggest cause. SciCo's authors also gained most from training on this data. |
 | 3 | Mix the cosine similarity with word overlap. | +0.01 | Words catch the sister concepts that differ by one word, but the model may already know this. |
 | 4 | Replace abbreviations with their long form, when the topic's own text explains them. | +0.005 | Clear cases, but few. |
+
+### Idea 1, cleaning: not kept
+F1 0.637 to 0.636, a change of -0.001 [-0.022, +0.020]. Precision rises (0.595 to 0.620) and recall falls (0.686 to
+0.652). The guess was wrong: the model already treats "problem" and "scheme" as unimportant, so removing them brings
+nothing new. The filler list has 88 words and includes a few that do carry meaning, such as "estimation".
+
+### Idea 2, training on SciCo: setup, written before the run
+- One step reads up to 48 mentions of one training topic. The loss asks for a cosine above 0.5 for pairs of the same
+  concept, and below 0.5 for all other pairs, parent and child included.
+- 3 epochs, learning rate 0.00002, seed 42. No other setting is tried. After each epoch the model is scored on
+  validation, and the best epoch is used.

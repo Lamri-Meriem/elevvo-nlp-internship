@@ -1,0 +1,77 @@
+"""Test the improvement ideas one at a time on validation (docs/experiments.md, part B).
+
+    python -m src.ideas clean
+    python -m src.ideas finetune
+    python -m src.ideas mix
+"""
+import sys
+import time
+
+import numpy as np
+
+from src.clean import clean, filler_words
+from src.cluster import best_threshold, build_trees, cut
+from src.data import ROOT, load_split, read_json, write_json
+from src.embed import FOLDER, encode, load_model, vectors
+from src.experiments import scores, show
+from src.metrics import Pairs, difference
+from src.systems import cosine_similarity, overlap_similarity
+
+SAVED = ROOT / "reports" / "results" / "ideas.json"
+CLEANED = False      # set to True only if idea 1 is kept
+
+
+def mention_texts(mentions):
+    """The input text of the current best system."""
+    if not CLEANED:
+        return list(mentions.text)
+    fillers = set(filler_words(load_split("train")))
+    return [clean(t, fillers) for t in mentions.text]
+
+
+def saved_vectors(name, texts, net):
+    """Read or make the vectors data/embeddings/<name>.npy. net is a function, so it loads only if needed."""
+    path = FOLDER / f"{name}.npy"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        np.save(path, encode(net(), texts))
+    return np.load(path)
+
+
+def judge(name, rows, pairs, trees, best_labels, seconds, **info):
+    """Choose the threshold, compare with the current best on the same topics, and save."""
+    threshold, curve = best_threshold(trees, pairs)
+    labels = cut(trees, threshold)
+    gain = difference(pairs.counts(labels), pairs.counts(best_labels))
+    result = {**info, "threshold": threshold, "seconds": seconds, "gain_over_best": gain,
+              "kept": gain["ci"][0] > 0, **scores(rows, pairs, labels)}
+    saved = read_json(SAVED) if SAVED.exists() else {}
+    write_json(SAVED, {**saved, name: result})
+    show(name, result)
+    print(f"   gain {gain['f1_gain']:+.3f} [{gain['ci'][0]:+.3f}, {gain['ci'][1]:+.3f}] kept: {result['kept']}")
+    from src.tracking import log_run
+    log_run(f"idea-{name}", {"idea": name, "threshold": threshold}, {**result["all"], "f1_gain": gain["f1_gain"]}, seconds)
+    return labels
+
+
+def start_labels(rows, pairs):
+    """The best system before the loop: general model, mention only, average linkage."""
+    trees = build_trees(rows, cosine_similarity(vectors(rows, "validation", "general", False)), "average")
+    return cut(trees, best_threshold(trees, pairs)[0])
+
+
+if __name__ == "__main__":
+    rows, start = load_split("validation"), time.time()
+    pairs = Pairs(rows)
+    if sys.argv[1] == "clean":
+        fillers = filler_words(load_split("train"))
+        x = saved_vectors("validation_clean", [clean(t, set(fillers)) for t in rows.text], lambda: load_model("general"))
+        judge("clean", rows, pairs, build_trees(rows, cosine_similarity(x), "average"), start_labels(rows, pairs),
+              time.time() - start, fillers=fillers)
+    if sys.argv[1] == "finetune":
+        from src.finetune import FOLDER as MODELS, load_finetuned
+        best, before, done = None, start_labels(rows, pairs), read_json(MODELS / "log.json")["epochs"]
+        for epoch in range(1, len(done) + 1):
+            x = saved_vectors(f"validation_finetuned_{epoch}", mention_texts(rows), lambda: load_finetuned(epoch))
+            judge(f"finetune_epoch_{epoch}", rows, pairs, build_trees(rows, cosine_similarity(x), "average"), before,
+                  sum(e["seconds"] for e in done[:epoch]), train_loss=done[epoch - 1]["loss"])

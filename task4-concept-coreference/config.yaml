@@ -26,3 +26,8 @@ evaluation:
 tracking:
   project: concept-coreference
   dir: .trackio         # used as TRACKIO_DIR, local only
+
+finetune:               # idea 2, set before the first run
+  epochs: 3
+  learning_rate: 0.00002
+  max_mentions: 48      # per topic and step

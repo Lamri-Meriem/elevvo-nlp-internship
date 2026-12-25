@@ -170,10 +170,10 @@ The explanations of single errors were not manually verified. More examples are 
 
 ## 9. What I learned
 
-- A good score does not prove that a model understands. On this dataset, a one-line rule had the lowest review cost of all the models I tested.
+- A good score does not prove that a model understands. On this dataset, a one-line rule had the lowest review cost of all the models I tested, on all records.
 - The rule wins because right answers are usually copied from the text. It fails when a wrong answer is copied too.
 - My first rule for choosing the threshold was a mistake: it gave 831 false alarms. Next time, I will decide how much a miss and a false alarm cost before choosing.
-- Simple clues like length and punctuation were very strong here. Next time, I will look for shortcuts before training anything.
+- Simple clues like length and punctuation were very strong here. Next time, I will also check for copied answers before training anything.
 
 ## 10. Next steps / bonus
 

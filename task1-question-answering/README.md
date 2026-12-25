@@ -117,7 +117,7 @@ Done on RoBERTa-base, the best model.
 
 - My first score was about 9 EM points below the published one, with no error message. I only noticed by comparing with the published number.
 - The main problem was how I built the answer. Cutting it from the original text, instead of rebuilding it from tokens, gave +8.2 EM on my sample of 3,000 questions.
-- Many wrong answers are nearly right: they are a few words too long or too short.
+- Many wrong answers are nearly right: they are too long or too short.
 - Next time, I will compare with a published score from the start.
 
 ## 10. Next steps / bonus

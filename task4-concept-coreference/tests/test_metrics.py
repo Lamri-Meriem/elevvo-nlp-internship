@@ -65,6 +65,16 @@ def test_conll_perfect_and_known_value():
     assert c["ceafe"] == pytest.approx(2 * (2 / 3) * (1 / 3) / (2 / 3 + 1 / 3))
 
 
+def test_conll_without_single_mentions_by_hand():
+    # gold {1,2,3},{4} and predicted {1,2},{3,4}: only the gold cluster {4} is left out
+    m = pd.DataFrame({"topic": 0, "cluster": [0, 0, 0, 1]}, index=range(4))
+    c = conll(m, [0, 0, 1, 1], singletons=False)
+    recall, precision = (2 / 3 + 2 / 3 + 1 / 3) / 3, (1 + 1 + 1 / 2 + 0) / 4
+    assert c["b3"] == pytest.approx(2 * precision * recall / (precision + recall))
+    assert c["muc"] == conll(m, [0, 0, 1, 1])["muc"]
+    assert c["ceafe"] == pytest.approx(2 * 0.8 * 0.4 / (0.8 + 0.4))      # {1,2,3} with {1,2}: 4/5, over 1 and 2 clusters
+
+
 def same_partition(a, b):
     return len(set(zip(a, b))) == len(set(a)) == len(set(b))
 

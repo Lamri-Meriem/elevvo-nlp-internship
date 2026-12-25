@@ -14,7 +14,7 @@ A **mention** is a few words in a paper. A **cluster** is a group of mentions of
 
 ## 2. Papers / references
 
-- **[Cattan et al., SciCo (2021)](https://arxiv.org/abs/2104.08809):** the dataset. It also proposes average linkage and the idea that a child concept implies its parent, which I use in the bonus.
+- **[Cattan et al., SciCo (2021)](https://arxiv.org/abs/2104.08809):** the dataset. It also uses average linkage, and defines a child concept as one that implies its parent. I use this in the bonus.
 - **[Reimers and Gurevych, Sentence-BERT (2019)](https://arxiv.org/abs/1908.10084):** one vector per text, compared with cosine similarity.
 - **[Cohan et al., SPECTER (2020)](https://arxiv.org/abs/2004.07180):** the scientific model. It is made for titles and abstracts, not for short names.
 - **[Cattan et al., Realistic Evaluation Principles (2021)](https://arxiv.org/abs/2106.04192):** why concepts with a single mention can inflate a score.
@@ -40,7 +40,7 @@ Notes on each paper are in [docs/papers.md](docs/papers.md).
 - **Shared words are a strong clue.** On validation, 89% of the matching pairs share at least one word, against 47% of the other pairs. But only 7% have exactly the same text.
 - **One test topic has wrong spans** (topic 1034, 63 mentions): they point one paragraph too far. I corrected them with another field of the dataset, before any score.
 - **Papers are shared between splits.** 23% of the test mentions come from a paper that is also in training, and 8% have a text that is also in training. So I also score the pairs without any of them.
-- **One paper in six has no id.** I use the end of its url, then its title.
+- **Between one paper in five and one in six has no id.** I use the end of its url, then its title.
 - The dataset card gives other counts than the file for the validation split (1,867 clusters on the card, 1,747 in the file).
 
 ## 4. Baselines
@@ -86,6 +86,8 @@ I compared this with **connected components**, where every pair above the thresh
 
 **Four ideas to improve it.** The rule was fixed before: keep an idea only if the 95% interval of its gain is above zero.
 
+Ideas 1 and 2 are compared with the general model as downloaded, ideas 3 and 4 with the trained model.
+
 | Idea | Change in F1 on validation | Kept |
 |---|---|---|
 | 1. Remove filler words such as "method" | -0.001 [-0.022, +0.020] | No |
@@ -101,11 +103,11 @@ The test set was used for one final run, after the choices were committed. The s
 
 | System | Precision | Recall | F1, all pairs | Average F1 per topic |
 |---|---|---|---|---|
-| Exact string | 0.92 [0.89, 0.93] | 0.06 [0.06, 0.07] | 0.12 [0.10, 0.13] | 0.16 [0.14, 0.17] |
+| Exact string | 0.92 [0.89, 0.93] | 0.06 [0.05, 0.07] | 0.12 [0.10, 0.13] | 0.16 [0.14, 0.17] |
 | Word overlap | 0.52 [0.48, 0.56] | 0.53 [0.47, 0.59] | 0.53 [0.49, 0.56] | 0.51 [0.48, 0.53] |
 | SPECTER | 0.54 [0.50, 0.57] | 0.59 [0.54, 0.64] | 0.56 [0.53, 0.59] | 0.55 [0.53, 0.58] |
-| General model | 0.58 [0.55, 0.62] | 0.61 [0.56, 0.67] | 0.60 [0.57, 0.63] | 0.59 [0.56, 0.61] |
-| **General model trained on SciCo (final)** | **0.70** [0.67, 0.74] | **0.64** [0.58, 0.71] | **0.67** [0.63, 0.71] | **0.67** [0.65, 0.69] |
+| General model | 0.58 [0.54, 0.62] | 0.61 [0.56, 0.67] | 0.60 [0.57, 0.63] | 0.59 [0.56, 0.61] |
+| **General model trained on SciCo (final)** | **0.70** [0.67, 0.74] | **0.64** [0.58, 0.70] | **0.67** [0.63, 0.71] | **0.67** [0.65, 0.69] |
 
 ![Pairwise F1 of each system](reports/figures/test_systems.png)
 
@@ -117,7 +119,7 @@ The test set was used for one final run, after the choices were committed. The s
 |---|---|
 | Final model instead of the general model as downloaded | +0.076 [+0.051, +0.102] |
 | General model instead of word overlap | +0.071 [+0.044, +0.100] |
-| Average linkage instead of connected components | +0.045 [+0.004, +0.084] |
+| Average linkage instead of connected components | +0.045 [+0.004, +0.084], just above zero |
 | General model instead of SPECTER | +0.035 [+0.010, +0.060] |
 | Mention only instead of mention + sentence | +0.129 [+0.087, +0.165] |
 
@@ -134,17 +136,24 @@ The last three rows use the general model, and the mention-only and average-link
 | Hardest 10% of topics (20) | 0.02 | 0.39 | 0.48 | 0.47 | -0.002 [-0.081, +0.106] |
 | No shared word | 0.00 | 0.00 | 0.19 | 0.16 | -0.025 [-0.058, +0.009] |
 
-"Different wording" means that the texts differ after normalizing. "Hardest" is a flag of the dataset.
+"Different wording" means that the texts differ after normalizing. "Hardest" is a flag of the dataset: the 10% or 20% of test topics where an edit-distance baseline scores worst. So methods that compare letters or words are expected to drop there.
 
 ![Harder cases](reports/figures/test_wording.png)
 
-*Every system drops on the hardest topics, and nearly fails when two names share no word.*
+*These four systems all drop on the hardest topics, and find little when two names share no word.*
 
 **What the test does not confirm.** On validation, training also helped on the hardest 20% of topics (0.53 to 0.68) and on pairs with no shared word (0.25 to 0.36). On test, neither gain is clear. The overall F1 is also lower than on validation (0.71), where the model and threshold were chosen.
 
-**Idea 4 on test.** I declared it as a second system before the test. Overall it changes nothing clear: F1 0.677, a gain of +0.004 [-0.007, +0.016]. But on pairs with no shared word, F1 goes from 0.16 to 0.37 (+0.207 [+0.096, +0.315]). It cannot replace the final system now, but it is the best lead for the next version.
+**Idea 4 on test.** I declared it as a second system before the test. Overall it changes nothing clear: F1 0.677, a gain of +0.004 [-0.007, +0.016]. But on pairs with no shared word, F1 goes from 0.16 to 0.37 (+0.207 [+0.096, +0.315]). This has a price and a limit:
+- False merges rise from 10,659 to 12,912, and precision falls from 0.70 to 0.67.
+- The gain comes from few topics: 18 of the 200, counted by the independent review of this work after the test.
+- The long form is sometimes wrong, because I take the most frequent one in the topic without checking the mention. In one validation topic about genetic algorithms, "GA or SA" becomes "genetic algorithm or service application".
 
-**Reference points.** Published papers use another score, CoNLL F1. I computed it with my own code: 79.8 for the final model. The SciCo paper reports 77.2 for its best model and 82.7 between annotators, and SciCo-Radar 82.1. **These numbers should not be ranked against mine:** my edit-distance baseline gets 66.1 while the paper reports 53.3 for its own, so the set-ups are not the same.
+It cannot replace the final system now, but it is a lead for the next version.
+
+**Reference points.** Published papers use another score, CoNLL F1. The SciCo paper reports 77.2 for its best model and 82.7 between annotators, and SciCo-Radar reports 82.1. **My planned number, 79.8, is not comparable with them.** It counts the concepts with a single mention, which are easy points, and the SciCo paper leaves them out.
+- Without them, the final model goes from 80.2 to 76.9 on validation. On test, the independent review computed about 75.7 from my saved clusters. This was found after the test and changed nothing in the system.
+- Even then, the set-ups differ: my edit-distance baseline stays well above the paper's 53.3. So I do not rank my system against theirs.
 
 ## 7. Error analysis
 
@@ -157,15 +166,15 @@ Final model on test, counted in pairs of mentions: 25,425 right matches, 10,659 
 | Error | Mention A | Mention B | What the dataset says |
 |---|---|---|---|
 | False merge | Saliency detection | video-level saliency detection | B is a more specific concept |
-| False merge | video anomaly detection | camera anomaly detection | Two concepts with the same parent |
-| False merge | Region-based Fully ConvNet ( R-FCN ) | Region-based fully convolutional networks | Two concepts with the same parent |
+| False merge | video anomaly detection | camera anomaly detection | Two concepts below the same broader concept |
+| False merge | Region-based Fully ConvNet ( R-FCN ) | Region-based fully convolutional networks | Two concepts below the same broader concept |
 | False merge | inception mode | Inception architecture | Not linked. A is about how teams work |
 | Missed | DDPG algorithm | deep deterministic policy gradient algorithm | Same concept, abbreviation |
 | Missed | Mask - RCNN | region-based convolutional network | Same concept, no shared word |
 | Missed | Distributed word representations | embedding layer | Same concept, no shared word |
 | Missed | entropy decoding | toentropy decoding | Same concept, broken text in the source |
 
-- **57% of the false merges are parent and child** (6,033 pairs). The two names are close, but one is more precise.
+- **In 57% of the false merges, one concept is above the other** (6,033 pairs), directly or through other concepts. The two names are close, but one is more precise.
 - **Some merges may be right.** The two R-FCN names look like one method, but the dataset puts them in two clusters. I did not measure how often this happens.
 - **28% of the missed matches share no word** (3,920 pairs). The model finds only 400 of these 4,320 pairs.
 
@@ -180,12 +189,12 @@ More examples, with their sentences, are in [errors_test.json](reports/results/e
 - **Papers are shared between splits.** On pairs without any shared paper or text, the gain of training is a little smaller, but still clear.
 
 **The method**
-- **Validation was used many times:** for 10 thresholds, the choice of the system, the epoch and four ideas. The drop from 0.71 to 0.67 on test may come partly from this.
+- **Validation was used many times:** for the threshold of every system and idea, the choice of the system, the epoch, the four ideas, and the settings of the bonus. The drop from 0.71 to 0.67 on test may come partly from this.
 - **Big clusters count more** in the main score, because they have more pairs. The average per topic does not have this problem, and it gives the same order for the systems in the results table.
 - **The final system has only one training run,** with one seed and one setting. I did not measure how much another seed would change.
 - **SPECTER is used outside its purpose.** This is not a result about scientific models in general.
 - **The sentence was added in the simplest way.** This does not show that context is useless.
-- **The bonus uses one definition of a relevant paper,** taken from the dataset's links and not from real users.
+- **In the bonus, a relevant paper is defined by the dataset's links,** and not by real users. The starting concepts are also chosen with these links.
 
 **What was not checked by hand**
 - The work was done by Claude during an unattended run. The choices are listed in [docs/decisions.md](docs/decisions.md) to be reviewed.
@@ -196,7 +205,7 @@ More examples, with their sentences, are in [errors_test.json](reports/results/e
 - The exact string is precise (0.92) but finds only 6% of the matches. Different names are the normal case here, not the exception.
 - Counting shared words is a strong baseline (0.53). Without it, the general model (0.60) would look much better than it is.
 - Training on the right data helped more than every other idea I tried, and it mostly removes false merges: 17,466 before, 10,659 after.
-- A gain on a small group can disappear. The hardest 20% of validation is only 10 topics, and its large gain was not confirmed on test.
+- A gain on a small group can disappear. Only 10 of the 100 validation topics have the "hardest 20%" flag, and the large gain there was not confirmed on test.
 - A better average can hide a weak point. The final model is not better than the original one on names with no shared word.
 
 ## 10. Next steps / bonus
@@ -206,6 +215,8 @@ More examples, with their sentences, are in [errors_test.json](reports/results/e
 A simple search task: start from one mention and open the papers a strategy points to. A paper is relevant if it mentions the same concept or a more specific one. The links between clusters are **predicted** by a small logistic regression (F1 0.31, so they are weak). The control has no links: it opens the **same number** of papers, with the closest mentions first.
 
 Test set, 5,174 searches that start from a concept with something below it:
+
+All searches are counted together, so a concept with many papers counts more.
 
 | Strategy | Relevant papers found | Papers opened | Opened papers that are relevant |
 |---|---|---|---|
@@ -218,10 +229,13 @@ Test set, 5,174 searches that start from a concept with something below it:
 
 ![Navigation](reports/figures/test_navigation.png)
 
-*Links find more papers only because they open more papers.*
+*Child links find no more than the closest mentions do, for the same number of papers opened.*
 
 - **Against the cluster alone,** child links find many more relevant papers: +0.24 [+0.21, +0.26], at about twice the cost.
 - **Against the control,** they bring nothing: +0.000 [-0.009, +0.010].
+- **With a wider definition,** where papers about broader concepts are relevant too, links are worse than the control: -0.025 [-0.033, -0.017] for children, and -0.019 [-0.026, -0.012] for both. This definition was also fixed before any score.
+- **Parents alone** were compared only with the cluster, not with a control at the same cost.
+- **A simple word rule** for the links ("the parent's words are all in the child") beat the control by a very small margin on validation: +0.007 [+0.002, +0.012]. It finds far fewer links and was not chosen for the test.
 - **Better links could help.** With the clusters and links of the dataset, children beat the control by +0.15 [+0.13, +0.17]. This is a ceiling and not a result, because these links also define what is relevant.
 
 **Not done yet**
@@ -248,6 +262,7 @@ python -m venv .venv
 **Redo the validation experiments** (optional and slow: about 4 hours on a laptop). These commands overwrite the validation files in `reports/results/`.
 
 ```
+.venv\Scripts\python.exe -m src.shortcuts
 .venv\Scripts\python.exe -m src.embed validation
 .venv\Scripts\python.exe -m src.experiments
 .venv\Scripts\python.exe -m src.compare
@@ -262,7 +277,8 @@ python -m venv .venv
 .venv\Scripts\python.exe -m src.bonus
 ```
 
-`python -m src.final test` refuses to run, because the test set has already been used.
+- **Before training again,** delete `models/finetuned/` and the files `data/embeddings/validation_finetuned_*`. They are reused if they exist.
+- `src.ideas new_papers` and `src.bonus` read the choices in `frozen.json`. `python -m src.freeze` wrote this file. It now refuses to run, and so does `python -m src.final test`, because the test set has already been used.
 
 **Files to look at**
 

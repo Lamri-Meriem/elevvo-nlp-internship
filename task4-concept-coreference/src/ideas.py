@@ -92,9 +92,13 @@ if __name__ == "__main__":
         texts = [expand(t, known[k]) for t, k in zip(rows.text, rows.topic)]
         x = saved_vectors(f"validation_finetuned_{epoch}_long", texts, lambda: load_finetuned(epoch))
         written_out = rows.assign(norm=[normalize(t) for t in texts])
-        judge("abbreviations", rows, pairs, build_trees(rows, mixed_similarity(written_out, x, weight), "average"),
-              cut(old, best_threshold(old, pairs)[0]), time.time() - start,
-              mentions_changed=int(np.sum(rows.text.to_numpy() != np.array(texts, dtype=object))))
+        before = cut(old, best_threshold(old, pairs)[0])
+        after = judge("abbreviations", rows, pairs, build_trees(rows, mixed_similarity(written_out, x, weight), "average"),
+                      before, time.time() - start,
+                      mentions_changed=int(np.sum(rows.text.to_numpy() != np.array(texts, dtype=object))))
+        views = {v: difference(pairs.counts(after, v), pairs.counts(before, v)) for v in pairs.views}
+        write_json(SAVED.with_name("idea4_by_view.json"),
+                   {"note": "idea 4 minus the best system, exploratory, looked at after the decision", "views": views})
     if sys.argv[1] == "new_papers":
         from src.systems import cosine_similarity, frozen
         choices, view, labels = frozen(), "not_in_training", {}

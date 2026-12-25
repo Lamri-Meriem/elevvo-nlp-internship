@@ -99,15 +99,21 @@ def difference(a, b):
     return {"f1_gain": float(f(a) - f(b)), "ci": interval(gap)}
 
 
-def conll(mentions, labels):
-    """CoNLL F1 (average of MUC, B3 and CEAFe), only to compare with published scores."""
+def conll(mentions, labels, singletons=True):
+    """CoNLL F1 (average of MUC, B3 and CEAFe), only to compare with published scores.
+
+    singletons=False leaves out the clusters with one mention, gold and predicted, as the SciCo paper does.
+    """
     muc, b3, ceaf = np.zeros(4), np.zeros(4), np.zeros(4)
     d = pd.DataFrame({"topic": mentions.topic.to_numpy(), "g": mentions.cluster.to_numpy(), "p": np.asarray(labels)})
     for _, t in d.groupby("topic"):
         table = pd.crosstab(t.g, t.p).to_numpy().astype(float)
-        g, p, n = table.sum(1), table.sum(0), table.sum()
+        g, p = table.sum(1), table.sum(0)
+        # a cluster with one mention adds nothing to MUC, so MUC is the same with and without them
         muc += [(g - (table > 0).sum(1)).sum(), (g - 1).sum(), (p - (table > 0).sum(0)).sum(), (p - 1).sum()]
-        b3 += [(table ** 2 / g[:, None]).sum(), n, (table ** 2 / p).sum(), n]
+        if not singletons:
+            table, g, p = table[g > 1][:, p > 1], g[g > 1], p[p > 1]
+        b3 += [(table ** 2 / g[:, None]).sum(), g.sum(), (table ** 2 / p).sum(), p.sum()]
         phi = 2 * table / (g[:, None] + p)
         best = phi[linear_sum_assignment(-phi)].sum()
         ceaf += [best, len(g), best, len(p)]

@@ -23,7 +23,10 @@ def wording(a, b):
 
 
 def relation_of(a, b, below):
-    """How two different gold concepts are related in the dataset."""
+    """How two different gold concepts are related, directly or through other concepts.
+
+    "same parent" means that both are somewhere below a third concept.
+    """
     if b in below.get(a, ()) or a in below.get(b, ()):
         return "parent and child"
     if any(a in kids and b in kids for kids in below.values()):

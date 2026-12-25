@@ -21,6 +21,8 @@ NAMES = {"together": "All in one cluster", "exact": "Exact string", "edit_distan
          "word_overlap": "Word overlap", "general_mention_average": "General model",
          "scientific_mention_average": "SPECTER", "general_sentence_average": "General model + sentence",
          "scientific_sentence_average": "SPECTER + sentence", "final": "General model trained on SciCo"}
+# "above" and "below" follow the links all the way, not only one step
+RELATIONS = {"parent and child": "One is above the other", "same parent": "Both below a third concept"}
 plt.rcParams.update({"font.family": ["Segoe UI", "DejaVu Sans"], "font.size": 10, "text.color": INK,
                      "axes.labelcolor": SOFT, "xtick.color": SOFT, "ytick.color": INK, "axes.edgecolor": GRID,
                      "axes.spines.top": False, "axes.spines.right": False, "axes.axisbelow": True})
@@ -120,7 +122,7 @@ def errors(c):
     for ax, key, title in ((axes[0], "false_by_relation", "False merges, by gold relation"),
                            (axes[1], "missed_by_wording", "Missed matches, by wording")):
         items = sorted(c[key].items(), key=lambda x: -x[1])
-        bars(ax, [k.capitalize() for k, _ in items], [v for _, v in items], [BLUE] * len(items), [f"{v:,}" for _, v in items])
+        bars(ax, [RELATIONS.get(k, k.capitalize()) for k, _ in items], [v for _, v in items], [BLUE] * len(items), [f"{v:,}" for _, v in items])
         ax.set_xlabel("Pairs of test mentions")
         ax.xaxis.set_major_formatter(lambda v, _: f"{v:,.0f}")
         ax.set_title(title, loc="left", fontsize=11, fontweight="bold", pad=10)

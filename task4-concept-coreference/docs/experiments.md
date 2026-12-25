@@ -1,6 +1,7 @@
 # Experiments
 
-Every guess was written before its run. All guesses are Claude's, made during an unattended run.
+The guesses were written before the scores they are about. All are Claude's, made during an unattended run. Two notes: guess 1 of
+part A already used the 7% of identical texts counted on validation, and part C had no guess before its validation run.
 
 ## A. Which embedding, which input, which clustering (validation)
 
@@ -36,7 +37,7 @@ Without a model: exact string 0.129, edit distance 0.509, word overlap 0.561, al
 
 ## B. Improvement loop (validation)
 
-**Errors read first.** 32 random examples of `general_mention_average`, spread over every kind of error
+**Errors read first.** 24 random examples of `general_mention_average`, spread over every kind of error
 (`reports/results/errors_validation.json`). The causes below are Claude's reading and were not checked by hand.
 
 | Cause | Example | Size on validation |
@@ -118,6 +119,10 @@ closest first", not only "no links". No guess was written for this part before i
 
 **Conclusion:** child links find many more papers than the cluster alone (+0.272 [+0.224, +0.320]), but not more than
 opening the same number of papers by similarity (-0.004 [-0.017, +0.008]).
+- **Wider definition of relevant** (broader concepts count too): links are worse than similarity, -0.027 [-0.043, -0.014] for
+  children and -0.019 [-0.033, -0.005] for both.
+- **Links of the word rule:** they beat similarity by a very small margin, +0.007 [+0.002, +0.012] for children, but they find
+  far fewer papers (0.464). The trained links were chosen because they predict links better (F1 0.364 against 0.208).
 
 **Ceiling:** with the dataset's own clusters and links, child links beat similarity by +0.132 [+0.112, +0.154] at the same
 cost. This is not a result, because those links also define what is relevant. It shows that better links could help.
@@ -147,4 +152,14 @@ cost. This is not a result, because those links also define what is relevant. It
 - **Not confirmed:** the validation gains on the hardest 20% of topics (+0.028 [-0.027, +0.089] on test) and on pairs with no
   shared word (-0.025 [-0.058, +0.009] on test).
 - **Idea 4**, the secondary system: +0.004 [-0.007, +0.016] on all pairs, +0.207 [+0.096, +0.315] on pairs with no shared word.
-- Nothing was changed after this run.
+- **Wider definition in the bonus:** links are worse than similarity, -0.025 [-0.033, -0.017] for children and -0.019
+  [-0.026, -0.012] for both.
+- Nothing in the system was changed after this run.
+
+## F. Corrections after the independent review
+
+The review recomputed the scores from the saved clusters and found the same numbers. It found problems in the text, which were
+corrected. The test was not run again. The two main ones:
+- **CoNLL F1:** the 79.8 on test counts concepts with a single mention, and the SciCo paper does not. Without them, validation
+  goes from 80.2 to 76.9 (`conll(..., singletons=False)`), and the review computed about 75.7 on test.
+- **Bonus:** the results with the wider definition were saved but not written down.

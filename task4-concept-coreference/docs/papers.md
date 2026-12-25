@@ -5,7 +5,7 @@ written by Claude during an unattended run and were not checked by hand.
 
 ## 1. SciCo (Cattan et al., AKBC 2021)
 - **Link:** https://arxiv.org/abs/2104.08809 (version 3)
-- **Covered:** full text and Appendix A and B. Figures were not inspected.
+- **Covered:** full text, Appendix A and B, and the scoring part of Appendix C. Figures were not inspected.
 - **Problem:** link mentions of the same concept across papers, and find parent-child links between concepts.
 - **Idea:** a dataset of "topics". Each topic holds mentions that were retrieved because they look related.
   Four annotators with a computer science background made the clusters and the links.
@@ -18,7 +18,7 @@ written by Claude during an unattended run and were not checked by hand.
   - `hard_10` and `hard_20` are the topics where an edit-distance baseline scores worst (Section 5.2).
   - Clusters are built by average linkage, with the threshold chosen on validation (Appendix B).
 - **Published test scores (CoNLL F1):** edit distance 53.3, best model 77.2, agreement between annotators 82.7
-  (Tables 3 and 5). Pairwise F1 is not reported.
+  (Tables 3 and 5). Pairwise F1 is not reported. Concepts with a single mention are left out of these scores (Appendix C).
 - **Cost:** the best model was trained on 8 V100 GPUs and scores every pair of paragraphs. Not possible here.
 - **Limits:** mentions are given, not detected. Topics are small and chosen, so this is easier than searching all papers.
 

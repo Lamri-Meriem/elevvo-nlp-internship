@@ -51,7 +51,7 @@ def read_raw(split):
 
 
 def paper_id(metadata, doc):
-    """The paper's Semantic Scholar id. One paper in six has it only at the end of the url."""
+    """The paper's Semantic Scholar id. One paper in five or six has it only at the end of the url."""
     return (metadata["paper_sha"][doc] or metadata["url"][doc].rstrip("/").split("/")[-1]
             or metadata["title"][doc] or None)
 

@@ -2,7 +2,6 @@
 
     python -m src.evaluate pilot           # validation articles, to try the code; nothing is saved in reports/
     python -m src.evaluate news            # the test sample      -> metrics.json, per_article.json, checks.json
-    python -m src.evaluate billsum-mini    # to try the code
     python -m src.evaluate billsum         # bonus 2              -> billsum.json, billsum_per_bill.json
 
 They read the outputs of the Kaggle notebooks in kaggle_work/, which hold full texts and stay on this computer.
@@ -207,10 +206,7 @@ def billsum(job, folder):
     cfg = load_config()
     b, source = cfg["billsum"], WORK / job / "output.json"
     out = read_json(source)
-    if job == "finetune":
-        rows = read_texts(WORK / "data" / "billsum_sample.json.gz")
-    else:
-        rows = read_texts(WORK / "data" / "billsum_mini.json.gz")
+    rows = read_texts(WORK / "data" / "billsum_sample.json.gz")
     assert [r["row"] for r in rows] == out["test_rows"]
     texts, references = [r["text"] for r in rows], [r["reference"] for r in rows]
     split = [sentences(t) for t in texts]
@@ -254,7 +250,5 @@ if __name__ == "__main__":
     elif task == "billsum":
         refuse_if_saved("billsum.json")
         billsum("finetune", RESULTS)
-    elif task == "billsum-mini":
-        billsum("finetune-mini", WORK / "finetune-mini" / "results")
     else:
         raise SystemExit(__doc__)

@@ -88,6 +88,7 @@ def facts(checks):
     dots(ax, list(names.values()), [(label, c, [(100 * checks["flags"][s][k]["rate"], *(100 * x for x in checks["flags"][s][k]["interval"]))
                                                for k in names]) for s, label, c in (("bart", "BART", BLUE), ("reference", "Human summary", GRAY))],
          lambda v: f"{v:.1f}%")
+    ax.set_xlim(left=0)
     ax.set_xlabel(f"Summaries with at least one flag, % of {checks['summaries']:,} (line: 95% interval)")
     fig.legend(*ax.get_legend_handles_labels(), loc="outside upper left", ncols=2, frameon=False)
     finish(fig, "facts.png")

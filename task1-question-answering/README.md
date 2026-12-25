@@ -10,11 +10,11 @@ Everything is in one notebook, [`task1_qa_full.ipynb`](task1_qa_full.ipynb). The
 
 ## 2. Papers / references
 
-- **Rajpurkar et al., SQuAD (2016).** *Draft, rewrite in your own words:* the dataset: questions written by crowdworkers on Wikipedia paragraphs, the answer is a span of the passage, and each validation question has several gold answers.
-- **Devlin et al., BERT (2018).** *Draft:* the pretrained encoder these models build on. For QA a small head scores every token as a possible answer start and a possible answer end.
-- **Sanh et al., DistilBERT (2019).** *Draft:* a smaller, faster BERT (6 layers) trained by distillation. It is the base model of this task.
-- **Liu et al., RoBERTa (2019).** *Draft:* BERT's architecture with a better pre-training recipe. It was the best model in my comparison.
-- **Karpathy, A Recipe for Training Neural Networks (2019).** *Draft:* my working loop: look at the data, build the evaluation and a dumb baseline first, run the model, compare with published numbers, doubt a result that does not match, then read the errors.
+- **Rajpurkar et al., SQuAD (2016).** The dataset: questions written by crowdworkers on Wikipedia paragraphs, the answer is a span of the passage, and each validation question has several gold answers.
+- **Devlin et al., BERT (2018).** The pretrained encoder these models build on. For QA a small head scores every token as a possible answer start and a possible answer end.
+- **Sanh et al., DistilBERT (2019).** A smaller, faster BERT (6 layers) trained by distillation. It is the base model of this task.
+- **Liu et al., RoBERTa (2019).** BERT's architecture with a better pre-training recipe. It was the best model in my comparison.
+- **Karpathy, A Recipe for Training Neural Networks (2019).** My working loop: look at the data, build the evaluation and a dumb baseline first, run the model, compare with published numbers, doubt a result that does not match, then read the errors.
 
 ## 3. Data
 

@@ -1,0 +1,16 @@
+# Direct dependencies only. Python 3.12. No GPU library is needed here: the models ran on Kaggle.
+
+# Scores and sentences
+rouge-score==0.1.2
+nltk==3.10.4
+numpy==2.5.5
+
+# Data
+pandas==3.1.2
+pyarrow==27.0.0
+
+# Tracking, charts, tests, config
+trackio==0.47.1
+matplotlib==3.11.2
+pytest==9.2.0
+PyYAML==6.0.5

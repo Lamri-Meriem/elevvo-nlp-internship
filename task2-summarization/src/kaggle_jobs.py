@@ -1,0 +1,54 @@
+"""Build the private Kaggle notebooks. They hold the code of src/, and download the public data themselves.
+
+    python -m src.kaggle_jobs data            # samples, duplicates, lengths (no GPU)
+    python -m src.kaggle_jobs pilot           # 200 validation articles, to try the code
+    python -m src.kaggle_jobs finetune-mini   # a few bills of the training split, to try the code
+    python -m src.kaggle_jobs test            # the test sample
+    python -m src.kaggle_jobs finetune        # bonus 2
+
+It needs a file kaggle_work/user.json with your Kaggle name: {"user": "..."}. Push with:
+    kaggle kernels push -p kaggle_work/<job> --accelerator NvidiaTeslaT4
+"""
+import json
+import sys
+
+from src.data import RESULTS, ROOT, write_json
+
+WORK = ROOT / "kaggle_work"
+JOBS = {"data": ("src.run_data", ""), "pilot": ("src.run_summarize", "pilot"), "test": ("src.run_summarize", "test"),
+        "finetune-mini": ("src.run_finetune", "mini"), "finetune": ("src.run_finetune", "full")}
+RUN = r'''
+import json, os, pathlib, subprocess, sys
+root = pathlib.Path("/tmp/project")
+for name, text in json.loads(FILES).items():
+    path = root / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "rouge-score==0.1.2", "nltk==3.10.4"], check=True)
+env = dict(os.environ, OUTPUT_DIR="/kaggle/working", CUDA_VISIBLE_DEVICES="0", TOKENIZERS_PARALLELISM="false")
+subprocess.run([sys.executable, "-m", MODULE] + ARGS, cwd=root, env=env, check=True)
+'''
+
+
+def build(job):
+    module, argument = JOBS[job]
+    paths = [ROOT / "config.yaml", *sorted((ROOT / "src").glob("*.py"))]
+    paths += [p for p in (RESULTS / "sample_ids.json", RESULTS / "billsum_ids.json") if p.exists()]
+    files = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in paths}
+    first = f"FILES = {json.dumps(files)!r}\nMODULE = {module!r}\nARGS = {[argument] if argument else []!r}"
+    book = {"cells": [{"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": c.strip()}
+                      for c in (first, RUN)],
+            "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+                         "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}
+    folder = WORK / job
+    write_json(folder / "notebook.ipynb", book)
+    user = json.loads((WORK / "user.json").read_text())["user"]
+    write_json(folder / "kernel-metadata.json", {
+        "id": f"{user}/summarization-{job}", "title": f"summarization {job}", "code_file": "notebook.ipynb",
+        "language": "python", "kernel_type": "notebook", "is_private": True, "enable_gpu": job != "data",
+        "enable_internet": True, "dataset_sources": [], "competition_sources": [], "kernel_sources": [], "model_sources": []})
+    print("Built", folder)
+
+
+if __name__ == "__main__":
+    build(sys.argv[1])

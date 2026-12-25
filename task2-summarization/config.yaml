@@ -1,0 +1,82 @@
+# Single source of settings. Everything here was fixed before any score of the test sample was computed.
+seed: 42
+
+data:
+  dataset: abisee/cnn_dailymail
+  revision: 96df5e686bee6baa90b8bee7c28b81fa3fa6223d
+  version: 3.0.0
+  files:
+    train: [3.0.0/train-00000-of-00003.parquet, 3.0.0/train-00001-of-00003.parquet, 3.0.0/train-00002-of-00003.parquet]
+    validation: [3.0.0/validation-00000-of-00001.parquet]
+    test: [3.0.0/test-00000-of-00001.parquet]
+
+sample:
+  pilot: 200              # from the validation split, used to write and try the code, never a result
+  test: 3000              # random articles of the official test split (11,490)
+
+duplicates:
+  words: 8                # texts are compared on groups of 8 words
+  common: 20              # groups found in more than 20 test texts are site notices, and are ignored
+  near: 0.5               # near-duplicate: at least half of the groups of the test text are in ONE training text
+
+model:
+  name: facebook/bart-large-cnn
+  revision: 37f520fa929c961707657b28798b30c003dd100b
+  max_input_tokens: 1024  # the limit of BART, start and end tokens included
+
+decoding:                 # the default settings of the model, written out
+  num_beams: 4
+  min_length: 56
+  max_length: 142
+  no_repeat_ngram_size: 3
+  length_penalty: 2.0
+  early_stopping: true
+  batch_size: 16
+
+truncation:               # extra runs, only on the articles that do not fit
+  shorter_inputs: [512, 256]
+  whole_article: 1024     # sentences from the whole article, the least central ones (TextRank) dropped until it fits
+
+extractive:
+  sentences: 3            # first 3, random 3, TextRank 3, oracle up to 3
+  damping: 0.85           # value of the TextRank paper
+
+evaluation:
+  metrics: [rouge1, rouge2, rougeLsum]
+  main_metric: rouge2
+  use_stemmer: true
+  bootstrap_samples: 2000
+
+fact_check:
+  model: lytang/MiniCheck-RoBERTa-Large
+  revision: 74c8919647e61ed0f71bc177d94f10930f090068
+  threshold: 0.5          # the default of the paper
+  chunk_tokens: 400       # the size used by the authors of the model; a chunk and a sentence then fit in 512 tokens
+
+billsum:                  # bonus 2
+  dataset: FiscalNote/billsum
+  revision: 3d8510441c06a3d9dfb32eb0d7f80151730bcc4f
+  model: sshleifer/distilbart-cnn-6-6
+  model_revision: d2fde4ca965ba893255479612e4b801aa6500029
+  validation: 300         # taken from the training split
+  test: 1000              # random bills of the official test split (3,269)
+  max_input_tokens: 1024
+  max_target_tokens: 400
+  epochs: 2
+  batch_size: 8
+  learning_rate: 0.00003
+  warmup_share: 0.05
+  weight_decay: 0.01
+  decoding:               # the same before and after fine-tuning
+    num_beams: 4
+    min_length: 56
+    max_length: 400
+    no_repeat_ngram_size: 3
+    length_penalty: 2.0
+    early_stopping: true
+    batch_size: 16
+  long_min_length: 200    # control: the model before fine-tuning, forced to write longer summaries
+
+tracking:
+  project: summarization
+  dir: .trackio           # used as TRACKIO_DIR, local only

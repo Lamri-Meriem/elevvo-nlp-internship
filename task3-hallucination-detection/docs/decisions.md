@@ -199,8 +199,8 @@ less damaged text. All six records inspected one by one are in training.
 ## 8. How Phases 4 to 8 are run (2026-12-24)
 
 **Decision:** the remaining phases are run without stopping and without quizzes. Choices that
-I had not reviewed yet were marked **"to review"**. I read and accepted all of them (decisions 9 to 16)
-on 2026-12-25, after the tests were finished. The final choices are committed before the test
+I had not reviewed yet were marked **"to review"**. Decisions 9 to 16 were made during an
+unattended run and accepted after the tests were finished. The final choices are committed before the test
 set is used once, and nothing changes after it.
 
 **Whose call:** mine.
@@ -361,10 +361,10 @@ below the 70% minimum. It also relies partly on style clues.
 ## 15. The first test command stopped before using the test set (Phase 8, 2026-12-24)
 
 **What happened:** the first `python -m src.final test` refused to start, because
-docs/study-guide.md was being written and was not committed. It stopped at its safety
+a notes file (not part of this repo) was being written and was not committed. It stopped at its safety
 check, before loading any test record. No score or result was produced.
 
-**What I did:** committed the study guide and started the run again at 04:39, with the
+**What I did:** committed that file and started the run again at 04:39, with the
 same model, thresholds and code as in commit eb39a7d. That run was interrupted: see
 decision 16.
 

@@ -89,6 +89,8 @@ Intervals in brackets are 95%. A *false alarm* is a right answer that is flagged
 | MiniCheck, 90% rule | 12 | 89 | 902 [793, 1,001] |
 | Small NLI, 90% rule | 11 | 112 | 1,131 [1,044, 1,209] |
 
+TF-IDF does better here mostly through another shortcut: a right yes/no answer is one word, and a wrong one is usually a sentence.
+
 The two sets overlap (75 records are in both, 55 only in the hard set), so do not add or compare their counts directly.
 
 **Does any model use the evidence?** On one-word yes/no answers, only MiniCheck beats guessing (0.5). With the evidence of another record, it falls from 0.67 to 0.50 on validation, so it seems to use the evidence. The new test confirms its skill only weakly: 0.63 [0.501, 0.757] on 41 records.
@@ -166,7 +168,7 @@ The explanations of single errors were not manually verified. More examples are 
 **Models and choices (both versions)**
 - **Only two pretrained checkers were tested,** a small NLI model and MiniCheck, without training them on this data. This is not a result about NLI in general.
 - **The score is not a calibrated probability.**
-- **Some version 1 choices were reviewed late.** I read and accepted decisions 9 to 16 on 2026-12-25, after the tests were finished ([docs/decisions.md](docs/decisions.md)).
+- **Decisions 9 to 16 were made during an unattended run and accepted after the tests were finished.** See [docs/decisions.md](docs/decisions.md).
 
 ## 9. What I learned
 
@@ -240,7 +242,7 @@ It prints a score of 0.037 and `needs human review: yes`. The answer is right, s
 | [`reports/overview.html`](reports/overview.html) | A simple one-page summary |
 | `reports/phase-0.md` to `phase-8.md` | What was done and learned in each phase of version 1 |
 | `reports/results/`, `reports/figures/`, `reports/v2/` | Saved metrics and charts |
-| `docs/` | Plans, decisions, experiment logs, paper notes, glossary and study guide |
+| `docs/` | Plans, decisions, experiment logs, paper notes and glossary |
 | `src/`, `src/v2/` | Code of version 1 and version 2 |
 | `tests/` | Checks for leakage, labels, metrics and the final runs |
 | `config.yaml`, `src/v2/config.yaml` | Settings of version 1 and version 2 |

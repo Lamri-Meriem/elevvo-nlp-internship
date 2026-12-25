@@ -1,8 +1,7 @@
 # Phase 8: Report
 
 ## What I did
-Committed the final choices, ran the test set, then wrote [final.md](final.md) and finished
-docs/study-guide.md.
+Committed the final choices, ran the test set, then wrote [final.md](final.md).
 
 ## What happened with the test run
 - The first command refused to start, because a file was not committed.

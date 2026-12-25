@@ -2,7 +2,8 @@
 
     python -m src.ideas clean
     python -m src.ideas finetune
-    python -m src.ideas mix
+    python -m src.ideas mix EPOCH
+    python -m src.ideas abbreviations EPOCH COSINE_WEIGHT
 """
 import sys
 import time
@@ -11,7 +12,7 @@ import numpy as np
 
 from src.clean import clean, filler_words
 from src.cluster import best_threshold, build_trees, cut
-from src.data import ROOT, load_split, read_json, write_json
+from src.data import ROOT, load_split, normalize, read_json, write_json
 from src.embed import FOLDER, encode, load_model, vectors
 from src.experiments import scores, show
 from src.metrics import Pairs, difference
@@ -89,3 +90,16 @@ if __name__ == "__main__":
         weight = max(curves, key=curves.get)
         judge("mix", rows, pairs, build_trees(rows, mixed_similarity(rows, x, weight), "average"), before,
               time.time() - start, cosine_weight=weight, f1_by_weight={str(k): v for k, v in curves.items()})
+    if sys.argv[1] == "abbreviations":
+        # the current best, with the abbreviations written out in the input of the model and in the word overlap
+        from src.abbrev import dictionaries, expand
+        from src.finetune import load_finetuned
+        from src.systems import mixed_similarity
+        epoch, weight, known = int(sys.argv[2]), float(sys.argv[3]), dictionaries("validation")
+        old = build_trees(rows, mixed_similarity(rows, np.load(FOLDER / f"validation_finetuned_{epoch}.npy"), weight), "average")
+        texts = [expand(t, known[k]) for t, k in zip(rows.text, rows.topic)]
+        x = saved_vectors(f"validation_finetuned_{epoch}_long", texts, lambda: load_finetuned(epoch))
+        written_out = rows.assign(norm=[normalize(t) for t in texts])
+        judge("abbreviations", rows, pairs, build_trees(rows, mixed_similarity(written_out, x, weight), "average"),
+              cut(old, best_threshold(old, pairs)[0]), time.time() - start,
+              mentions_changed=int(np.sum(rows.text.to_numpy() != np.array(texts, dtype=object))))

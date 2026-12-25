@@ -13,6 +13,8 @@ def found(source, output, reference=None):
     ("He couldn’t come.", "Il pouvait venir.", True),
     ("They left without a word.", "Ils sont partis sans un mot.", False),
     ("It is not possible.", "C'est impossible.", False),
+    ("If not, I will ask.", "Sinon, je demanderai.", False),
+    ("Whether or not it rains, we go.", "Qu'il pleuve ou qu'il fasse beau, on y va.", False),
 ])
 def test_negation_lost(source, output, flagged):
     assert ("negation_lost" in found(source, output)) == flagged
@@ -61,3 +63,11 @@ def test_order():
 def test_a_good_translation_has_no_flag():
     s = "In 2011, the blogger did not leave Egypt."
     assert found(s, "En 2011, le blogueur n'a pas quitté l'Égypte.") == set()
+
+
+def test_dropped_characters():
+    assert "characters_dropped" in found("The hall of São José", "La mairie de So José")
+    assert "characters_dropped" in found("See @maha today", "Voir maha aujourd'hui")
+    assert "characters_dropped" not in found("See @maha in São Paulo", "Voir @maha à São Paulo")
+    assert "characters_dropped" not in found("The city of Bogotá", "La ville de Bogota")
+    assert "name_changed" not in found("Episode 1", "Épisode 1", "Episode 1")

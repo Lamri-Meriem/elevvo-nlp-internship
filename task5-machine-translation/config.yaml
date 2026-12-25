@@ -18,6 +18,7 @@ sample:
 
 alignment:
   model: sentence-transformers/LaBSE
+  revision: 836121a0533e5664b21c7aacc5d22951f2b8b25b
   # The cutoff is the 99th percentile of the similarity between a pilot sentence and the French
   # of the NEXT pilot row in the corpus (a wrong but related translation).
   wrong_pair_percentile: 99

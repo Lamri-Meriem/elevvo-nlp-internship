@@ -54,9 +54,9 @@ def labse(texts):
     try:
         LABSE
     except NameError:
-        name = CFG["alignment"]["model"]
-        LABSE = (AutoTokenizer.from_pretrained(name), AutoModel.from_pretrained(name).cuda().eval())
-        OUT["labse_revision"] = getattr(LABSE[1].config, "_commit_hash", None)
+        name, revision = CFG["alignment"]["model"], CFG["alignment"]["revision"]
+        LABSE = (AutoTokenizer.from_pretrained(name, revision=revision),
+                 AutoModel.from_pretrained(name, revision=revision).cuda().eval())
     tok, model = LABSE
     vectors = []
     for k in range(0, len(texts), 64):

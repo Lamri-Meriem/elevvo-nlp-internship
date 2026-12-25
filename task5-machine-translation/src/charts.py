@@ -15,7 +15,7 @@ BLUE, ORANGE, GRAY, INK, SOFT, GRID = "#257de0", "#f47230", "#8a8a8a", "#191919"
 COLOR = {"main": BLUE, "second": ORANGE, "fr": GRAY}
 NAME = {"main": "opus-mt-en-fr (main)", "second": "opus-mt-tc-big-en-fr (second)", "fr": "Human reference"}
 CHECKS = {"unusual_term": "Unusual term", "name_changed": "Name changed", "handle_or_link_changed": "@name, #tag or link changed",
-          "number_changed": "Number changed", "negation_lost": "Negation lost", "negation_added": "Negation added",
+          "characters_dropped": "@, # or a foreign letter dropped", "number_changed": "Number changed", "negation_lost": "Negation lost", "negation_added": "Negation added",
           "other_word_order": "Other word order than the reference", "sentence_missing": "Sentence missing",
           "english_left": "English words left", "too_short": "Much too short", "too_long": "Much too long",
           "repetition": "Repetition", "far_meaning": "Meaning far from the source"}

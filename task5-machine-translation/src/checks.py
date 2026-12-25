@@ -4,11 +4,12 @@ A flag is a suspicion, not a proof. So every check is also run on the human refe
 shows how often the check complains about a normal translation.
 """
 import re
+import unicodedata
 
 from src.metrics import same_typography
 
-NEG_EN = re.compile(r"\b(not|never|no|none|nobody|nothing|nowhere|neither|nor|cannot|without)\b|n't\b", re.I)
-NEG_FR = re.compile(r"\b(ne|pas|jamais|rien|aucune?s?|nulle?s?|nullement|sans|ni|non|guère)\b|\bn'|"
+NEG_EN = re.compile(r"(?<!whether or )\b(not|never|no|none|nobody|nothing|nowhere|neither|nor|cannot|without)\b|n't\b", re.I)
+NEG_FR = re.compile(r"\b(ne|pas|jamais|rien|aucune?s?|nulle?s?|nullement|sans|ni|non|guère|sinon)\b|\bn'|"
                     r"\b(impossible|incapable|absence|manqu\w*|refus\w*|faute|échou\w*|peine|interdi\w*)\b", re.I)
 STRONG_FR = re.compile(r"\b(pas|jamais|rien|aucune?s?)\b", re.I)
 WEAK_EN = re.compile(r"\b(un|in|im|ir|il|dis|non-?)\w+|\w+less\b|\b(fail\w*|refus\w*|lack\w*|hardly|barely|rarely|few|little|only|until|"
@@ -75,13 +76,36 @@ def kept_names(source, reference):
     return sorted({t for t in tokens(source) if re.match(r"[A-ZÀ-Þ]", t) and len(t) > 2 and t in there})
 
 
+def special(source):
+    """@names, #tags, and capitalised words with a letter outside plain English."""
+    return sorted(set(re.findall(r"(?<!\w)[@#]\w+", plain(source))) |
+                  {t for t in tokens(source) if re.match(r"[A-ZÀ-Þ]", t) and not t.isascii()})
+
+
 def handles(source):
     return sorted(set(re.findall(r"(?<!\w)[@#]\w+|https?://\S+", plain(source))))
 
 
+def bare(text):
+    """Lower case without accents: "Episode" and "Épisode" are the same name."""
+    text = unicodedata.normalize("NFKD", plain(text).lower())
+    return "".join(c for c in text if not unicodedata.combining(c))
+
+
 def missing(items, output):
-    low = plain(output).lower()
-    return [t for t in items if t.lower() not in low]
+    low = bare(output)
+    return [t for t in items if bare(t) not in low]
+
+
+def dropped_characters(names, output):
+    """Names and @names whose special characters are gone: São -> So, @maha -> maha."""
+    words = set(re.findall(r"[^\W_](?:[\w'-]*\w)?", plain(output)))
+    lost = []
+    for name in names:
+        left = "".join(c for c in name if c.isascii() and c not in "@#")
+        if left != name and len(left) > 1 and bare(name) not in bare(output) and left in words:
+            lost.append(name)
+    return lost
 
 
 def wrong_terms(source, output):
@@ -136,6 +160,7 @@ def check(source, output, reference):
         "number_changed": lost_numbers(source, output),
         "name_changed": missing(kept_names(source, reference), output),
         "handle_or_link_changed": missing(handles(source), output),
+        "characters_dropped": dropped_characters(special(source), output),
         "unusual_term": wrong_terms(source, output),
         "english_left": copied_english(source, output)[:1],
         "sentence_missing": [f"{sentences(s)} -> {sentences(o)}"] if sentences(o) < sentences(s) and ratio < 0.9 else [],
@@ -152,4 +177,5 @@ def applies(source, reference):
     return {"negation_lost": bool(NEG_EN.search(s)), "negation_added": not NEG_EN.search(s) and not WEAK_EN.search(s),
             "number_changed": bool(numbers(source)), "name_changed": bool(kept_names(source, reference)),
             "handle_or_link_changed": bool(handles(source)), "unusual_term": bool(terms(source)),
+            "characters_dropped": bool(special(source)),
             "sentence_missing": sentences(s) > 1}

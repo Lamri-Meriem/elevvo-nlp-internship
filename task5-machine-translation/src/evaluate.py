@@ -27,12 +27,20 @@ def join():
     check, out = read_json(WORK / "check" / "output.json"), read_json(WORK / "translate" / "output.json")
     assert check["evaluation_ids"] == out["evaluation_ids"] == ids["evaluation"] and check["pilot_ids"] == ids["pilot"]
     cutoff = alignment_cutoff(check, cfg["alignment"]["wrong_pair_percentile"])
+    opus = {v: x for v, x in check["opus"].items() if "error" not in x}
+    seen = {i for x in opus.values() for i in x["english_found_evaluation"]}
+    write_json(RESULTS / "training_overlap.json", {
+        "note": "Sentences also found in the OPUS copy of Global Voices (en-fr), after removing case, accents and punctuation. "
+                "OPUS is the source of the training data of both models.",
+        "rows_in_corpus": len(corpus), "rows_in_sample": len(ids["evaluation"]), "english_in_any_version_sample": len(seen),
+        "pair_in_any_version_sample": len({i for x in opus.values() for i in x["pair_found_evaluation"]}),
+        "versions": {v: {k: len(y) if isinstance(y, list) else y for k, y in x.items()} for v, x in opus.items()}})
     rows = [{"id": i, "en": corpus.en[i], "fr": corpus.fr[i], "main": m, "second": s, "alignment": a,
-             "aligned": a > cutoff, "similarity_main": sm, "similarity_second": ss}
+             "aligned": a > cutoff, "in_opus": i in seen, "similarity_main": sm, "similarity_second": ss}
             for i, m, s, a, sm, ss in zip(ids["evaluation"], out["main"], out["second"], check["labse_evaluation"],
                                           out["labse_main"], out["labse_second"], strict=True)]
     assert all(r["main"].strip() and r["second"].strip() for r in rows)
-    keys = ("gpu", "torch", "transformers", "seconds", "reached_max_length", "unknown_tokens_in_source", "labse_revision")
+    keys = ("gpu", "torch", "transformers", "seconds", "reached_max_length", "unknown_tokens_in_source")
     write_json(RESULTS / "translations.json", {
         "credit": CREDIT + " 'fr' is the human translation, 'main' and 'second' are machine translations of 'en'.",
         "models": cfg["models"], "decoding": cfg["decoding"], "alignment_cutoff": cutoff,
@@ -77,6 +85,9 @@ def main():
     words = np.array([len(r["en"].split()) for r in rows])
     low, high = (int(x) for x in np.percentile(words, [100 / 3, 200 / 3]))
     views = {"aligned": view(rows, cfg), "all_pairs": view(every, cfg), "same_typography": view(rows, cfg, same_typography)}
+    in_opus = np.array([r["in_opus"] for r in rows])
+    for name, keep in (("English sentence in OPUS", in_opus), ("English sentence not in OPUS", ~in_opus)):
+        views[f"opus: {name}"] = view([r for r, k in zip(rows, keep) if k], cfg, same_typography)
     for name, keep in ((f"up to {low} words", words <= low), (f"{low + 1} to {high} words", (words > low) & (words <= high)),
                        (f"more than {high} words", words > high)):
         views[f"length: {name}"] = view([r for r, k in zip(rows, keep) if k], cfg)

@@ -1,7 +1,7 @@
 # Decisions
 
-All of these were **chosen during an unattended run, to review**, except where the brief is named. Decisions 1 to 13 were
-written before any translation was scored.
+All of these were **chosen during an unattended run, to review**, except where the brief is named. All were written before
+any translation of the evaluation sample was scored. Decisions 14 and 15 came after looking at the pilot.
 
 | # | Decision | Alternatives | Reason | Status |
 |---|---|---|---|---|
@@ -15,6 +15,10 @@ written before any translation was scored.
 | 8 | 95% intervals: 1,000 resamples of the sentences. The two models are compared on the same resamples. | SacreBLEU's own option | Same method, but it also gives the interval of the difference. | To review |
 | 9 | An extra score after giving quotes, apostrophes, dashes and spaces one style on both sides. | Only the default score | Global Voices mixes ’ and '. This shows how much of the score is typography. It never replaces the main score. | To review |
 | 10 | Two controls: the English source copied as it is, and the references in the wrong order. | None | The first shows what names and numbers alone can give. The second must be close to zero. | To review |
-| 11 | Error counts, part 1: twelve automatic checks on all scored pairs, for both models **and for the human reference**. | Only read examples | A check can be wrong. The rate on the reference shows how often it complains about a normal translation. | To review |
+| 11 | Error counts, part 1: automatic checks on all scored pairs, for both models **and for the human reference**. | Only read examples | A check can be wrong. The rate on the reference shows how often it complains about a normal translation. | To review |
 | 12 | Error counts, part 2: 100 random pairs are read, both models, without knowing which model wrote which text. | Read only the worst scores | The worst scores show the worst references. A random sample gives real rates. | To review |
 | 13 | A pattern is called "systematic" if it appears in at least 3 of the 100 read pairs, or if a check finds clearly more than on the reference. | No rule | Fixed before reading, so that single mistakes are not presented as patterns. | To review |
+| 14 | The main view is also split in two: English sentences that are in the OPUS copy of Global Voices, and the others. Same typography on both sides. | Only a sentence in the limits | Added after the overlap was found (1,887 of 3,000 sentences in one OPUS version), and before any score. A much higher score on the first group would be a sign of memory. It is only a sign: the other sentences may be in the training data with other cuts. | To review |
+| 15 | The interval of the difference after giving both sides one typography is read together with the main one. | Look only at the default score | The pilot showed, before any score, that the second model writes ’ and the main one '. BLEU counts "l’accord" and "l'accord" as different words. | To review |
+| 16 | The check "@, # or a foreign letter dropped" was added after reading the pilot, where the second model wrote "So José" for "São José" and removed @ and #. The checks were also corrected for false alarms seen there ("Sinon", "whether or not", "Épisode"). | Keep the first version | This is what the pilot is for. No evaluation output had been opened. | To review |
+| 17 | For each check, up to 20 flags per model are read to see how many are real errors. The share is reported next to the counts. | Report flags as errors | For the name check, the reference can never be flagged, so another control is needed. | To review |

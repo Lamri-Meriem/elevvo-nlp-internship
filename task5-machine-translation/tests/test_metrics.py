@@ -49,3 +49,14 @@ def test_typography_keeps_the_words():
 def test_wilson():
     low, high = wilson(0, 100)
     assert low == 0 and 0.03 < high < 0.04
+
+
+def test_parts_rebuild_the_scores():
+    from src.evaluate import parts
+    outputs = [r.replace("la", "une").replace("pas", "plus") for r in REF * 3]
+    s = Scorer(outputs, REF * 3)
+    p, score = parts(s), s.score()
+    bleu = np.exp(np.mean(np.log(p["ngram_precision"]))) * p["brevity_penalty"]
+    pr, rc = p["chrf_precision"], p["chrf_recall"]
+    assert bleu == pytest.approx(score["bleu"], abs=0.1)
+    assert 5 * pr * rc / (4 * pr + rc) == pytest.approx(score["chrf"], abs=0.1)

@@ -9,7 +9,7 @@ import time
 
 from src.cluster import best_threshold, cut
 from src.data import ROOT, load_config, load_split, read_json, write_json
-from src.metrics import VIEWS, Pairs, conll, summary
+from src.metrics import Pairs, conll, summary
 from src.systems import RULES, SIMILARITIES, rule_labels, trees_for
 
 RESULTS = ROOT / "reports" / "results"
@@ -17,7 +17,7 @@ RESULTS = ROOT / "reports" / "results"
 
 def scores(mentions, pairs, labels):
     """Every reported number for one clustering."""
-    out = {v: summary(pairs.counts(labels, v)) for v in VIEWS if pairs.views[v].any()}
+    out = {v: summary(pairs.counts(labels, v)) for v in pairs.views if pairs.views[v].any()}
     return {**out, "conll": conll(mentions, labels), "clusters": len(set(labels))}
 
 

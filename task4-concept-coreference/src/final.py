@@ -14,7 +14,7 @@ from src.data import ROOT, load_config, load_relations, load_split, write_json
 from src.embed import vectors
 from src.errors import error_pairs, examples, table
 from src.experiments import scores, show
-from src.metrics import VIEWS, Pairs, difference
+from src.metrics import Pairs, difference
 from src.systems import RULES, SIMILARITIES, final_labels, final_vectors, frozen, rule_labels, trees_for
 
 RESULTS = ROOT / "reports" / "results"
@@ -42,6 +42,7 @@ def cluster_output(mentions, labels):
 
 def evaluate(rows, relations, split, folder, track):
     choices, pairs, labels, results = frozen(), Pairs(rows), {}, {}
+    pairs.add_not_in_training(rows, load_split("train"))
     for name in [*RULES, *SIMILARITIES, "final", "final_abbreviations"]:
         start = time.time()
         if name in RULES:
@@ -57,7 +58,7 @@ def evaluate(rows, relations, split, folder, track):
             from src.tracking import log_run
             log_run(f"{name}-test", {"system": name, "split": "test"}, results[name]["all"], time.time() - start)
     gaps = {f"{a} minus {b}": {v: difference(pairs.counts(labels[a], v), pairs.counts(labels[b], v))
-                               for v in VIEWS if pairs.views[v].any()} for a, b in choices["comparisons"]}
+                               for v in pairs.views if pairs.views[v].any()} for a, b in choices["comparisons"]}
     plain = vectors(rows, split, "general", False)
     controls = {"general": plain, "final": final_vectors(rows, split)}
     links, ranking = choices["bonus"]["links"], choices["bonus"]["control"]

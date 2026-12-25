@@ -33,6 +33,13 @@ def test_counts_by_hand():
     assert p.counts(group_labels(m, 0), "hard_10").tolist() == [[1, 0, 0]]
 
 
+def test_pairs_not_in_training_by_hand():
+    m, train = toy().assign(paper=list("abcdef")), pd.DataFrame({"paper": ["b"], "norm": ["tree"]})
+    p = Pairs(m)
+    p.add_not_in_training(m, train)       # mentions 1 (its paper) and 3 (its text) are out
+    assert list(zip(p.i[p.views["not_in_training"]], p.j[p.views["not_in_training"]])) == [(0, 2), (4, 5)]
+
+
 def test_scores_by_hand():
     p, r, f = prf(3, 1, 3)
     assert (p, r) == (0.75, 0.5) and f == pytest.approx(0.6)

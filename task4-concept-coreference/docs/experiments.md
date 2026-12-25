@@ -79,6 +79,11 @@ nothing new. The filler list has 88 words and includes a few that do carry meani
 Training took 92 minutes on the laptop. The epoch and the threshold were chosen on the same 100 topics, so this gain may
 be slightly too high.
 
+**Does it hold for papers not in training?** 26% of the validation mentions have a paper or a text that is also in the
+training split, although no topic is shared. On the pairs without any of them (57% of the pairs), F1 goes from 0.675 to
+0.717, a gain of +0.042 [+0.015, +0.070]. So the gain is real there too, but smaller. This was looked at after the choice
+and changed nothing (`reports/results/validation_not_in_training.json`).
+
 ### Idea 3, mixing with word overlap: not kept
 Best weight 0.9 for the model and 0.1 for the words: F1 0.711, a change of -0.003 [-0.022, +0.020]. Every weight from
 0.1 to 0.9 is below the model alone. The trained model already uses the words.
@@ -126,3 +131,6 @@ cost. This is not a result, because those links also define what is relevant. It
   links at probability 0.10.
 - **Guess:** F1 of about 0.70, a little below validation. The gain over the general model stays above zero. Child links
   again do not beat similarity at the same cost.
+- **Added after the first freeze commit, before the test run:** every score is also given for the pairs whose papers and
+  texts are not in the training split. It is one more way to read the same clusters. No choice changed.
+  Guess: the gain is still above zero there, but smaller.

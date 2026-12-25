@@ -4,6 +4,7 @@
     python -m src.ideas finetune
     python -m src.ideas mix EPOCH
     python -m src.ideas abbreviations EPOCH COSINE_WEIGHT
+    python -m src.ideas new_papers      # after src.freeze: does the gain of idea 2 hold for papers not in training?
 """
 import sys
 import time
@@ -15,7 +16,7 @@ from src.cluster import best_threshold, build_trees, cut
 from src.data import ROOT, load_split, normalize, read_json, write_json
 from src.embed import FOLDER, encode, load_model, vectors
 from src.experiments import scores, show
-from src.metrics import Pairs, difference
+from src.metrics import Pairs, difference, summary
 from src.systems import cosine_similarity, overlap_similarity
 
 SAVED = ROOT / "reports" / "results" / "ideas.json"
@@ -94,3 +95,15 @@ if __name__ == "__main__":
         judge("abbreviations", rows, pairs, build_trees(rows, mixed_similarity(written_out, x, weight), "average"),
               cut(old, best_threshold(old, pairs)[0]), time.time() - start,
               mentions_changed=int(np.sum(rows.text.to_numpy() != np.array(texts, dtype=object))))
+    if sys.argv[1] == "new_papers":
+        from src.systems import cosine_similarity, frozen
+        choices, view, labels = frozen(), "not_in_training", {}
+        pairs.add_not_in_training(rows, load_split("train"))
+        for name, file, t in (("general_mention_average", "general_mention", choices["thresholds"]["general_mention_average"]),
+                              ("final", f"finetuned_{choices['final']['epoch']}", choices["final"]["threshold"])):
+            labels[name] = cut(build_trees(rows, cosine_similarity(np.load(FOLDER / f"validation_{file}.npy")), "average"), t)
+        out = {n: summary(pairs.counts(x, view)) for n, x in labels.items()}
+        out["difference"] = difference(pairs.counts(labels["final"], view), pairs.counts(labels["general_mention_average"], view))
+        out["share_of_pairs"] = float(pairs.views[view].mean())
+        write_json(SAVED.with_name("validation_not_in_training.json"), out)
+        print(out["difference"], out["share_of_pairs"], {n: round(out[n]["f1"], 3) for n in labels})

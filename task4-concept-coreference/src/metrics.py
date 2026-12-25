@@ -7,7 +7,6 @@ import pandas as pd
 from scipy.optimize import linear_sum_assignment
 
 SMALL_WORDS = set("a an and as at based by for from in of on or the to using via with".split())
-VIEWS = ("all", "different_wording", "no_shared_word", "hard_10", "hard_20")
 
 
 def words(norm):
@@ -35,6 +34,11 @@ class Pairs:
             self.gold = self.same(mentions.cluster.to_numpy())
             for h in ("hard_10", "hard_20"):
                 self.views[h] = mentions[h].to_numpy()[self.i]
+
+    def add_not_in_training(self, mentions, train):
+        """Keep the pairs where neither mention has a paper or a text that is also in the training split."""
+        seen = (mentions.paper.isin(set(train.paper)) | mentions.norm.isin(set(train.norm))).to_numpy()
+        self.views["not_in_training"] = ~seen[self.i] & ~seen[self.j]
 
     def same(self, labels):
         labels = np.asarray(labels)

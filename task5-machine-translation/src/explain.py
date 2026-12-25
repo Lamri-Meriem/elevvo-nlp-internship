@@ -8,6 +8,7 @@ from collections import Counter
 import numpy as np
 from sacrebleu.metrics import BLEU
 
+from src.checks import dropped_characters, special
 from src.data import RESULTS, load_config, read_json, write_json
 from src.metrics import Scorer, draws, interval, same_typography, wilson
 
@@ -16,6 +17,7 @@ RUNAWAY = re.compile(r"(\S{1,4}? ?)\1{12,}")                   # the same few ch
 SPLIT_APOSTROPHE = re.compile(r"\w ' \w")
 CAPITAL = re.compile(r"\b[ÂÇÈÊÎÔŒ]\w*")                      # French capitals that the second model cannot write
 MODELS = ("main", "second")
+UNWRITABLE = "@#ÁÍáãíñóöúăćğıńşšŽ"      # every @, # and Latin letter of the scored sources that is not in the second model's vocabulary
 LANGUAGES = {"es": ["espagnol"], "ru": ["russe"], "fr": ["français"], "pt": ["portugais"], "ja": ["japonais"], "zh": ["chinois"],
              "ko": ["coréen"], "en": ["anglais"], "uk": ["ukrainien"], "fa": ["farsi", "persan"], "ar": ["arabe"],
              "bg": ["bulgare"], "bn": ["bengali"], "da": ["danois"], "mk": ["macédonien"]}
@@ -47,6 +49,19 @@ def language_tags(rows):
             kinds["kept" if not missing else "another_language" if other else "gone"] += 1
         out[s] = {k: kinds[k] for k in ("kept", "another_language", "gone")}
     return out
+
+
+def lost_signs(rows):
+    """Full count of the @, # and Latin letters that the second model cannot write. Made after a review, because the check
+    "characters_dropped" misses some. A text loses a character if it has fewer of them than the source."""
+    def lost(source, text):
+        return any(text.count(c) < n for c, n in Counter(c for c in source if c in UNWRITABLE).items())
+
+    base = [r for r in rows if set(r["en"]) & set(UNWRITABLE)]
+    missed = [r for r in base if not dropped_characters(special(r["en"]), r["second"])]
+    count = lambda group: {s: sum(lost(r["en"], r[s]) for r in group) for s in ("fr", *MODELS)}
+    return {"all_sentences": len(rows), "source_has_one": len(base), "lost": count(base),
+            "missed_by_the_check": {"sentences": len(missed), "ids": [r["id"] for r in missed], "lost": count(missed)}}
 
 
 def broken_starts(rows):
@@ -111,7 +126,7 @@ def main():
                                    "longest_output": max(len(r[m]) for r in rows)} for m, v in runaway.items()},
            "quotes_dropped": quotes_dropped(rows), "language_tags": language_tags(rows),
            "one_change_at_a_time": one_change_at_a_time(rows), "opus_gap": opus_gap(rows, cfg),
-           "broken_starts": broken_starts(rows),
+           "broken_starts": broken_starts(rows), "lost_signs": lost_signs(rows),
            "french_capital_that_second_cannot_write": count(CAPITAL.search),
            "second_when_main_writes_such_a_capital": [
                {"id": r["id"], "main": CAPITAL.search(r["main"]).group(0), "second_starts": r["second"][:40]}

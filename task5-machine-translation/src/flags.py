@@ -1,4 +1,4 @@
-"""Read the flags of the automatic checks one by one: how many are real errors?
+"""Automatic reading of the flags, one by one: how many are real errors? No person has checked it.
 
     python -m src.flags list CHECK,CHECK    # print the flags to read (at most 20 per check and model, fixed draw)
     python -m src.flags save                # reports/results/flags_notes.json (verdicts) -> flags_read.json

@@ -248,6 +248,43 @@
    }
   ]
  },
+ "lost_signs": {
+  "all_sentences": 2887,
+  "source_has_one": 175,
+  "lost": {
+   "fr": 15,
+   "main": 2,
+   "second": 175
+  },
+  "missed_by_the_check": {
+   "sentences": 18,
+   "ids": [
+    267570,
+    235106,
+    180505,
+    131335,
+    187213,
+    152417,
+    145285,
+    336481,
+    313870,
+    182446,
+    271385,
+    175556,
+    216572,
+    203520,
+    291107,
+    190125,
+    207878,
+    332799
+   ],
+   "lost": {
+    "fr": 2,
+    "main": 2,
+    "second": 18
+   }
+  }
+ },
  "french_capital_that_second_cannot_write": {
   "fr": 6,
   "main": 5,

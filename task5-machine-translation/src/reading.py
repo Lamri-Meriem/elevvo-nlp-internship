@@ -1,4 +1,4 @@
-"""Read 100 random translations of each model without knowing which model wrote them.
+"""Automatic first reading of 100 random translations of each model, with the model names hidden. No person has checked it.
 
     python -m src.reading blind     # writes data/reading_blind.txt and the hidden key
     python -m src.reading count     # data/reading_notes.txt -> reading.json
@@ -95,15 +95,21 @@ def count():
         return {"only_main": only[0], "only_second": only[1], "p_value": round(sign_test(*only), 4)}
 
     differences = {"any error": paired(bool), "serious error": paired(lambda e: any(x["severity"] == "major" for x in e))}
+    real = lambda e: [x for x in e if "language tag" not in x["pattern"] or "->" in x["words"]]      # "[fr] -> [en]" stays
+    no_tags = {"note": "The same labels, without the missing language tags. Counted after the scores and after a review."}
+    for name, test in (("any error", bool), ("serious error", lambda e: any(x["severity"] == "major" for x in e)),
+                       ("name", lambda e: any(x["type"] == "name" for x in e)), ("omission", lambda e: any(x["type"] == "omission" for x in e))):
+        no_tags[name] = {m: sum(bool(test(real(t[m]["errors"]))) for t in texts) for m in ("main", "second")} | paired(
+            lambda e, test=test: bool(test(real(e))))
     differences |= {k: paired(lambda e, k=k: any(x["type"] == k for x in e)) for k in TYPES}
     level = lambda e: "serious" if any(x["severity"] == "major" for x in e) else "small" if e else "none"
     by_level = {m: {name: {"texts": len(v), "chrf_median": round(float(np.median(v)), 1), "chrf_min_max": [min(v), max(v)]}
                     for name in ("none", "small", "serious")
                     if (v := [t[m]["chrf"] for t in texts if level(t[m]["errors"]) == name])} for m in ("main", "second")}
     write_json(RESULTS / "reading.json", {
-        "credit": CREDIT, "note": "A first reading, made during an unattended run and not checked by hand. "
-        "The reader did not know which model wrote which text.", "texts": len(texts), "summary": summary, "patterns": patterns,
-        "differences": differences, "chrf_by_level": by_level,
+        "credit": CREDIT, "note": "An automatic first reading, made during an unattended run. No person has checked it. "
+        "The model names were hidden.", "texts": len(texts), "summary": summary, "patterns": patterns,
+        "differences": differences, "without_missing_language_tags": no_tags, "chrf_by_level": by_level,
         "serious_without_dropped_letters": {        # a name such as "Medelln" is labelled serious: how much does this rule count?
             m: sum(any(e["severity"] == "major" and e["pattern"] != "characters dropped" for e in t[m]["errors"]) for t in texts)
             for m in ("main", "second")},

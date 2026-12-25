@@ -1,6 +1,6 @@
 {
  "credit": "Sentences from Parallel Global Voices (English-French), made by the NLP group of ILSP from Global Voices (https://globalvoices.org), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
- "note": "A first reading, made during an unattended run and not checked by hand. The reader did not know which model wrote which text.",
+ "note": "An automatic first reading, made during an unattended run. No person has checked it. The model names were hidden.",
  "texts": 100,
  "summary": {
   "main": {
@@ -420,6 +420,37 @@
    "only_main": 2,
    "only_second": 1,
    "p_value": 1.0
+  }
+ },
+ "without_missing_language_tags": {
+  "note": "The same labels, without the missing language tags. Counted after the scores and after a review.",
+  "any error": {
+   "main": 57,
+   "second": 45,
+   "only_main": 18,
+   "only_second": 6,
+   "p_value": 0.0227
+  },
+  "serious error": {
+   "main": 25,
+   "second": 21,
+   "only_main": 11,
+   "only_second": 7,
+   "p_value": 0.4807
+  },
+  "name": {
+   "main": 7,
+   "second": 14,
+   "only_main": 3,
+   "only_second": 10,
+   "p_value": 0.0923
+  },
+  "omission": {
+   "main": 12,
+   "second": 4,
+   "only_main": 10,
+   "only_second": 2,
+   "p_value": 0.0386
   }
  },
  "chrf_by_level": {

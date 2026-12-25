@@ -1,6 +1,6 @@
 """Load Parallel Global Voices, find the bad rows, and draw the fixed sample.
 
-    python -m src.data          # check the data and compare with the saved sample
+    python -m src.data          # check the data and compare with the saved sample (about 5 minutes and 3.4 GB of memory)
 """
 import hashlib
 import json
@@ -65,7 +65,7 @@ def _languages(texts):
 
 
 def wrong_language(texts, expected, probability):
-    """True where the detector is sure that the text is in another language. About 3 minutes for the corpus."""
+    """True where the detector is sure that the text is in another language."""
     texts = list(texts)
     if len(texts) < 5000:
         found = _languages(texts)

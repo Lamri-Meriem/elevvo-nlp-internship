@@ -1,5 +1,5 @@
 {
- "note": "At most 20 flags per check and model were read, drawn at random with seed 42. 'real' gives the rows judged to be a real error of the type that the check looks for, with a reason. A first reading, made during an unattended run, after the scores were seen, and not checked by hand. Rule for names: a translated or damaged name or title is an error; the normal French form of a place, a person or an army is not. Three verdicts were corrected after an independent review (rows 174095, 49233 and 327944).",
+ "note": "At most 20 flags per check and model were read automatically, drawn at random with seed 42. 'real' gives the rows judged to be a real error of the type that the check looks for, with a reason. An automatic first reading, made during an unattended run, after the scores were seen. No person has checked it. Rule for names: a translated or damaged name or title is an error; the normal French form of a place, a person or an army is not. Three verdicts were corrected after an independent review (rows 174095, 49233 and 327944).",
  "checks": {
   "negation_lost": {
    "main": {

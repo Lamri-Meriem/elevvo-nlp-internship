@@ -91,7 +91,7 @@ def reading(data):
     fig, ax = plt.subplots(figsize=(8.5, 5), layout="constrained")
     rows_of_dots(ax, [TYPES[k] for k in order], series, lambda v: f"{v:.0f}")
     ax.set_xlabel("Translations with this error, out of 100 (line: 95% interval)")
-    title(ax, "First reading of 100 random sentences: error types")
+    title(ax, "Automatic reading of 100 random sentences: error types")
     ax.legend(loc="lower right", frameon=False)
     finish(fig, "reading.png")
 

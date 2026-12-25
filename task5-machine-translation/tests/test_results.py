@@ -86,3 +86,18 @@ def test_explanation_matches_the_translations():
     rows, out = [r for r in saved("translations.json")["rows"] if r["aligned"]], saved("explain.json")
     assert out["language_tags"] == language_tags(rows) and out["quotes_dropped"] == quotes_dropped(rows)
     assert out["broken_starts"] == broken_starts(rows)
+
+
+def test_full_count_of_lost_signs():
+    from src.explain import lost_signs
+    rows, checks = [r for r in saved("translations.json")["rows"] if r["aligned"]], saved("checks.json")["checks"]
+    full = lost_signs(rows)
+    assert full == saved("explain.json")["lost_signs"]
+    assert full["lost"]["second"] == checks["characters_dropped"]["second"]["flagged"] + full["missed_by_the_check"]["sentences"]
+
+
+def test_totals_without_language_tags():
+    data = saved("reading.json")
+    new, old = data["without_missing_language_tags"], data["differences"]
+    assert new["any error"]["main"] == data["summary"]["main"]["texts_with_an_error"]
+    assert new["serious error"]["p_value"] == old["serious error"]["p_value"] and new["name"]["p_value"] == old["name"]["p_value"]

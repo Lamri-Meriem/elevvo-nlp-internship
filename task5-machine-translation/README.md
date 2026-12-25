@@ -202,7 +202,7 @@ The 203 sentences have a sign or a name with any special letter. Some of these l
 
 **What the installation test covers**
 - The steps of "Run it" were tested from a new copy with new packages, on the same computer: the tests, the charts, `src.errors`, `src.explain`, `src.vocabulary` and `src.normalized`. The saved results stayed the same.
-- `src.data` was not confirmed there: it was stopped because the computer had too little free memory. It uses up to 6 processes.
+- `src.data` was tested alone in a second new copy, because the first try was stopped when the computer had too little free memory. It gave exactly the same row numbers. It took about 5 minutes and 3.4 GB of memory. The data file was copied, not downloaded again.
 - The translations on the GPU, and other systems than Windows 11, were not tested again.
 
 **What was not checked by hand**

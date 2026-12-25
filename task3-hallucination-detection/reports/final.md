@@ -297,7 +297,8 @@ detector catches the mistakes language models make in real use.
 - **The test run was interrupted** by a shutdown and restarted with the same choices. There is
   no sign in the saved files that a test score was seen before the restart
   ([decisions.md](../docs/decisions.md), decisions 15 and 16).
-- **Many choices are still to be reviewed.** They are marked "to review" in docs/decisions.md.
+- **Some version 1 choices were reviewed late.** I read and accepted decisions 9 to 16 on
+  2026-12-25, after the tests were finished ([decisions.md](../docs/decisions.md)).
 
 ## What to do next
 1. Finish reviewing the 30 labels by hand.

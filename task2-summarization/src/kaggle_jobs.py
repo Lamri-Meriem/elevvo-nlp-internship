@@ -9,8 +9,10 @@
 It needs a file kaggle_work/user.json with your Kaggle name: {"user": "..."}. Push with:
     kaggle kernels push -p kaggle_work/<job> --accelerator NvidiaTeslaT4
 """
+import base64
 import json
 import sys
+import zlib
 
 from src.data import RESULTS, ROOT, write_json
 
@@ -18,9 +20,9 @@ WORK = ROOT / "kaggle_work"
 JOBS = {"data": ("src.run_data", ""), "pilot": ("src.run_summarize", "pilot"), "test": ("src.run_summarize", "test"),
         "finetune-mini": ("src.run_finetune", "mini"), "finetune": ("src.run_finetune", "full")}
 RUN = r'''
-import json, os, pathlib, subprocess, sys
+import base64, json, os, pathlib, subprocess, sys, zlib
 root = pathlib.Path("/tmp/project")
-for name, text in json.loads(FILES).items():
+for name, text in json.loads(zlib.decompress(base64.b64decode(FILES))).items():
     path = root / name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
@@ -33,9 +35,11 @@ subprocess.run([sys.executable, "-m", MODULE] + ARGS, cwd=root, env=env, check=T
 def build(job):
     module, argument = JOBS[job]
     paths = [ROOT / "config.yaml", *sorted((ROOT / "src").glob("*.py"))]
-    paths += [p for p in (RESULTS / "sample_ids.json", RESULTS / "billsum_ids.json") if p.exists()]
+    if job != "data":
+        paths.append(RESULTS / ("billsum_ids.json" if module.endswith("finetune") else "sample_ids.json"))
     files = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in paths}
-    first = f"FILES = {json.dumps(files)!r}\nMODULE = {module!r}\nARGS = {[argument] if argument else []!r}"
+    packed = base64.b64encode(zlib.compress(json.dumps(files).encode(), 9)).decode()
+    first = f"FILES = {packed!r}\nMODULE = {module!r}\nARGS = {[argument] if argument else []!r}"
     book = {"cells": [{"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": c.strip()}
                       for c in (first, RUN)],
             "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},

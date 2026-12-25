@@ -1,0 +1,36 @@
+{
+ "note": "Sentences also found in the OPUS copy of Global Voices (en-fr), after removing case, accents and punctuation. OPUS is the source of the training data of both models.",
+ "rows_in_corpus": 342060,
+ "rows_in_sample": 3000,
+ "english_in_any_version_sample": 1893,
+ "pair_in_any_version_sample": 1701,
+ "versions": {
+  "v2015": {
+   "source": "https://object.pouta.csc.fi/OPUS-GlobalVoices",
+   "last_modified": "Fri, 16 Nov 2018 22:26:36 GMT",
+   "lines": 298187,
+   "english_found_all": 210934,
+   "pair_found_all": 190917,
+   "english_found_evaluation": 1887,
+   "pair_found_evaluation": 1697
+  },
+  "v2017q3": {
+   "source": "https://object.pouta.csc.fi/OPUS-GlobalVoices",
+   "last_modified": "Fri, 16 Nov 2018 22:24:56 GMT",
+   "lines": 343339,
+   "english_found_all": 211201,
+   "pair_found_all": 191140,
+   "english_found_evaluation": 1890,
+   "pair_found_evaluation": 1699
+  },
+  "v2018q4": {
+   "source": "https://object.pouta.csc.fi/OPUS-GlobalVoices",
+   "last_modified": "Fri, 13 Nov 2020 07:42:26 GMT",
+   "lines": 195388,
+   "english_found_all": 130192,
+   "pair_found_all": 116323,
+   "english_found_evaluation": 1172,
+   "pair_found_evaluation": 1037
+  }
+ }
+}

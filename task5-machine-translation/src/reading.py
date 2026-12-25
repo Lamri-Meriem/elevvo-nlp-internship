@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 from src.data import CREDIT, RESULTS, ROOT, load_config, read_json, write_json
-from src.metrics import Scorer, wilson
+from src.metrics import Scorer, same_typography, wilson
 
 TYPES = ("name", "negation", "terminology", "word_order", "meaning", "omission", "grammar", "untranslated")
 SEVERITY = ("minor", "major")
@@ -35,8 +35,8 @@ def blind():
         order = ["main", "second"] if rng.random() < 0.5 else ["second", "main"]
         r = data[i]
         key.append({"number": n, "id": r["id"], "A": order[0], "B": order[1]})
-        same = r["main"] == r["second"]
-        lines += [f"[{n}] EN {r['en']}", f"    REF {r['fr']}", f"    A {r[order[0]]}", "    B = A" if same else f"    B {r[order[1]]}"]
+        a, b = (same_typography(r[m]) for m in order)       # the style of quotes would give the model away
+        lines += [f"[{n}] EN {r['en']}", f"    REF {r['fr']}", f"    A {a}", "    B = A" if a == b else f"    B {b}"]
     write_json(KEY, key)
     (ROOT / "data" / "reading_blind.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

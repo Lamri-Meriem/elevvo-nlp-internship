@@ -1,0 +1,153 @@
+1A | negation:minor:near-negation lost:hardly any -> pas de |
+1B | |
+2A | omission:major:clause or sentence dropped:the centre was attacked is gone | adds or drops content
+2B | omission:major:clause or sentence dropped:Both were journalists on a mission ; grammar:minor:agreement or small grammar:le centre qu'ils étaient |
+3A | |
+3B | name:minor:name half translated:Russia Unie |
+4A | |
+4B | grammar:minor:agreement or small grammar:Une grande Iroko est tombée |
+5AB | | other content
+6A | meaning:minor:same word twice:impitoyable et impitoyable |
+6B | meaning:minor:same word twice:impitoyable et impitoyable, total et total |
+7AB | |
+8AB | |
+9A | untranslated:minor:English word left:ex-pat ; meaning:minor:word for word:common -> commun |
+9B | meaning:minor:word for word:common -> commun |
+10AB | |
+11AB | |
+12AB | meaning:minor:wrong sense of a word:full -> complet |
+13A | |
+13B | terminology:minor:fixed term missed:K-fans -> fans de K |
+14AB | |
+15A | name:major:characters dropped:Yoan, Generacin, Babal |
+15B | name:major:title translated:Repeating Islands -> les îles répétitives, Uncommon Sense -> le sens peu commun |
+16AB | |
+17A | |
+17B | meaning:major:wrong word:unambiguous -> non ambitieux ; meaning:minor:false friend:offending -> offensif ; omission:minor:quotes or brackets dropped:quotes |
+18AB | |
+19AB | terminology:minor:fixed term missed:Central African Francs -> francs centrafricains |
+20A | name:minor:@ or # dropped:@Mavric_xia ; meaning:minor:word for word:how they fights -> comment ils se battent | other content
+20B | meaning:minor:word for word:how they fights -> comment ils combattent |
+21AB | |
+22AB | | other content
+23AB | |
+24A | |
+24B | meaning:major:word for word:lightning raid -> opérations de foudre |
+25AB | |
+26A | omission:minor:quotes or brackets dropped:quotes |
+26B | omission:minor:language tag dropped or changed:[es] |
+27AB | grammar:minor:agreement or small grammar:Responsabilités du capitalisme sur |
+28A | meaning:minor:word for word:making it to many of the top lists -> meilleures listes |
+28B | meaning:major:sentence structure lost:ce qui en fait un grand nombre des premières listes ; terminology:minor:fixed term missed:post -> poste |
+29A | grammar:minor:agreement or small grammar:ces monstres qui l'a violée |
+29B | word_order:major:attached to the wrong noun:unfortunate rape victim -> victime de viol malheureux ; omission:minor:quotes or brackets dropped:quotes |
+30A | |
+30B | meaning:major:wrong sense of a word:high-spirited -> de haut niveau |
+31A | name:major:characters dropped:Medelln |
+31B | meaning:major:wrong sense of a word:pool of photos -> piscine de photos |
+32A | |
+32B | omission:minor:word or phrase dropped:shot |
+33AB | |
+34AB | |
+35A | name:major:name changed:Arabic name with two Cyrillic letters |
+35B | name:major:characters dropped:Arabic name gone ; name:minor:@ or # dropped:@LebarmyOfficial, #IsHackingTeamAwakeYet |
+36A | omission:minor:language tag dropped or changed:[fr] -> [en] |
+36B | omission:minor:language tag dropped or changed:[fr] |
+37A | word_order:minor:noun group in English order:le 12 avril Jour d'Action |
+37B | omission:minor:word or phrase dropped:Day of Action |
+38A | name:major:name changed:Nilcene -> du Nilcène |
+38B | |
+39AB | |
+40A | meaning:major:sentence structure lost:"it was not me" -> dit qu'il n'était pas moi ; terminology:minor:wrong sense of a word:cartoon -> dessin animé |
+40B | terminology:minor:wrong sense of a word:cartoon -> dessin animé |
+41AB | |
+42A | meaning:major:wrong sense of a word:settlement -> règlement ; name:major:characters dropped:So Paulo | adds or drops content
+42B | meaning:minor:wrong sense of a word:settlement -> établissement |
+43A | | adds or drops content
+43B | name:major:characters dropped:Cear |
+44AB | |
+45A | meaning:major:wrong word:savage -> sauvager (not a French word) ; meaning:minor:same word twice:la liberté et de la liberté |
+45B | meaning:major:wrong word:savage -> sauvager (not a French word) ; meaning:minor:same word twice:la liberté et de la liberté ; meaning:minor:word for word:remembered as -> rappelés comme |
+46AB | |
+47AB | |
+48AB | |
+49AB | |
+50AB | terminology:minor:fixed term missed:Black Awareness Day -> sensibilisation des Noirs | adds or drops content
+51A | |
+51B | meaning:minor:word for word:overtones -> tons |
+52AB | |
+53A | word_order:major:attached to the wrong noun:buildings left abandoned -> la ville abandonnée |
+53B | word_order:minor:noun group in English order:rapport de photo illustrative ; omission:minor:language tag dropped or changed:[pt] |
+54AB | |
+55AB | meaning:minor:word for word:instead -> à la place |
+56A | name:major:name half translated:EurasiaNet.org -> EurasieNet.org, Tadjikistan Monitor |
+56B | |
+57A | |
+57B | terminology:minor:fixed term missed:radiation sickness -> maladies radiologiques |
+58A | meaning:major:sentence structure lost:the panic leaves the office ; name:minor:@ or # dropped:#BDR |
+58B | meaning:major:sentence structure lost:the panic leaves the office |
+59AB | |
+60A | |
+60B | meaning:major:sentence structure lost:wouldn't alter -> n'avait pas modifié, continue -> tenu compte ; omission:minor:quotes or brackets dropped:quotes and brackets |
+61A | name:major:title translated:names of two Facebook groups, merged into one sentence |
+61B | name:major:title translated:names of two Facebook groups ; grammar:minor:agreement or small grammar:de internautes ; meaning:minor:word for word:spread the word -> répandre le mot |
+62AB | |
+63AB | omission:minor:word or phrase dropped:Prominent | adds or drops content
+64A | grammar:minor:agreement or small grammar:par tempo |
+64B | meaning:minor:wrong sense of a word:by tempo (a vehicle) -> par le tempo |
+65AB | |
+66AB | untranslated:minor:English word left:line-up | adds or drops content
+67AB | |
+68AB | meaning:major:sentence structure lost:the question is gone, no main clause | adds or drops content
+69A | |
+69B | omission:minor:word or phrase dropped:equipment |
+70AB | |
+71AB | |
+72AB | |
+73AB | |
+74AB | | wrong
+75AB | untranslated:major:English word left:poky |
+76A | grammar:minor:agreement or small grammar:à la faction du groupe |
+76B | grammar:minor:agreement or small grammar:à la faction du groupe, le peuple de Bodo |
+77A | meaning:minor:word for word:what's the most memorable about that |
+77B | meaning:minor:word for word:what's the most memorable about that, would have to -> dois |
+78A | word_order:major:noun group in English order:Hardamout danse et musique ; terminology:minor:wrong sense of a word:uploaded -> téléchargée |
+78B | terminology:minor:wrong sense of a word:uploaded -> téléchargée |
+79A | name:major:name changed:Guyanese -> Guyanais (people of French Guiana) ; grammar:minor:agreement or small grammar:accepter et de vivre avec |
+79B | grammar:minor:agreement or small grammar:accepter et de vivre avec |
+80A | |
+80B | meaning:major:wrong sense of a word:relief drive -> entraînement de soulagement |
+81A | meaning:major:false friend:graphic -> graphique | adds or drops content
+81B | meaning:major:false friend:graphic -> graphique ; grammar:major:sentence structure lost:des témoins disent avoir été tué |
+82AB | |
+83AB | |
+84A | meaning:minor:word for word:take to their craft -> prennent à leur artisanat ; terminology:minor:fixed term missed:basket weavers -> tisserands de paniers |
+84B | terminology:minor:fixed term missed:basket weavers -> tisserands de paniers |
+85A | untranslated:minor:English word left:Global Voices report |
+85B | |
+86A | meaning:minor:word for word:get the facts straight -> obtenez les faits directement |
+86B | meaning:minor:word for word:get the facts straight -> obtenez les faits directement ; name:minor:@ or # dropped:#StopIC #StopKony |
+87A | meaning:minor:word for word:hold dear -> tiennent cher |
+87B | |
+88A | omission:minor:quotes or brackets dropped:quotes |
+88B | meaning:major:sentence structure lost:a change to happen -> un changement pour arriver |
+89A | omission:minor:quotes or brackets dropped:opening quote |
+89B | |
+90A | meaning:minor:word for word:in the grounds -> dans les terrains |
+90B | |
+91A | name:minor:title translated:Free Radios Camp -> camp des radios libres |
+91B | |
+92A | terminology:major:wrong sense of a word:reservation (quota) -> réservations |
+92B | terminology:major:wrong sense of a word:reservation (quota) -> réserves |
+93A | grammar:major:sentence structure lost:Quelle utilisation est une loi ; name:minor:@ or # dropped:@kapsology |
+93B | |
+94A | name:major:characters dropped:Pea-Lpez |
+94B | omission:minor:quotes or brackets dropped:opening quote |
+95AB | meaning:major:wrong sense of a word:alien perks -> avantages extraterrestres |
+96AB | name:major:name changed:Naueti, a language, becomes a place |
+97A | meaning:major:wrong word:pal -> patron ; meaning:minor:word for word:of Enron fame, serve a day in prison |
+97B | untranslated:major:English word left:pal ; meaning:major:sentence structure lost:de GWB et de Born-en-Chrétien ; omission:minor:word or phrase dropped:loudmouthed, fame |
+98AB | |
+99AB | |
+100A | omission:minor:language tag dropped or changed:[es] |
+100B | |

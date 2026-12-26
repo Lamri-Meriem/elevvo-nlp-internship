@@ -4,7 +4,7 @@
 
 This task is a Python project, not a notebook: the code is in `src/`, the tests in `tests/` and the results in `reports/`. The models ran on a free Kaggle GPU.
 
-**In short:** on 3,000 news articles of the official test split, bart-large-cnn gets a ROUGE-2 of **20.9**. The first 3 sentences of the article already get **17.2**, so the real gain of the model is **3.7 points**. It is mostly a copier: 91% of its words are in pieces of 4 words or more copied from the article.
+**In short:** on 3,000 news articles of the official test split, bart-large-cnn gets a ROUGE-2 of **20.9**. The first 3 sentences of the article already get **17.2**, so the real gain of the model is **3.7 points**. It is mostly a copier: 91% of its words are in pieces of 4 words or more copied from the article. BART was already trained on the training part of this dataset, so these scores say little about other texts.
 
 **The biggest limit:** ROUGE does not see wrong facts. In an automatic reading of 40 summaries, 8 have an error: the first pass found 6, and a review found 2 more that it had missed. In 14 of the 3,000, BART gives an opinion to a wrong writer, compared with the human summary. *Automatic reading* means that a language model compared the text with its source. No person has checked it yet, and it can miss errors.
 
@@ -101,13 +101,17 @@ F1 × 100 on 3,000 articles, with 95% intervals from 2,000 resamples of the arti
 - **Near-duplicates change nothing.** Without the 8 articles, BART gets 20.8.
 - **Settings:** `rouge-score` 0.1.2, Porter stemmer, one reference per article. For ROUGE-Lsum, each sentence is on its own line.
 
-**Compared with published numbers** (full test split, so not the same articles):
+**Compared with published numbers** (not the same articles):
 
-| Source | ROUGE-1 | ROUGE-2 | ROUGE-L |
-|---|---|---|---|
-| BART, model card | 42.95 | 20.81 | 40.04 (Lsum) |
-| BART, paper | 44.16 | 21.28 | 40.90 |
-| First 3 sentences, See et al. | 40.34 | 17.70 | 36.57 |
+| Source | Split, as the source says it | ROUGE-1 | ROUGE-2 | ROUGE-L |
+|---|---|---|---|---|
+| BART, model card | "train" in its metadata | 42.95 | 20.81 | 40.04 (Lsum) |
+| BART, paper | not named | 44.16 | 21.28 | 40.90 |
+| First 3 sentences, See et al. | full test split | 40.34 | 17.70 | 36.57 |
+
+The text of the model card does not say where its scores come from. Only its metadata has a split, "train", so they may not be test scores.
+
+My ROUGE-1 (43.9 [43.5, 44.4]) is above the model card (42.95) and below the paper (44.16): the sample and the settings may differ, and the reason was not checked.
 
 ### Does cutting long articles hurt?
 
@@ -241,7 +245,7 @@ One bill can have a new year and another new number, so the rows do not always a
 
 **The count goes from 37 to 92 because the summaries are longer.** Per 1,000 words, the fine-tuned model has no more new numbers than before, and about as many as the experts.
 
-But some of them are wrong. An automatic reading of 20 of the 92 bills found **9 real errors**. The other 11 only number a list. Two examples:
+But some of them are wrong. An automatic reading of 20 of the 92 bills found **9 real errors**. The other 11 only number a list. So all 9 flags that were not list numbers were real errors. 56 of the 92 flagged bills have such a number, so most of these may be real errors too. But 9 is a small sample, and the flags of the human summaries were not read. Two examples:
 - **The year of a second title moves by one:** "PREP Act of 2017" for the PREP Act of 2016. This happens in 11 of the 1,000 bills, never in the human summaries, and only once in the texts of the old model (when it is forced to write more).
 - **Wrong amounts:** "$12 million" for $12,000,000,000.
 

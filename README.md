@@ -15,7 +15,7 @@ This repository contains my work on the Level 3 (advanced) NLP tasks. Each task 
 | 4 | [Scientific Concept Coreference](task4-concept-coreference/) | all-mpnet-base-v2 trained on SciCo, SPECTER, exact string | Best, trained model: pairwise P **0.70** / R **0.64** / F1 **0.67** | ✅ Done |
 | 5 | [Machine Translation Evaluation](task5-machine-translation/) | opus-mt-en-fr, opus-mt-tc-big-en-fr | Main model: BLEU **34.3**, chrF **60.9** (maybe too high: 63% of the sentences are in OPUS, the source of the training data) | ✅ Done |
 
-I chose tasks 1, 2, 3, 4 and 5 of the Level 3 list.
+I completed all 5 tasks of the Level 3 list.
 
 **About the Task 2 result:** BART summarizes 3,000 news articles. It is better than copying the first 3 sentences, by 3.7 points of ROUGE-2, but 91% of its words are in pieces copied from the article. A small model fine-tuned on US bills goes from a ROUGE-2 of 13.2 to 33.2 on 1,000 bills. **Limit:** ROUGE does not see wrong facts. In an automatic reading, 8 of 40 news summaries have an error, and in 14 of the 3,000, BART gives an opinion to a wrong writer. No person has checked these readings yet. Task 2 is also a Python project, not a notebook. See the [Task 2 README](task2-summarization/) for the limits.
 
